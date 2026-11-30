@@ -4477,6 +4477,754 @@ window.CopeakWritingModels = {
           "ja": "最終的に図書館の未来を本か技術かの選択として捉えるべきではありません。両方を包摂的な公共空間と組み合わせることで、自立した生涯学習の機会を広げ続けられます。"
         }
       ]
+    },
+    {
+      "id": "writing-short-a1-quiet-time",
+      "level": "A1",
+      "genre": "Opinion",
+      "title": "A little quiet time",
+      "ja": "少しの静かな時間",
+      "zones": [
+        {
+          "role": "position",
+          "text": "I think quiet time is important.",
+          "ja": "静かな時間は大切だと思います。"
+        },
+        {
+          "role": "reason",
+          "text": "It helps me rest.",
+          "ja": "休むのに役立ちます。"
+        },
+        {
+          "role": "example",
+          "text": "For example, I sit by the window after school.",
+          "ja": "例えば放課後に窓のそばに座ります。"
+        },
+        {
+          "role": "explanation",
+          "text": "I feel calm and ready to do my homework.",
+          "ja": "落ち着いて宿題に取り組む気持ちになります。"
+        },
+        {
+          "role": "conclusion",
+          "text": "Everyone needs a little quiet time.",
+          "ja": "誰にでも少しの静かな時間が必要です。"
+        }
+      ]
+    },
+    {
+      "id": "writing-short-b2-arts",
+      "level": "B2",
+      "genre": "Opinion",
+      "title": "The value of arts education",
+      "ja": "芸術教育の価値",
+      "zones": [
+        {
+          "role": "position",
+          "text": "Schools should protect time for arts education.",
+          "ja": "学校は芸術教育の時間を確保すべきです。"
+        },
+        {
+          "role": "reason",
+          "text": "Creative activities allow learners to explore ideas that are difficult to express in words.",
+          "ja": "創造的な活動は言葉で表現しにくい考えを探る機会になります。"
+        },
+        {
+          "role": "example",
+          "text": "For instance, designing a poster requires choices about color, composition and audience.",
+          "ja": "例えばポスター制作では色、構図、読者について判断する必要があります。"
+        },
+        {
+          "role": "explanation",
+          "text": "These choices develop communication skills alongside artistic technique.",
+          "ja": "その判断は芸術的技能とともに伝達能力を育てます。"
+        },
+        {
+          "role": "conclusion",
+          "text": "Art deserves a meaningful place in a balanced curriculum.",
+          "ja": "芸術はバランスの取れた教育課程で重要な位置を占めるべきです。"
+        }
+      ]
+    },
+    {
+      "id": "writing-short-a1-summer-winter",
+      "level": "A1",
+      "genre": "Compare & Contrast",
+      "title": "Summer and winter",
+      "ja": "夏と冬",
+      "zones": [
+        {
+          "role": "intro",
+          "text": "Summer and winter are very different seasons.",
+          "ja": "夏と冬はとても異なる季節です。"
+        },
+        {
+          "role": "comparison",
+          "text": "We can enjoy holidays in both seasons.",
+          "ja": "どちらの季節にも休みを楽しめます。"
+        },
+        {
+          "role": "sdgsideA",
+          "text": "In summer, it is hot and I like swimming.",
+          "ja": "夏は暑く、私は水泳が好きです。"
+        },
+        {
+          "role": "sdgsideB",
+          "text": "In winter, it is cold and I wear warm clothes.",
+          "ja": "冬は寒く、暖かい服を着ます。"
+        },
+        {
+          "role": "conclusion",
+          "text": "I enjoy both seasons.",
+          "ja": "どちらの季節も楽しんでいます。"
+        }
+      ]
+    },
+    {
+      "id": "writing-short-a1-late-bus",
+      "level": "A1",
+      "genre": "Cause & Effect",
+      "title": "Why I was late",
+      "ja": "遅刻した理由",
+      "zones": [
+        {
+          "role": "intro",
+          "text": "I was late for school today.",
+          "ja": "今日は学校に遅刻しました。"
+        },
+        {
+          "role": "cause",
+          "text": "I woke up late and missed my bus.",
+          "ja": "起きるのが遅く、バスに乗り遅れました。"
+        },
+        {
+          "role": "effect",
+          "text": "I had to wait for the next bus.",
+          "ja": "次のバスを待たなければなりませんでした。"
+        },
+        {
+          "role": "explanation",
+          "text": "I arrived after the first bell.",
+          "ja": "最初のチャイムの後に到着しました。"
+        },
+        {
+          "role": "conclusion",
+          "text": "Tomorrow, I will get up earlier.",
+          "ja": "明日はもっと早く起きます。"
+        }
+      ]
+    },
+    {
+      "id": "writing-short-a2-plant-light",
+      "level": "A2",
+      "genre": "Cause & Effect",
+      "title": "Why plants need light",
+      "ja": "植物に光が必要な理由",
+      "zones": [
+        {
+          "role": "intro",
+          "text": "Light is important for most green plants.",
+          "ja": "光はほとんどの緑色植物にとって大切です。"
+        },
+        {
+          "role": "cause",
+          "text": "Plants use light to make sugars from water and carbon dioxide.",
+          "ja": "植物は光を使い、水と二酸化炭素から糖を作ります。"
+        },
+        {
+          "role": "effect",
+          "text": "Without enough light, many plants grow poorly.",
+          "ja": "十分な光がないと多くの植物はうまく育ちません。"
+        },
+        {
+          "role": "explanation",
+          "text": "For example, a plant in a dark room may become weak.",
+          "ja": "例えば暗い部屋の植物は弱くなることがあります。"
+        },
+        {
+          "role": "conclusion",
+          "text": "Giving plants suitable light helps them grow.",
+          "ja": "植物に適切な光を与えると成長を助けられます。"
+        }
+      ]
+    },
+    {
+      "id": "writing-short-b2-notifications",
+      "level": "B2",
+      "genre": "Cause & Effect",
+      "title": "How notifications interrupt attention",
+      "ja": "通知が注意を妨げる仕組み",
+      "zones": [
+        {
+          "role": "intro",
+          "text": "Frequent notifications can disrupt sustained attention.",
+          "ja": "頻繁な通知は持続的な注意を妨げることがあります。"
+        },
+        {
+          "role": "cause",
+          "text": "Each alert encourages users to shift their focus to a new stimulus.",
+          "ja": "通知のたびに利用者は新しい刺激へ注意を移すよう促されます。"
+        },
+        {
+          "role": "effect",
+          "text": "Returning to the original task then requires time and mental effort.",
+          "ja": "元の課題に戻るには時間と精神的な労力が必要になります。"
+        },
+        {
+          "role": "explanation",
+          "text": "Even brief interruptions can therefore make complex work feel fragmented.",
+          "ja": "そのため短い中断でも複雑な作業が細切れに感じられることがあります。"
+        },
+        {
+          "role": "conclusion",
+          "text": "Managing alerts can create better conditions for concentrated work.",
+          "ja": "通知を管理することで集中しやすい環境を作れます。"
+        }
+      ]
+    },
+    {
+      "id": "writing-short-a1-lost-pencil",
+      "level": "A1",
+      "genre": "Problem & Solution",
+      "title": "A missing pencil",
+      "ja": "なくした鉛筆",
+      "zones": [
+        {
+          "role": "problem",
+          "text": "I cannot find my pencil.",
+          "ja": "鉛筆が見つかりません。"
+        },
+        {
+          "role": "cause",
+          "text": "My bag has many things in it.",
+          "ja": "かばんにたくさん物が入っています。"
+        },
+        {
+          "role": "solution",
+          "text": "I ask my friend for a pencil.",
+          "ja": "友達に鉛筆を借ります。"
+        },
+        {
+          "role": "outcome",
+          "text": "After class, I clean my bag and find my pencil.",
+          "ja": "授業後、かばんを整理して鉛筆を見つけます。"
+        },
+        {
+          "role": "conclusion",
+          "text": "Now I keep my pencils in one place.",
+          "ja": "今は鉛筆を一か所に入れています。"
+        }
+      ]
+    },
+    {
+      "id": "writing-short-a2-noise",
+      "level": "A2",
+      "genre": "Problem & Solution",
+      "title": "A noisy study room",
+      "ja": "騒がしい自習室",
+      "zones": [
+        {
+          "role": "problem",
+          "text": "Our study room is sometimes too noisy.",
+          "ja": "自習室が時々騒がしすぎます。"
+        },
+        {
+          "role": "cause",
+          "text": "Some students talk loudly while others try to read.",
+          "ja": "読む人がいる一方、大声で話す生徒もいます。"
+        },
+        {
+          "role": "solution",
+          "text": "We can set up a quiet area and a group work area.",
+          "ja": "静かな場所とグループ活動の場所を設けられます。"
+        },
+        {
+          "role": "outcome",
+          "text": "Students can choose the right area for their task.",
+          "ja": "生徒は課題に合った場所を選べます。"
+        },
+        {
+          "role": "conclusion",
+          "text": "Clear signs can help everyone use the room comfortably.",
+          "ja": "分かりやすい表示があれば誰もが快適に使えます。"
+        }
+      ]
+    },
+    {
+      "id": "writing-short-b2-meetings",
+      "level": "B2",
+      "genre": "Problem & Solution",
+      "title": "Making meetings more effective",
+      "ja": "会議をより効果的にする",
+      "zones": [
+        {
+          "role": "problem",
+          "text": "Meetings can consume considerable time without producing clear decisions.",
+          "ja": "会議は明確な決定を生まず多くの時間を使うことがあります。"
+        },
+        {
+          "role": "cause",
+          "text": "This often happens when participants lack a shared agenda or decision criteria.",
+          "ja": "共通の議題や判断基準がないとよく起こります。"
+        },
+        {
+          "role": "solution",
+          "text": "Organizers can circulate a concise agenda with specific questions in advance.",
+          "ja": "主催者は具体的な問いを添えた簡潔な議題を事前に共有できます。"
+        },
+        {
+          "role": "outcome",
+          "text": "Recording agreed actions and responsibilities makes follow-up easier.",
+          "ja": "合意した行動と責任を記録するとその後の対応が容易になります。"
+        },
+        {
+          "role": "conclusion",
+          "text": "A purposeful meeting should produce a clear next step, not merely discussion.",
+          "ja": "目的のある会議は議論だけでなく明確な次の行動を生むべきです。"
+        }
+      ]
+    },
+    {
+      "id": "writing-short-a1-birthday",
+      "level": "A1",
+      "genre": "Narrative",
+      "title": "A birthday surprise",
+      "ja": "誕生日のサプライズ",
+      "zones": [
+        {
+          "role": "setting",
+          "text": "It was my birthday yesterday.",
+          "ja": "昨日は私の誕生日でした。"
+        },
+        {
+          "role": "event",
+          "text": "I came home after school.",
+          "ja": "放課後に帰宅しました。"
+        },
+        {
+          "role": "turn",
+          "text": "My sister was waiting in the kitchen.",
+          "ja": "姉が台所で待っていました。"
+        },
+        {
+          "role": "outcome",
+          "text": "She gave me a small cake.",
+          "ja": "小さなケーキをくれました。"
+        },
+        {
+          "role": "ending",
+          "text": "I smiled and said thank you.",
+          "ja": "笑顔でお礼を言いました。"
+        }
+      ]
+    },
+    {
+      "id": "writing-short-a1-kite",
+      "level": "A1",
+      "genre": "Narrative",
+      "title": "My first kite",
+      "ja": "初めてのたこ",
+      "zones": [
+        {
+          "role": "setting",
+          "text": "I went to the park with my father.",
+          "ja": "父と公園へ行きました。"
+        },
+        {
+          "role": "event",
+          "text": "I had a new kite.",
+          "ja": "新しいたこを持っていました。"
+        },
+        {
+          "role": "turn",
+          "text": "At first, it fell to the ground.",
+          "ja": "最初は地面に落ちました。"
+        },
+        {
+          "role": "outcome",
+          "text": "My father helped me, and it flew high.",
+          "ja": "父が助けてくれ、たこは高く飛びました。"
+        },
+        {
+          "role": "ending",
+          "text": "I was very excited.",
+          "ja": "とてもわくわくしました。"
+        }
+      ]
+    },
+    {
+      "id": "writing-short-b1-train",
+      "level": "B1",
+      "genre": "Narrative",
+      "title": "A missed train and a new discovery",
+      "ja": "電車に乗り遅れて見つけたもの",
+      "zones": [
+        {
+          "role": "setting",
+          "text": "During a day trip, I missed the train I had planned to take.",
+          "ja": "日帰り旅行で乗る予定の電車に乗り遅れました。"
+        },
+        {
+          "role": "event",
+          "text": "I felt frustrated because my schedule was already tight.",
+          "ja": "予定が詰まっていたのでいら立ちました。"
+        },
+        {
+          "role": "turn",
+          "text": "Instead of waiting at the station, I explored a nearby street.",
+          "ja": "駅で待つ代わりに近くの通りを散策しました。"
+        },
+        {
+          "role": "outcome",
+          "text": "I discovered a small bakery and enjoyed talking with the owner.",
+          "ja": "小さなパン屋を見つけ、店主との会話を楽しみました。"
+        },
+        {
+          "role": "ending",
+          "text": "That experience taught me that unexpected changes can bring pleasant surprises.",
+          "ja": "予想外の変化が楽しい驚きをもたらすことがあると学びました。"
+        }
+      ]
+    },
+    {
+      "id": "writing-short-b2-performance",
+      "level": "B2",
+      "genre": "Narrative",
+      "title": "A performance that changed my perspective",
+      "ja": "見方を変えた発表",
+      "zones": [
+        {
+          "role": "setting",
+          "text": "Before my first public performance, I assumed that confidence meant feeling no fear.",
+          "ja": "初めて人前で発表する前、自信とは恐れがないことだと思っていました。"
+        },
+        {
+          "role": "event",
+          "text": "As the audience gathered, I became increasingly aware of every possible mistake.",
+          "ja": "観客が集まるにつれ、起こり得る失敗ばかり意識しました。"
+        },
+        {
+          "role": "turn",
+          "text": "A fellow performer reminded me to focus on communicating the music rather than proving myself.",
+          "ja": "共演者は自分を証明するより音楽を伝えることに集中するよう思い出させてくれました。"
+        },
+        {
+          "role": "outcome",
+          "text": "Although I remained nervous, I completed the performance and felt connected to the audience.",
+          "ja": "緊張は残りましたが発表を終え、観客とのつながりを感じました。"
+        },
+        {
+          "role": "ending",
+          "text": "I realized that confidence can mean acting despite uncertainty.",
+          "ja": "自信とは不確かさがあっても行動することなのだと気付きました。"
+        }
+      ]
+    },
+    {
+      "id": "writing-short-a1-bag",
+      "level": "A1",
+      "genre": "Descriptive",
+      "title": "My school bag",
+      "ja": "私の通学かばん",
+      "zones": [
+        {
+          "role": "intro",
+          "text": "This is my school bag.",
+          "ja": "これは私の通学かばんです。"
+        },
+        {
+          "role": "sdgfeature1",
+          "text": "It is dark blue and light.",
+          "ja": "濃い青色で軽いです。"
+        },
+        {
+          "role": "sdgfeature2",
+          "text": "It has two big pockets.",
+          "ja": "大きなポケットが二つあります。"
+        },
+        {
+          "role": "sdgfeature3",
+          "text": "I put my books and lunch inside it.",
+          "ja": "中に本と昼食を入れます。"
+        },
+        {
+          "role": "conclusion",
+          "text": "I use it every school day.",
+          "ja": "毎日学校に持っていきます。"
+        }
+      ]
+    },
+    {
+      "id": "writing-short-a1-grandma",
+      "level": "A1",
+      "genre": "Descriptive",
+      "title": "My grandmother's kitchen",
+      "ja": "祖母の台所",
+      "zones": [
+        {
+          "role": "intro",
+          "text": "My grandmother has a small kitchen.",
+          "ja": "祖母には小さな台所があります。"
+        },
+        {
+          "role": "sdgfeature1",
+          "text": "There is a round table by the door.",
+          "ja": "ドアのそばに丸いテーブルがあります。"
+        },
+        {
+          "role": "sdgfeature2",
+          "text": "There are cups and plates on a shelf.",
+          "ja": "棚にはカップと皿があります。"
+        },
+        {
+          "role": "sdgfeature3",
+          "text": "It often smells of fresh bread.",
+          "ja": "焼きたてのパンの香りがよくします。"
+        },
+        {
+          "role": "conclusion",
+          "text": "I love spending time there.",
+          "ja": "そこで過ごすのが大好きです。"
+        }
+      ]
+    },
+    {
+      "id": "writing-short-a2-station",
+      "level": "A2",
+      "genre": "Descriptive",
+      "title": "A busy train station",
+      "ja": "にぎやかな駅",
+      "zones": [
+        {
+          "role": "intro",
+          "text": "The train station near my home is busy in the morning.",
+          "ja": "家の近くの駅は朝にぎやかです。"
+        },
+        {
+          "role": "sdgfeature1",
+          "text": "Many people walk quickly toward the platforms.",
+          "ja": "多くの人がホームへ早足で向かいます。"
+        },
+        {
+          "role": "sdgfeature2",
+          "text": "Announcements tell passengers when trains will arrive.",
+          "ja": "放送が乗客に電車の到着時刻を知らせます。"
+        },
+        {
+          "role": "sdgfeature3",
+          "text": "Small shops sell drinks and snacks near the ticket gates.",
+          "ja": "改札近くの小さな店では飲み物や軽食を売っています。"
+        },
+        {
+          "role": "conclusion",
+          "text": "The station feels full of energy at the start of the day.",
+          "ja": "一日の始まりの駅には活気が感じられます。"
+        }
+      ]
+    },
+    {
+      "id": "writing-short-b1-workshop",
+      "level": "B1",
+      "genre": "Descriptive",
+      "title": "Inside a craft workshop",
+      "ja": "工作工房の中",
+      "zones": [
+        {
+          "role": "intro",
+          "text": "A craft workshop is a place where ideas become physical objects.",
+          "ja": "工作工房は考えが形のある物になる場所です。"
+        },
+        {
+          "role": "sdgfeature1",
+          "text": "Tools are arranged beside a large workbench so that they are easy to reach.",
+          "ja": "工具は取りやすいよう大きな作業台のそばに並んでいます。"
+        },
+        {
+          "role": "sdgfeature2",
+          "text": "Shelves contain pieces of wood, paper and samples of unfinished projects.",
+          "ja": "棚には木片、紙、製作途中の見本があります。"
+        },
+        {
+          "role": "sdgfeature3",
+          "text": "The room smells faintly of wood, and the walls display designs drawn by previous visitors.",
+          "ja": "部屋にはかすかに木の香りがし、壁には以前の利用者が描いた設計が飾られています。"
+        },
+        {
+          "role": "conclusion",
+          "text": "The atmosphere encourages visitors to experiment and create.",
+          "ja": "その雰囲気は利用者が試行錯誤し創作することを促します。"
+        }
+      ]
+    },
+    {
+      "id": "writing-short-b2-market",
+      "level": "B2",
+      "genre": "Descriptive",
+      "title": "An early morning market",
+      "ja": "早朝の市場",
+      "zones": [
+        {
+          "role": "intro",
+          "text": "At dawn, the market gradually transforms from a quiet street into a lively meeting place.",
+          "ja": "夜明けに市場は静かな通りから活気ある交流の場へ徐々に変わります。"
+        },
+        {
+          "role": "sdgfeature1",
+          "text": "Vendors arrange brightly colored fruit beneath canvas awnings.",
+          "ja": "売り手は布の日よけの下に色鮮やかな果物を並べます。"
+        },
+        {
+          "role": "sdgfeature2",
+          "text": "The sound of conversation mixes with the clatter of crates and footsteps.",
+          "ja": "会話の音が木箱の音や足音と混ざります。"
+        },
+        {
+          "role": "sdgfeature3",
+          "text": "Regular customers exchange familiar greetings, while visitors pause to examine unfamiliar products.",
+          "ja": "常連客は親しい挨拶を交わし、訪問者は見慣れない商品を眺めて足を止めます。"
+        },
+        {
+          "role": "conclusion",
+          "text": "The market reveals a community through its ordinary rhythms and interactions.",
+          "ja": "市場は日常のリズムと交流を通して地域の姿を示します。"
+        }
+      ]
+    },
+    {
+      "id": "writing-short-b2-museum-entry",
+      "level": "B2",
+      "genre": "Argumentative",
+      "title": "Should public museums be free?",
+      "ja": "公共博物館は無料にすべきか",
+      "zones": [
+        {
+          "role": "position",
+          "text": "Public museums should provide affordable access to their core collections.",
+          "ja": "公共博物館は主要な収蔵品を手頃に鑑賞できるようにすべきです。"
+        },
+        {
+          "role": "reason",
+          "text": "Reducing admission costs can allow more people to encounter cultural and historical resources.",
+          "ja": "入館料を下げることでより多くの人が文化や歴史の資源に触れられます。"
+        },
+        {
+          "role": "counter",
+          "text": "Critics argue that ticket revenue helps fund conservation and staff.",
+          "ja": "入館料収入は保存活動や職員の費用を支えるという反論があります。"
+        },
+        {
+          "role": "response",
+          "text": "However, public funding and optional paid exhibitions can partly offset lost revenue.",
+          "ja": "しかし公的資金や任意の有料企画展で収入減を一部補えます。"
+        },
+        {
+          "role": "conclusion",
+          "text": "Access and financial sustainability should be considered together.",
+          "ja": "利用機会と財政の持続可能性を同時に考えるべきです。"
+        }
+      ]
+    },
+    {
+      "id": "writing-short-a1-pack",
+      "level": "A1",
+      "genre": "Process",
+      "title": "Packing my school bag",
+      "ja": "通学かばんの準備",
+      "zones": [
+        {
+          "role": "intro",
+          "text": "I pack my bag every evening.",
+          "ja": "毎晩かばんの準備をします。"
+        },
+        {
+          "role": "sdgstep1",
+          "text": "First, I check my timetable.",
+          "ja": "まず時間割を確認します。"
+        },
+        {
+          "role": "sdgstep2",
+          "text": "Next, I put my books in my bag.",
+          "ja": "次に本をかばんに入れます。"
+        },
+        {
+          "role": "sdgstep3",
+          "text": "Finally, I put in my pencil case.",
+          "ja": "最後に筆箱を入れます。"
+        },
+        {
+          "role": "conclusion",
+          "text": "Now I am ready for school.",
+          "ja": "これで学校へ行く準備ができました。"
+        }
+      ]
+    },
+    {
+      "id": "writing-short-b1-interview",
+      "level": "B1",
+      "genre": "Process",
+      "title": "Preparing for an interview",
+      "ja": "面接の準備",
+      "zones": [
+        {
+          "role": "intro",
+          "text": "A good interview begins with thoughtful preparation.",
+          "ja": "よい面接はよく考えた準備から始まります。"
+        },
+        {
+          "role": "sdgstep1",
+          "text": "First, learn about the organization and the purpose of the interview.",
+          "ja": "まず組織と面接の目的について学びます。"
+        },
+        {
+          "role": "sdgstep2",
+          "text": "Next, prepare examples that show your skills and experiences.",
+          "ja": "次に技能や経験を示す具体例を準備します。"
+        },
+        {
+          "role": "sdgstep3",
+          "text": "Finally, practice answering questions aloud and ask someone for feedback.",
+          "ja": "最後に声に出して答える練習をし、誰かに助言を求めます。"
+        },
+        {
+          "role": "conclusion",
+          "text": "Preparation helps you communicate clearly without memorizing every word.",
+          "ja": "準備により一言一句暗記せず明確に伝えられます。"
+        }
+      ]
+    },
+    {
+      "id": "writing-short-b2-sources",
+      "level": "B2",
+      "genre": "Process",
+      "title": "Evaluating an unfamiliar source",
+      "ja": "未知の情報源を評価する",
+      "zones": [
+        {
+          "role": "intro",
+          "text": "Evaluating an unfamiliar source requires more than reading its headline.",
+          "ja": "未知の情報源の評価には見出しを読む以上のことが必要です。"
+        },
+        {
+          "role": "sdgstep1",
+          "text": "First, identify the author, publisher and purpose of the material.",
+          "ja": "まず著者、発行元、資料の目的を確認します。"
+        },
+        {
+          "role": "sdgstep2",
+          "text": "Next, examine the evidence and trace important claims to their original sources.",
+          "ja": "次に根拠を検討し重要な主張を元の情報源までたどります。"
+        },
+        {
+          "role": "sdgstep3",
+          "text": "Finally, compare the account with independent sources and acknowledge unresolved uncertainty.",
+          "ja": "最後に独立した情報源と比較し未解決の不確かさを認めます。"
+        },
+        {
+          "role": "conclusion",
+          "text": "These steps support more reliable judgments about information.",
+          "ja": "こうした手順は情報についてより信頼できる判断を支えます。"
+        }
+      ]
     }
   ]
 };
