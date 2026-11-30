@@ -125,6 +125,126 @@ window.CopeakWritingModels = {
       "CONCLUSION",
       "結論",
       "blue"
+    ],
+    "sdgreason1": [
+      "REASON 1",
+      "理由1",
+      "green"
+    ],
+    "sdgreason2": [
+      "REASON 2",
+      "理由2",
+      "amber"
+    ],
+    "sdgreason3": [
+      "REASON 3",
+      "理由3",
+      "purple"
+    ],
+    "sdgproblemBody": [
+      "PROBLEM",
+      "問題・背景",
+      "green"
+    ],
+    "sdgsolution1": [
+      "SOLUTION 1",
+      "解決策1",
+      "amber"
+    ],
+    "sdgsolution2": [
+      "SOLUTION 2",
+      "解決策2・効果",
+      "purple"
+    ],
+    "sdgargument1": [
+      "ARGUMENT 1",
+      "論点1",
+      "green"
+    ],
+    "sdgargument2": [
+      "ARGUMENT 2",
+      "論点2",
+      "amber"
+    ],
+    "sdgrebuttal": [
+      "COUNTERARGUMENT & RESPONSE",
+      "反論と再反論",
+      "purple"
+    ],
+    "sdgstep1": [
+      "STEP 1",
+      "手順1",
+      "green"
+    ],
+    "sdgstep2": [
+      "STEP 2",
+      "手順2",
+      "amber"
+    ],
+    "sdgstep3": [
+      "STEP 3",
+      "手順3",
+      "purple"
+    ],
+    "sdgshared": [
+      "COMMON POINTS",
+      "共通点",
+      "green"
+    ],
+    "sdgsideA": [
+      "POINT A",
+      "対象Aの特徴",
+      "amber"
+    ],
+    "sdgsideB": [
+      "POINT B",
+      "対象Bの特徴",
+      "purple"
+    ],
+    "sdgcauseBody": [
+      "CAUSE",
+      "原因・要因",
+      "green"
+    ],
+    "sdgeffectBody": [
+      "EFFECT",
+      "影響・結果",
+      "amber"
+    ],
+    "sdgimplication": [
+      "FURTHER IMPLICATION",
+      "さらなる影響・対応",
+      "purple"
+    ],
+    "sdgfeature1": [
+      "FEATURE 1",
+      "特徴1",
+      "green"
+    ],
+    "sdgfeature2": [
+      "FEATURE 2",
+      "特徴2",
+      "amber"
+    ],
+    "sdgfeature3": [
+      "FEATURE 3",
+      "特徴3・詳細",
+      "purple"
+    ],
+    "sdgevent1": [
+      "BEGINNING",
+      "出来事の始まり",
+      "green"
+    ],
+    "sdgevent2": [
+      "DEVELOPMENT",
+      "展開",
+      "amber"
+    ],
+    "sdgevent3": [
+      "OUTCOME",
+      "出来事の結果",
+      "purple"
     ]
   },
   "models": [
@@ -943,6 +1063,652 @@ window.CopeakWritingModels = {
           "role": "essayConclusion",
           "text": "Ultimately, sustainable behavior becomes easier to maintain when educational messages are supported by practical conditions. By improving facilities and giving students an active role in decision-making, schools can create an environment in which environmentally responsible choices become part of everyday life.",
           "ja": "最終的に、教育的なメッセージが実際の条件によって支えられると、持続可能な行動を続けやすくなります。設備を改善し、意思決定に生徒が主体的に関われるようにすることで、環境に配慮した選択が日常生活の一部となる環境を学校は作れます。"
+        }
+      ]
+    },
+    {
+      "id": "writing-sdg-01",
+      "level": "B1",
+      "genre": "Problem & Solution",
+      "title": "How schools can reduce barriers caused by poverty",
+      "ja": "貧困による学習の障壁を学校はどう減らせるか",
+      "format": "five-paragraph",
+      "sdg": 1,
+      "sdgTitle": "No Poverty",
+      "sdgJa": "貧困をなくそう",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "Education can open doors to future opportunities, but students do not all have the same resources at home. Schools can help reduce the effects of poverty by making essential learning materials and activities available to everyone.",
+          "ja": "教育は将来の機会を広げますが、すべての生徒が家庭で同じ資源を持つわけではありません。学校は必要な教材や活動を誰もが利用できるようにして、貧困の影響を軽減できます。"
+        },
+        {
+          "role": "sdgproblemBody",
+          "text": "One barrier is the cost of everyday school life. A student may have difficulty buying notebooks, paying for transport or joining an educational trip. These costs can limit participation even when a student is eager to learn.",
+          "ja": "障壁の一つは日常の学校生活にかかる費用です。ノートの購入、交通費、校外学習の費用に困る生徒もいます。学ぶ意欲があってもこうした費用が参加を制限することがあります。"
+        },
+        {
+          "role": "sdgsolution1",
+          "text": "A practical response is to provide shared materials and confidential financial support. For example, schools could lend devices or books without making students publicly explain their family circumstances.",
+          "ja": "実践的な対応は共用教材と秘密が守られる経済的支援を提供することです。例えば、家庭の事情を公に説明させずに端末や本を貸し出せます。"
+        },
+        {
+          "role": "sdgsolution2",
+          "text": "Schools can also cooperate with local organizations that offer meals, transport or study spaces. This cooperation can help students receive support beyond the classroom while protecting their dignity.",
+          "ja": "学校は食事、交通手段、学習場所を提供する地域団体とも協力できます。この協力は生徒の尊厳を守りながら教室外での支援につながります。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "Schools alone cannot end poverty. However, removing avoidable costs and connecting families with appropriate services can make educational opportunities more equal.",
+          "ja": "学校だけで貧困をなくすことはできません。しかし、避けられる費用を減らし、家庭を適切な支援につなぐことで、教育機会をより平等にできます。"
+        }
+      ]
+    },
+    {
+      "id": "writing-sdg-02",
+      "level": "A2",
+      "genre": "Problem & Solution",
+      "title": "Helping everyone get enough food",
+      "ja": "誰もが十分な食事を取れるようにする",
+      "format": "five-paragraph",
+      "sdg": 2,
+      "sdgTitle": "Zero Hunger",
+      "sdgJa": "飢餓をゼロに",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "Everyone needs enough healthy food. However, some people cannot always get the food they need. Communities can help in several ways.",
+          "ja": "誰もが十分な健康的な食事を必要とします。しかし、必要な食べ物をいつも得られるとは限らない人もいます。地域社会にはさまざまな支援方法があります。"
+        },
+        {
+          "role": "sdgproblemBody",
+          "text": "One problem is that good food is sometimes thrown away, while other people need it. Food is also expensive for some families.",
+          "ja": "問題の一つは、食べられる食品が捨てられる一方、それを必要とする人がいることです。食費が高すぎる家庭もあります。"
+        },
+        {
+          "role": "sdgsolution1",
+          "text": "Shops can give safe, unused food to local food banks. These groups can share it with people who need support.",
+          "ja": "店は安全で未使用の食品を地域のフードバンクに寄付できます。こうした団体は支援が必要な人に食品を届けられます。"
+        },
+        {
+          "role": "sdgsolution2",
+          "text": "Schools can teach students how to plan meals and avoid waste. Local groups can also help families get regular, healthy meals.",
+          "ja": "学校は食事の計画や食品ロスの防ぎ方を教えられます。地域団体も家庭が定期的に健康的な食事を取れるよう支援できます。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "Sharing food responsibly and supporting families are important steps. Everyone should have a chance to eat well.",
+          "ja": "責任を持って食べ物を分け合い、家庭を支援することは重要な一歩です。誰もが十分な食事を取れるべきです。"
+        }
+      ]
+    },
+    {
+      "id": "writing-sdg-03",
+      "level": "A1",
+      "genre": "Opinion",
+      "title": "Small habits for good health",
+      "ja": "健康のための小さな習慣",
+      "format": "five-paragraph",
+      "sdg": 3,
+      "sdgTitle": "Good Health and Well-Being",
+      "sdgJa": "すべての人に健康と福祉を",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "Health is important. I want to stay healthy every day.",
+          "ja": "健康は大切です。私は毎日健康でいたいです。"
+        },
+        {
+          "role": "sdgreason1",
+          "text": "First, I walk to school. Walking helps me move my body.",
+          "ja": "まず、私は歩いて学校へ行きます。歩くことで体を動かせます。"
+        },
+        {
+          "role": "sdgreason2",
+          "text": "Second, I eat fruit and vegetables. I drink water with my meals.",
+          "ja": "次に、果物と野菜を食べます。食事のときには水を飲みます。"
+        },
+        {
+          "role": "sdgreason3",
+          "text": "Third, I go to bed early. I feel better after a good sleep.",
+          "ja": "第三に、早く寝ます。よく眠ると気分がよくなります。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "These small habits help me. I want to keep them every day.",
+          "ja": "これらの小さな習慣は私の役に立ちます。毎日続けたいです。"
+        }
+      ]
+    },
+    {
+      "id": "writing-sdg-04",
+      "level": "B2",
+      "genre": "Argumentative",
+      "title": "Does digital access guarantee quality education?",
+      "ja": "デジタル環境があれば質の高い教育は保証されるか",
+      "format": "five-paragraph",
+      "sdg": 4,
+      "sdgTitle": "Quality Education",
+      "sdgJa": "質の高い教育をみんなに",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "Digital technology has expanded the ways in which learners can access information, communicate with teachers and study independently. Nevertheless, providing devices is not equivalent to providing quality education. Educational institutions must also address the quality of instruction, the accessibility of learning materials and the support available to learners.",
+          "ja": "デジタル技術は学習者が情報にアクセスし、先生と交流し、自立して学ぶ方法を広げました。しかし端末を配ることは質の高い教育を提供することと同じではありません。教育機関は指導の質、教材へのアクセスのしやすさ、学習者への支援にも取り組む必要があります。"
+        },
+        {
+          "role": "sdgargument1",
+          "text": "First, access to information does not automatically develop understanding. Learners need guidance in evaluating sources, organizing knowledge and applying ideas to unfamiliar situations. For example, a teacher can help students compare competing explanations of a scientific concept rather than simply asking them to search for an answer online.",
+          "ja": "第一に、情報にアクセスするだけで理解が深まるわけではありません。情報源を評価し、知識を整理し、未知の状況に考えを応用するには指導が必要です。例えば先生は、単にインターネットで答えを探させるのではなく、科学的概念について異なる説明を比較するよう支援できます。"
+        },
+        {
+          "role": "sdgargument2",
+          "text": "Second, digital materials should be designed for diverse learners. Captions, adjustable text sizes, offline access and clear instructions can remove barriers that might otherwise prevent participation. Accessibility should be considered from the beginning, rather than treated as a minor adjustment after materials have been created.",
+          "ja": "第二に、デジタル教材は多様な学習者のために設計されるべきです。字幕、調整できる文字サイズ、オフラインでの利用、明確な指示は参加を妨げる障壁を取り除けます。アクセシビリティは教材完成後の小さな調整ではなく、最初から考慮すべきです。"
+        },
+        {
+          "role": "sdgrebuttal",
+          "text": "Supporters of rapid digital expansion may argue that distributing devices is the most efficient first step. Although equipment is necessary in many settings, its educational value depends on how it is used. Investment in teacher development and accessible content must therefore accompany investment in hardware.",
+          "ja": "急速なデジタル化の支持者は、端末の配布が最も効率的な第一歩だと主張するかもしれません。多くの場面で機器は必要ですが、教育的価値は使い方次第です。したがって機器への投資に教員研修や利用しやすい教材への投資を伴わせる必要があります。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "Ultimately, quality education requires more than a connection to the internet. By combining appropriate technology with thoughtful teaching and inclusive design, schools can create opportunities for learners to develop knowledge and skills that remain useful beyond the classroom.",
+          "ja": "最終的に質の高い教育にはインターネット接続以上のものが必要です。適切な技術とよく考えられた指導、包摂的な設計を組み合わせることで、学校は教室外でも役立つ知識と技能を伸ばす機会を作れます。"
+        }
+      ]
+    },
+    {
+      "id": "writing-sdg-05",
+      "level": "B1",
+      "genre": "Argumentative",
+      "title": "Should school activities be free from gender stereotypes?",
+      "ja": "学校活動は性別による固定観念から自由であるべきか",
+      "format": "five-paragraph",
+      "sdg": 5,
+      "sdgTitle": "Gender Equality",
+      "sdgJa": "ジェンダー平等を実現しよう",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "Students should be able to discover their interests without feeling limited by gender stereotypes. Schools can support gender equality by offering activities that welcome everyone and by examining the expectations that adults and students communicate.",
+          "ja": "生徒は性別による固定観念に制限されずに興味を見つけられるべきです。学校は誰もが参加できる活動を提供し、大人や生徒が伝える期待を見直すことでジェンダー平等を支援できます。"
+        },
+        {
+          "role": "sdgargument1",
+          "text": "First, stereotypes can influence students' choices. A student may avoid a science club or a dance group because they believe the activity is not suitable for their gender. This can prevent them from developing talents they might enjoy.",
+          "ja": "第一に、固定観念は生徒の選択に影響します。自分の性別に適さないと思い、科学部やダンスの活動を避ける生徒もいるかもしれません。それは楽しめる才能を伸ばす機会を妨げます。"
+        },
+        {
+          "role": "sdgargument2",
+          "text": "Second, schools can show students diverse examples of people in different roles. For instance, introducing women engineers and men working in childcare can help students question narrow ideas about future careers.",
+          "ja": "第二に、学校はさまざまな役割を担う人の多様な例を示せます。例えば女性の技術者や保育に携わる男性を紹介すると、将来の職業についての狭い考え方を見直すきっかけになります。"
+        },
+        {
+          "role": "sdgrebuttal",
+          "text": "Some may say students should simply follow their personal preferences. That is true, but preferences are influenced by social expectations. Creating an open environment helps ensure that choices are genuinely personal.",
+          "ja": "生徒は単に自分の好みに従えばよいと言う人もいるでしょう。それは正しいですが、好みは社会的な期待にも影響されます。開かれた環境を作ることで、本当に自分自身の選択ができるようになります。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "In conclusion, gender equality in school means expanding opportunities rather than forcing identical choices. Every student should be encouraged to explore their interests freely.",
+          "ja": "結論として、学校のジェンダー平等とは同じ選択を強制することではなく、機会を広げることです。すべての生徒が自由に興味を探求できるよう励ますべきです。"
+        }
+      ]
+    },
+    {
+      "id": "writing-sdg-06",
+      "level": "A1",
+      "genre": "Process",
+      "title": "How I save water at home",
+      "ja": "家庭での節水方法",
+      "format": "five-paragraph",
+      "sdg": 6,
+      "sdgTitle": "Clean Water and Sanitation",
+      "sdgJa": "安全な水とトイレを世界中に",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "Clean water is very important. I try to save water at home.",
+          "ja": "きれいな水はとても大切です。私は家で水を節約するようにしています。"
+        },
+        {
+          "role": "sdgstep1",
+          "text": "First, I turn off the tap when I brush my teeth.",
+          "ja": "まず、歯を磨くときは水道の蛇口を閉めます。"
+        },
+        {
+          "role": "sdgstep2",
+          "text": "Next, I take short showers. I do not stay in the shower for a long time.",
+          "ja": "次に、短いシャワーにします。長時間シャワーを浴びません。"
+        },
+        {
+          "role": "sdgstep3",
+          "text": "Finally, I tell my family about saving water. We can help each other.",
+          "ja": "最後に、家族に節水について話します。お互いに協力できます。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "These steps are easy. We all need clean water every day.",
+          "ja": "これらの手順は簡単です。私たちは毎日きれいな水を必要とします。"
+        }
+      ]
+    },
+    {
+      "id": "writing-sdg-07",
+      "level": "A2",
+      "genre": "Compare & Contrast",
+      "title": "Solar energy and energy from fossil fuels",
+      "ja": "太陽エネルギーと化石燃料のエネルギー",
+      "format": "five-paragraph",
+      "sdg": 7,
+      "sdgTitle": "Affordable and Clean Energy",
+      "sdgJa": "エネルギーをみんなに そしてクリーンに",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "We need energy to live and work. Solar energy and energy from fossil fuels are two ways to meet this need.",
+          "ja": "生活や仕事にはエネルギーが必要です。太陽エネルギーと化石燃料のエネルギーは、その必要を満たす二つの方法です。"
+        },
+        {
+          "role": "sdgshared",
+          "text": "Both can help produce electricity for homes, schools and businesses. People use this electricity for lights, computers and many other things.",
+          "ja": "どちらも家庭、学校、企業のための電力を作るのに役立ちます。人々は照明、コンピューターなどにその電気を使います。"
+        },
+        {
+          "role": "sdgsideA",
+          "text": "Burning fossil fuels produces gases that contribute to climate change. It can also produce air pollution.",
+          "ja": "化石燃料を燃やすと気候変動の原因になるガスが発生します。大気汚染を起こすこともあります。"
+        },
+        {
+          "role": "sdgsideB",
+          "text": "Solar panels use sunlight to make electricity without burning fuel. However, they need sunlight, so energy storage or other power sources may be necessary.",
+          "ja": "太陽光パネルは燃料を燃やさずに太陽光から電気を作ります。ただし太陽光が必要なので、蓄電設備や他の電源が必要な場合があります。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "Both energy systems have different features. Using more clean energy and saving electricity can help protect the environment.",
+          "ja": "二つのエネルギーの仕組みには異なる特徴があります。クリーンエネルギーを増やし節電することは環境保護に役立ちます。"
+        }
+      ]
+    },
+    {
+      "id": "writing-sdg-08",
+      "level": "B2",
+      "genre": "Argumentative",
+      "title": "Should companies prioritize decent work as well as growth?",
+      "ja": "企業は成長と同じように働きがいのある人間らしい仕事を重視すべきか",
+      "format": "five-paragraph",
+      "sdg": 8,
+      "sdgTitle": "Decent Work and Economic Growth",
+      "sdgJa": "働きがいも経済成長も",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "Economic growth is often measured through rising production, increased sales and expanding employment. However, the number of jobs created tells us little about the conditions in which people work. Businesses should pursue growth while ensuring that employees have safe working environments, fair treatment and meaningful opportunities to develop their skills.",
+          "ja": "経済成長は生産の増加、売上の拡大、雇用の増加で測られることがよくあります。しかし、作られた仕事の数だけでは労働条件はほとんど分かりません。企業は安全な職場、公正な待遇、技能を伸ばす有意義な機会を確保しながら成長を追求すべきです。"
+        },
+        {
+          "role": "sdgargument1",
+          "text": "One reason is that poor working conditions can undermine long-term productivity. Employees who experience excessive workloads or feel unable to raise concerns may struggle to perform consistently. Reasonable working hours, appropriate training and effective communication can support a workforce that is better prepared to contribute over time.",
+          "ja": "理由の一つは、悪い労働条件が長期的な生産性を損なう可能性があることです。過度な仕事量に直面したり、懸念を伝えられないと感じたりする従業員は、安定した能力発揮が難しくなるかもしれません。適切な労働時間、研修、効果的な意思疎通は長期的に貢献できる労働力を支えます。"
+        },
+        {
+          "role": "sdgargument2",
+          "text": "Another consideration is the distribution of economic benefits. When workers receive fair compensation and opportunities for advancement, they are better positioned to participate in the wider economy. Businesses can contribute to stronger communities through transparent employment practices and investment in their staff.",
+          "ja": "もう一つの観点は経済的利益の分配です。労働者が公正な報酬と昇進の機会を得れば、より広い経済活動に参加しやすくなります。企業は透明な雇用慣行と従業員への投資を通じて地域社会の強化に貢献できます。"
+        },
+        {
+          "role": "sdgrebuttal",
+          "text": "Critics may argue that improving working conditions increases costs, especially for small businesses. This concern deserves attention, but it does not justify unsafe or unfair employment. Gradual improvements, cooperation across industries and appropriate public support can help businesses meet their responsibilities while remaining competitive.",
+          "ja": "批判する人は、労働条件の改善が特に中小企業の費用を増やすと主張するかもしれません。この懸念には注意が必要ですが、危険または不公正な雇用を正当化するものではありません。段階的な改善、業界を超えた協力、適切な公的支援によって、競争力を保ちつつ責任を果たせます。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "In conclusion, economic success should be assessed not only by how much a business grows but also by how its growth affects people. Decent work is an essential component of sustainable economic development rather than an optional benefit.",
+          "ja": "結論として、経済的成功は企業の成長量だけでなく、その成長が人々に与える影響でも評価すべきです。人間らしい仕事は任意の恩恵ではなく、持続可能な経済発展の不可欠な要素です。"
+        }
+      ]
+    },
+    {
+      "id": "writing-sdg-09",
+      "level": "B1",
+      "genre": "Cause & Effect",
+      "title": "How reliable internet can support rural communities",
+      "ja": "安定したインターネットが農村地域を支える仕組み",
+      "format": "five-paragraph",
+      "sdg": 9,
+      "sdgTitle": "Industry, Innovation and Infrastructure",
+      "sdgJa": "産業と技術革新の基盤をつくろう",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "People in rural communities may live far from schools, hospitals and business centers. Reliable internet infrastructure can reduce some of these difficulties and create new opportunities for education and economic activity.",
+          "ja": "農村地域の人々は学校、病院、商業の中心地から遠く離れて暮らしていることがあります。安定したインターネット基盤はこうした困難の一部を減らし、教育や経済活動の新しい機会を作れます。"
+        },
+        {
+          "role": "sdgcauseBody",
+          "text": "One reason internet access matters is that distance makes some services difficult to reach. Students may have limited access to specialized classes, and small businesses may struggle to find customers outside their area.",
+          "ja": "インターネット接続が重要な理由の一つは、距離によって利用しにくいサービスがあることです。生徒は専門的な授業を受けにくく、小規模事業者は地域外の顧客を見つけるのに苦労するかもしれません。"
+        },
+        {
+          "role": "sdgeffectBody",
+          "text": "With a reliable connection, students can take online lessons and communicate with teachers in other places. This can expand their learning opportunities without requiring them to travel long distances every day.",
+          "ja": "安定した接続があれば、生徒はオンライン授業を受け、他の場所の先生と交流できます。毎日長距離を移動しなくても学習機会を広げられます。"
+        },
+        {
+          "role": "sdgimplication",
+          "text": "Local businesses can also use online platforms to introduce their products to new customers. However, this benefit depends on affordable connections and training that helps people use digital tools effectively.",
+          "ja": "地域の事業者もオンラインプラットフォームで新しい顧客に商品を紹介できます。ただしこの利点は手頃な接続費用やデジタルツールを効果的に使うための研修に左右されます。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "Overall, reliable infrastructure can help reduce the disadvantages of distance. Combining better networks with affordable services and practical training can make innovation more accessible.",
+          "ja": "全体として、安定した基盤は距離による不利を軽減できます。よりよい通信網と手頃なサービス、実践的な研修を組み合わせれば、技術革新をより利用しやすくできます。"
+        }
+      ]
+    },
+    {
+      "id": "writing-sdg-10",
+      "level": "B2",
+      "genre": "Compare & Contrast",
+      "title": "Equality and equity in public services",
+      "ja": "公共サービスにおける平等と公平",
+      "format": "five-paragraph",
+      "sdg": 10,
+      "sdgTitle": "Reduced Inequalities",
+      "sdgJa": "人や国の不平等をなくそう",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "Public institutions often aim to provide equal opportunities, yet the concepts of equality and equity are not identical. Equality generally emphasizes providing the same resources or treatment, while equity considers differences in people's circumstances. Understanding both approaches is important when designing services intended to reduce inequality.",
+          "ja": "公共機関は平等な機会の提供を目指しますが、平等と公平の概念は同一ではありません。平等は一般に同じ資源や待遇の提供を重視し、公平は人々の状況の違いを考慮します。不平等を減らすサービスの設計には両方の理解が重要です。"
+        },
+        {
+          "role": "sdgshared",
+          "text": "The two approaches share a commitment to fairness and human dignity. Both seek to prevent arbitrary exclusion from services such as education, health care and public transport. Clear rules that apply consistently can protect individuals against discrimination and provide a basis for accountability.",
+          "ja": "二つの方法は公正さと人間の尊厳を重視する点で共通します。教育、医療、公共交通などのサービスから恣意的に排除されることを防ごうとします。一貫して適用される明確な規則は差別から個人を守り、説明責任の基盤になります。"
+        },
+        {
+          "role": "sdgsideA",
+          "text": "An equality-based approach might offer every student the same textbook and the same amount of classroom time. This is relatively straightforward to administer and establishes a common entitlement. However, identical resources may not be sufficient for learners who face barriers related to disability, language or financial circumstances.",
+          "ja": "平等に基づく方法では、すべての生徒に同じ教科書と同じ授業時間を提供するかもしれません。管理が比較的容易で、共通の権利を確立します。しかし障害、言語、経済的状況による障壁のある学習者には、同じ資源だけでは十分でない場合があります。"
+        },
+        {
+          "role": "sdgsideB",
+          "text": "An equity-based approach would provide additional support according to relevant needs. For example, accessible formats or language assistance could help students participate in the same lessons as their classmates. Such adjustments require careful criteria and transparent decisions to ensure that support is appropriate rather than arbitrary.",
+          "ja": "公平に基づく方法では、関連する必要性に応じて追加支援を提供します。例えば利用しやすい形式や言語支援は、同級生と同じ授業に参加する助けになります。こうした調整には恣意的でなく適切な支援を確保するため、慎重な基準と透明な決定が必要です。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "Ultimately, equality and equity should complement each other. Universal rights provide a shared foundation, while targeted support can remove obstacles that prevent people from exercising those rights. Institutions that combine these principles are better positioned to promote meaningful participation.",
+          "ja": "最終的に平等と公平は互いを補うべきです。普遍的な権利は共通の基盤を提供し、対象を絞った支援はその権利の行使を妨げる障壁を取り除けます。これらの原則を組み合わせる機関は実質的な参加を促しやすくなります。"
+        }
+      ]
+    },
+    {
+      "id": "writing-sdg-11",
+      "level": "A2",
+      "genre": "Opinion",
+      "title": "Why towns need more safe walking spaces",
+      "ja": "まちに安全な歩行空間が必要な理由",
+      "format": "five-paragraph",
+      "sdg": 11,
+      "sdgTitle": "Sustainable Cities and Communities",
+      "sdgJa": "住み続けられるまちづくりを",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "Many people use cars every day. I think towns should also make it easier and safer for people to walk.",
+          "ja": "多くの人は毎日車を使います。まちは歩きやすく安全な環境も整えるべきだと思います。"
+        },
+        {
+          "role": "sdgreason1",
+          "text": "First, safe paths help children and older people move around. They can go to school or shops with fewer worries.",
+          "ja": "第一に、安全な歩道は子どもや高齢者の移動を助けます。心配を減らして学校や店に行けます。"
+        },
+        {
+          "role": "sdgreason2",
+          "text": "Second, walking is a way to exercise. People can move their bodies during everyday trips instead of spending extra time on exercise.",
+          "ja": "第二に、歩くことは運動の一つです。運動に別の時間を使わず、日常の移動で体を動かせます。"
+        },
+        {
+          "role": "sdgreason3",
+          "text": "Finally, walking can reduce car use for short trips. This may help reduce traffic and pollution near busy streets.",
+          "ja": "最後に、歩くことで短い移動の車利用を減らせます。混雑した道路の交通量や汚染の削減に役立つかもしれません。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "For these reasons, towns should build safe, accessible walking paths. Better streets can benefit many people.",
+          "ja": "これらの理由から、まちは安全で利用しやすい歩道を整備すべきです。よりよい道路は多くの人の役に立ちます。"
+        }
+      ]
+    },
+    {
+      "id": "writing-sdg-12",
+      "level": "A1",
+      "genre": "Process",
+      "title": "Using things for longer",
+      "ja": "物を長く使う",
+      "format": "five-paragraph",
+      "sdg": 12,
+      "sdgTitle": "Responsible Consumption and Production",
+      "sdgJa": "つくる責任 つかう責任",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "We use many things every day. I try to use my things for a long time.",
+          "ja": "私たちは毎日多くの物を使います。私は物を長く使うようにしています。"
+        },
+        {
+          "role": "sdgstep1",
+          "text": "First, I take care of my school bag. I keep it clean.",
+          "ja": "まず、通学かばんを大切にします。きれいに保ちます。"
+        },
+        {
+          "role": "sdgstep2",
+          "text": "Next, I fix small problems when I can. I do not always buy new things.",
+          "ja": "次に、できるときは小さな故障を直します。いつも新しい物を買うわけではありません。"
+        },
+        {
+          "role": "sdgstep3",
+          "text": "Finally, I give books I no longer need to friends.",
+          "ja": "最後に、不要になった本を友達に譲ります。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "These actions can reduce waste. We can all use things carefully.",
+          "ja": "これらの行動はごみを減らせます。誰もが物を大切に使えます。"
+        }
+      ]
+    },
+    {
+      "id": "writing-sdg-13",
+      "level": "B1",
+      "genre": "Cause & Effect",
+      "title": "Why cities need to prepare for hotter summers",
+      "ja": "都市がより暑い夏に備えるべき理由",
+      "format": "five-paragraph",
+      "sdg": 13,
+      "sdgTitle": "Climate Action",
+      "sdgJa": "気候変動に具体的な対策を",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "Climate change is increasing the risk of extreme heat in many places. Cities need to understand why heat can become dangerous and how thoughtful planning can protect residents during hot weather.",
+          "ja": "気候変動は多くの場所で猛暑のリスクを高めています。都市は暑さが危険になる理由と、よく考えられた計画が暑い時期に住民を守る仕組みを理解する必要があります。"
+        },
+        {
+          "role": "sdgcauseBody",
+          "text": "One factor is the design of urban areas. Dark roads and buildings absorb heat from the sun, while places with few trees provide limited shade. These conditions can make some neighborhoods particularly uncomfortable during hot days.",
+          "ja": "要因の一つは都市部の設計です。暗い色の道路や建物は太陽の熱を吸収し、木が少ない場所には日陰があまりありません。このような条件は暑い日に一部の地域を特に過ごしにくくします。"
+        },
+        {
+          "role": "sdgeffectBody",
+          "text": "Extreme heat can affect daily activities and health. Outdoor workers may need additional breaks, and older residents or people with certain health conditions may need access to cooler indoor spaces.",
+          "ja": "猛暑は日常活動や健康に影響します。屋外で働く人は追加の休憩が必要になる場合があり、高齢者や特定の健康状態にある人は涼しい屋内空間を利用する必要があるかもしれません。"
+        },
+        {
+          "role": "sdgimplication",
+          "text": "Cities can respond by planting suitable trees, creating shaded public areas and sharing clear heat warnings. These measures can reduce exposure to heat, although they must be planned alongside efforts to reduce greenhouse gas emissions.",
+          "ja": "都市は適切な樹木を植え、日陰のある公共空間を作り、明確な暑さの警報を共有することで対応できます。これらの対策は暑さへの曝露を減らせますが、温室効果ガス削減の取り組みと並行して計画する必要があります。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "In conclusion, preparing for hotter summers is part of protecting public health and building resilient cities. Both climate action and practical local preparation are necessary.",
+          "ja": "結論として、より暑い夏への備えは公衆衛生を守り、変化に強い都市を作る取り組みの一部です。気候変動対策と実践的な地域の備えの両方が必要です。"
+        }
+      ]
+    },
+    {
+      "id": "writing-sdg-14",
+      "level": "A2",
+      "genre": "Problem & Solution",
+      "title": "Keeping plastic out of the ocean",
+      "ja": "海にプラスチックを流さないために",
+      "format": "five-paragraph",
+      "sdg": 14,
+      "sdgTitle": "Life Below Water",
+      "sdgJa": "海の豊かさを守ろう",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "The ocean is home to many kinds of life. Plastic waste can harm ocean animals, so we should stop it from reaching the sea.",
+          "ja": "海はさまざまな生き物のすみかです。プラスチックごみは海の動物に害を与えるため、海に流れ込むのを防ぐべきです。"
+        },
+        {
+          "role": "sdgproblemBody",
+          "text": "Plastic left on streets can enter rivers when it rains. Some waste then travels from rivers to the ocean.",
+          "ja": "道に捨てられたプラスチックは雨が降ると川に入ることがあります。一部のごみは川から海へ流れます。"
+        },
+        {
+          "role": "sdgsolution1",
+          "text": "People can use reusable bags and bottles. They can also put waste in the correct bins instead of leaving it outside.",
+          "ja": "人々は繰り返し使える袋やボトルを利用できます。ごみを外に放置せず、正しいごみ箱に入れることもできます。"
+        },
+        {
+          "role": "sdgsolution2",
+          "text": "Schools and local groups can organize cleanups and teach people about ocean pollution. Shops can offer products with less unnecessary packaging.",
+          "ja": "学校や地域団体は清掃活動を行い、海洋汚染について教えられます。店は不要な包装の少ない商品を提供できます。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "Keeping plastic out of rivers and oceans needs action from many people. Small daily choices and better waste systems can work together.",
+          "ja": "川や海にプラスチックを流さないためには、多くの人の行動が必要です。日々の小さな選択とよりよいごみ処理の仕組みは相互に役立ちます。"
+        }
+      ]
+    },
+    {
+      "id": "writing-sdg-15",
+      "level": "A1",
+      "genre": "Descriptive",
+      "title": "A garden for insects and birds",
+      "ja": "昆虫や鳥のための庭",
+      "format": "five-paragraph",
+      "sdg": 15,
+      "sdgTitle": "Life on Land",
+      "sdgJa": "陸の豊かさも守ろう",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "Our school has a small garden. Many living things can come there.",
+          "ja": "私たちの学校には小さな庭があります。多くの生き物がそこに来られます。"
+        },
+        {
+          "role": "sdgfeature1",
+          "text": "There are flowers in the garden. Bees and butterflies visit them.",
+          "ja": "庭には花があります。ハチやチョウが花を訪れます。"
+        },
+        {
+          "role": "sdgfeature2",
+          "text": "There are some trees, too. Small birds can sit in the trees.",
+          "ja": "木も何本かあります。小さな鳥が木に止まれます。"
+        },
+        {
+          "role": "sdgfeature3",
+          "text": "We water the plants and watch the animals quietly. We do not hurt them.",
+          "ja": "私たちは植物に水をやり、静かに動物を観察します。傷つけません。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "I like our garden. It is a place for people and nature.",
+          "ja": "私は学校の庭が好きです。人と自然のための場所です。"
+        }
+      ]
+    },
+    {
+      "id": "writing-sdg-16",
+      "level": "B2",
+      "genre": "Argumentative",
+      "title": "Why fair rules and open dialogue matter in schools",
+      "ja": "公正な規則と開かれた対話が学校で重要な理由",
+      "format": "five-paragraph",
+      "sdg": 16,
+      "sdgTitle": "Peace, Justice and Strong Institutions",
+      "sdgJa": "平和と公正をすべての人に",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "Peaceful communities depend not only on the absence of conflict but also on institutions that people can trust. Schools provide an important setting in which young people can experience fairness and learn how disagreements should be addressed. Clear rules, opportunities for dialogue and accountable decisions can contribute to this learning.",
+          "ja": "平和な地域社会は紛争がないことだけでなく、人々が信頼できる制度にも依存します。学校は若者が公正さを経験し、意見の対立にどう対処すべきか学ぶ重要な場です。明確な規則、対話の機会、説明責任のある決定はこの学びに貢献できます。"
+        },
+        {
+          "role": "sdgargument1",
+          "text": "First, transparent rules help individuals understand what is expected of them. When similar situations are treated consistently, students are less likely to view decisions as arbitrary. Explaining the reasons behind rules can also encourage students to consider their purpose rather than merely obey them.",
+          "ja": "第一に、透明性のある規則は自分に何が求められているか理解する助けになります。似た状況が一貫して扱われれば、決定を恣意的だと見る可能性は低くなります。規則の理由を説明することは、単に従うだけでなく目的を考えるよう促します。"
+        },
+        {
+          "role": "sdgargument2",
+          "text": "Second, students need safe ways to express concerns. A school might establish a confidential reporting system and regular opportunities for student representatives to discuss issues with staff. These mechanisms can help identify problems before they develop into more serious conflicts.",
+          "ja": "第二に、生徒は懸念を安全に表明できる方法を必要とします。学校は秘密が守られる相談制度や、生徒代表が教職員と問題を話し合う定期的な機会を設けられます。この仕組みは問題がより深刻な対立に発展する前に把握する助けになります。"
+        },
+        {
+          "role": "sdgrebuttal",
+          "text": "Some educators may worry that open discussion could weaken school authority. However, listening to students does not require accepting every demand. When staff explain decisions, protect confidentiality and apply rules fairly, participation can strengthen trust without removing necessary boundaries.",
+          "ja": "開かれた議論が学校の権威を弱めると心配する教育者もいるかもしれません。しかし生徒の話を聞くことはすべての要求を受け入れることではありません。教職員が決定を説明し、秘密を守り、規則を公正に適用すれば、必要な境界をなくすことなく参加を通じて信頼を強められます。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "In conclusion, schools can help prepare students for peaceful democratic participation by modeling fair procedures and respectful dialogue. Such experiences demonstrate that justice involves both clear responsibilities and meaningful opportunities to be heard.",
+          "ja": "結論として、学校は公正な手続きと尊重し合う対話の手本を示し、平和的で民主的な参加に生徒を備えさせられます。こうした経験は、公正さには明確な責任と意見を聞いてもらえる実質的な機会の両方が必要であることを示します。"
+        }
+      ]
+    },
+    {
+      "id": "writing-sdg-17",
+      "level": "A2",
+      "genre": "Narrative",
+      "title": "Our international school project",
+      "ja": "私たちの国際学校プロジェクト",
+      "format": "five-paragraph",
+      "sdg": 17,
+      "sdgTitle": "Partnerships for the Goals",
+      "sdgJa": "パートナーシップで目標を達成しよう",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "Last month, our class started an online project with students in another country. We wanted to learn how young people could help the environment.",
+          "ja": "先月、私たちのクラスは他の国の生徒とオンラインプロジェクトを始めました。若者が環境のために何ができるか学びたいと思いました。"
+        },
+        {
+          "role": "sdgevent1",
+          "text": "At first, we shared pictures of our towns. We found that both groups had problems with waste, but our local systems were different.",
+          "ja": "最初に町の写真を共有しました。どちらのグループにもごみの問題がありましたが、地域の仕組みは異なると分かりました。"
+        },
+        {
+          "role": "sdgevent2",
+          "text": "Then we worked in small teams and made posters about reducing waste. We helped each other understand difficult English words.",
+          "ja": "それから小グループで協力し、ごみを減らすためのポスターを作りました。難しい英単語を理解できるよう助け合いました。"
+        },
+        {
+          "role": "sdgevent3",
+          "text": "At the final meeting, each team showed its ideas. We chose one action to try in both schools and agreed to share our results.",
+          "ja": "最後の交流で各チームが考えを発表しました。両校で試す行動を一つ選び、結果を共有することにしました。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "The project taught me that people can learn from each other across borders. Working together can help us find better solutions.",
+          "ja": "このプロジェクトを通じて国境を越えて互いに学べることを知りました。協力することでよりよい解決策を見つけられます。"
         }
       ]
     }
