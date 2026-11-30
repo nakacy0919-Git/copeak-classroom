@@ -100,6 +100,31 @@ window.CopeakWritingModels = {
       "RESPONSE",
       "再反論",
       "purple"
+    ],
+    "essayIntro": [
+      "INTRODUCTION",
+      "序論",
+      "blue"
+    ],
+    "body1": [
+      "BODY 1",
+      "本論1",
+      "green"
+    ],
+    "body2": [
+      "BODY 2",
+      "本論2",
+      "amber"
+    ],
+    "body3": [
+      "BODY 3",
+      "本論3",
+      "purple"
+    ],
+    "essayConclusion": [
+      "CONCLUSION",
+      "結論",
+      "blue"
     ]
   },
   "models": [
@@ -498,6 +523,426 @@ window.CopeakWritingModels = {
           "role": "conclusion",
           "text": "Both types are valuable, and students can choose the one they enjoy most.",
           "ja": "どちらにも価値があり、生徒は自分が最も楽しめる方を選べます。"
+        }
+      ]
+    },
+    {
+      "id": "writing-essay-a1-books",
+      "level": "A1",
+      "genre": "Opinion",
+      "title": "Reading every day",
+      "ja": "毎日の読書",
+      "format": "five-paragraph",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "I like reading books. I think reading every day is a good idea.",
+          "ja": "私は本を読むのが好きです。毎日読書をするのはよいことだと思います。"
+        },
+        {
+          "role": "body1",
+          "text": "First, books teach us new words. I write new words in my notebook.",
+          "ja": "まず、本は新しい言葉を教えてくれます。私は新しい言葉をノートに書きます。"
+        },
+        {
+          "role": "body2",
+          "text": "Second, books are fun. I like stories about animals.",
+          "ja": "次に、本は楽しいです。私は動物についての物語が好きです。"
+        },
+        {
+          "role": "body3",
+          "text": "Third, I can read at home. I read before I go to bed.",
+          "ja": "第三に、家で読書ができます。私は寝る前に本を読みます。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "Reading is easy and fun. I want to read a little every day.",
+          "ja": "読書は手軽で楽しいです。毎日少しずつ読みたいです。"
+        }
+      ]
+    },
+    {
+      "id": "writing-essay-a1-school",
+      "level": "A1",
+      "genre": "Descriptive",
+      "title": "My favorite place at school",
+      "ja": "学校で一番好きな場所",
+      "format": "five-paragraph",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "My school has many rooms. My favorite place is the school library.",
+          "ja": "私の学校にはたくさんの部屋があります。一番好きな場所は学校の図書室です。"
+        },
+        {
+          "role": "body1",
+          "text": "There are many books in the library. I can find books about sports and music.",
+          "ja": "図書室には本がたくさんあります。スポーツや音楽についての本を見つけられます。"
+        },
+        {
+          "role": "body2",
+          "text": "The library has big windows. It is bright and quiet.",
+          "ja": "図書室には大きな窓があります。明るくて静かです。"
+        },
+        {
+          "role": "body3",
+          "text": "I often go there with my friend. We read books after lunch.",
+          "ja": "私はよく友達とそこへ行きます。昼食後に本を読みます。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "I feel happy in the library. It is a special place for me.",
+          "ja": "図書室にいると幸せな気持ちになります。私にとって特別な場所です。"
+        }
+      ]
+    },
+    {
+      "id": "writing-essay-a1-english",
+      "level": "A1",
+      "genre": "Opinion",
+      "title": "Why I learn English",
+      "ja": "私が英語を学ぶ理由",
+      "format": "five-paragraph",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "English is my favorite subject. I want to learn more English.",
+          "ja": "英語は私の一番好きな教科です。もっと英語を学びたいです。"
+        },
+        {
+          "role": "body1",
+          "text": "First, I want to talk with people from other countries. I want to make new friends.",
+          "ja": "まず、他の国の人々と話したいです。新しい友達を作りたいです。"
+        },
+        {
+          "role": "body2",
+          "text": "Second, I like English songs. I want to understand the words.",
+          "ja": "次に、英語の歌が好きです。歌詞を理解したいです。"
+        },
+        {
+          "role": "body3",
+          "text": "Third, I want to travel. English can help me on my trips.",
+          "ja": "第三に、旅行をしたいです。英語は旅行で役立ちます。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "English is useful for me. I want to study it every day.",
+          "ja": "英語は私にとって役立ちます。毎日勉強したいです。"
+        }
+      ]
+    },
+    {
+      "id": "writing-essay-a2-books",
+      "level": "A2",
+      "genre": "Opinion",
+      "title": "Should students read every day?",
+      "ja": "生徒は毎日読書をするべきか",
+      "format": "five-paragraph",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "Some students think reading is only for school. However, I believe that everyone should read a little every day for three reasons.",
+          "ja": "読書は学校のためだけにするものだと思う生徒もいます。しかし、私は三つの理由から、誰もが毎日少し読書をするべきだと思います。"
+        },
+        {
+          "role": "body1",
+          "text": "First, reading helps us learn new words. When we find an interesting word in a story, we can remember it more easily.",
+          "ja": "第一に、読書は新しい言葉を学ぶのに役立ちます。物語の中で興味深い言葉を見つけると、より簡単に覚えられます。"
+        },
+        {
+          "role": "body2",
+          "text": "Second, books teach us about the world. For example, we can learn about different countries without leaving our homes.",
+          "ja": "第二に、本は世界について教えてくれます。例えば、家にいながらさまざまな国について学べます。"
+        },
+        {
+          "role": "body3",
+          "text": "Finally, reading is a good way to relax. A short story before bed can help us feel calm after a busy day.",
+          "ja": "最後に、読書はリラックスするよい方法です。寝る前に短い物語を読むと、忙しい一日の後に落ち着けます。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "For these reasons, daily reading is a useful habit. Even ten minutes can make a difference.",
+          "ja": "これらの理由から、毎日の読書は役立つ習慣です。たった10分でも違いが生まれます。"
+        }
+      ]
+    },
+    {
+      "id": "writing-essay-a2-phones",
+      "level": "A2",
+      "genre": "Compare & Contrast",
+      "title": "Studying with books and tablets",
+      "ja": "本とタブレットでの学習",
+      "format": "five-paragraph",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "Students can study with paper books or tablets. Both are useful, but they have different strengths.",
+          "ja": "生徒は紙の本やタブレットで勉強できます。どちらも役立ちますが、それぞれ異なる長所があります。"
+        },
+        {
+          "role": "body1",
+          "text": "Both books and tablets give us information. We can read lessons, learn new words and review what we studied in class.",
+          "ja": "本もタブレットも情報を与えてくれます。授業の内容を読み、新しい言葉を学び、授業で学んだことを復習できます。"
+        },
+        {
+          "role": "body2",
+          "text": "Paper books are easy to use anywhere. They do not need electricity, and we can write notes on the pages.",
+          "ja": "紙の本はどこでも簡単に使えます。電気が不要で、ページにメモを書けます。"
+        },
+        {
+          "role": "body3",
+          "text": "Tablets can hold many books. We can also listen to English, watch videos and look up words quickly.",
+          "ja": "タブレットには多くの本を入れられます。英語を聞いたり、動画を見たり、単語をすぐに調べたりもできます。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "I think both tools are helpful. Students should choose the best one for each learning activity.",
+          "ja": "どちらの道具も役立つと思います。生徒は学習活動ごとに最適なものを選ぶべきです。"
+        }
+      ]
+    },
+    {
+      "id": "writing-essay-a2-environment",
+      "level": "A2",
+      "genre": "Problem & Solution",
+      "title": "Less plastic at school",
+      "ja": "学校でプラスチックごみを減らす",
+      "format": "five-paragraph",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "Our school uses many plastic bags and bottles. We can make less plastic waste by changing a few daily habits.",
+          "ja": "私たちの学校では多くのプラスチック袋やボトルを使っています。日々の習慣を少し変えることで、プラスチックごみを減らせます。"
+        },
+        {
+          "role": "body1",
+          "text": "One problem is that students often buy drinks in plastic bottles. Many of these bottles are used only once.",
+          "ja": "問題の一つは、生徒がペットボトル入りの飲み物をよく買うことです。多くのボトルは一度しか使われません。"
+        },
+        {
+          "role": "body2",
+          "text": "First, students can bring their own water bottles. They can fill them at home or at school.",
+          "ja": "まず、生徒は自分の水筒を持参できます。家や学校で水を入れられます。"
+        },
+        {
+          "role": "body3",
+          "text": "Second, the school can put clear signs near recycling bins. These signs can help everyone put waste in the right place.",
+          "ja": "次に、学校は資源回収箱の近くに分かりやすい表示を置けます。表示があれば、誰もが正しい場所にごみを入れやすくなります。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "Small changes are easy to start. If we work together, our school can produce less plastic waste.",
+          "ja": "小さな変化は始めやすいものです。協力すれば、学校のプラスチックごみを減らせます。"
+        }
+      ]
+    },
+    {
+      "id": "writing-essay-b1-books",
+      "level": "B1",
+      "genre": "Opinion",
+      "title": "Why schools should encourage daily reading",
+      "ja": "学校が毎日の読書を奨励すべき理由",
+      "format": "five-paragraph",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "Students today have many ways to spend their free time, from watching videos to playing games. Although these activities can be enjoyable, schools should also encourage daily reading because it develops language skills, broadens perspectives and supports independent learning.",
+          "ja": "今日の生徒には、動画を見ることやゲームをすることなど、自由時間の過ごし方がたくさんあります。これらも楽しい活動ですが、読書は言語能力を伸ばし、視野を広げ、自立した学習を支えるため、学校は毎日の読書も奨励すべきです。"
+        },
+        {
+          "role": "body1",
+          "text": "First, reading regularly improves language skills. Students meet unfamiliar words in meaningful situations and see how sentences are connected. For instance, reading short English stories can help them notice expressions that they can later use in their own writing.",
+          "ja": "第一に、定期的な読書は言語能力を向上させます。生徒は意味のある状況で未知の語に出会い、文がどのようにつながるかを理解します。例えば、短い英語の物語を読むと、後で自分の作文に使える表現に気付けます。"
+        },
+        {
+          "role": "body2",
+          "text": "Second, reading introduces students to different ways of thinking. A novel about a person from another culture may encourage readers to consider experiences unlike their own. This can help them become more understanding of others.",
+          "ja": "第二に、読書は異なる考え方を生徒に紹介します。別の文化の人物を描く小説は、自分とは異なる経験を考えるきっかけになります。それによって、他者への理解を深められます。"
+        },
+        {
+          "role": "body3",
+          "text": "Third, daily reading builds independent learning habits. When students choose books that match their interests, they learn to take responsibility for their own learning instead of always waiting for instructions from teachers.",
+          "ja": "第三に、毎日の読書は自立した学習習慣を育てます。興味に合った本を選ぶと、いつも先生の指示を待つのではなく、自分の学習に責任を持つことを学びます。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "In conclusion, reading offers benefits that go beyond improving test scores. Schools can support students by providing a short daily reading period and allowing them to choose books they genuinely enjoy.",
+          "ja": "結論として、読書にはテストの得点向上を超えた利点があります。学校は毎日短い読書時間を設け、生徒が本当に楽しめる本を選べるようにすることで支援できます。"
+        }
+      ]
+    },
+    {
+      "id": "writing-essay-b1-ai",
+      "level": "B1",
+      "genre": "Argumentative",
+      "title": "Should students use AI for homework?",
+      "ja": "宿題にAIを使うべきか",
+      "format": "five-paragraph",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "Artificial intelligence is becoming a common tool for students. Some people worry that it will make students less independent. I believe AI can be useful for homework, provided that students use it to support their thinking rather than replace it.",
+          "ja": "人工知能は生徒にとって身近な道具になりつつあります。生徒の自立性が失われることを心配する人もいます。私は、自分で考えることの代わりではなく、それを支援するために使うなら、AIは宿題に役立つと思います。"
+        },
+        {
+          "role": "body1",
+          "text": "One advantage is that AI can explain difficult ideas in different ways. For example, a student who does not understand an English grammar rule can ask for another explanation and then try to solve a similar problem independently.",
+          "ja": "利点の一つは、AIが難しい考え方を異なる方法で説明できることです。例えば、英文法の規則が分からない生徒は別の説明を求め、その後、自力で似た問題を解くことができます。"
+        },
+        {
+          "role": "body2",
+          "text": "AI can also provide feedback on a first draft. Students can compare suggested changes with their original sentences and decide which suggestions improve the meaning. This makes revision a more active learning process.",
+          "ja": "AIは最初の下書きに対する助言も提供できます。生徒は提案された変更を元の文と比較し、どの提案が意味をよりよく伝えるか判断できます。こうして推敲がより主体的な学習過程になります。"
+        },
+        {
+          "role": "body3",
+          "text": "However, copying an AI answer without checking it prevents meaningful learning. Teachers should therefore set clear rules, such as requiring students to write their own first drafts and explain the changes they make.",
+          "ja": "しかし、AIの回答を確認せずに写すと、意味のある学習が妨げられます。そのため先生は、最初の下書きを自分で書き、加えた変更を説明させるなど、明確なルールを設けるべきです。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "To conclude, AI should not do homework for students. With appropriate guidance, it can help them understand problems, improve their work and become more independent learners.",
+          "ja": "結論として、AIが生徒の代わりに宿題をするべきではありません。適切な指導があれば、問題を理解し、成果物を改善し、より自立した学習者になるのを助けられます。"
+        }
+      ]
+    },
+    {
+      "id": "writing-essay-b1-exchange",
+      "level": "B1",
+      "genre": "Cause & Effect",
+      "title": "How international exchanges change students",
+      "ja": "国際交流は生徒をどう変えるか",
+      "format": "five-paragraph",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "Many students study English for years without having opportunities to communicate with people abroad. International exchanges can change this situation by giving students a real purpose for learning and helping them understand cultural differences.",
+          "ja": "多くの生徒は海外の人々と交流する機会がないまま、何年も英語を勉強します。国際交流は、学習の実際の目的を与え、文化の違いを理解するのを助けることで、この状況を変えられます。"
+        },
+        {
+          "role": "body1",
+          "text": "One important reason for this change is real communication. During an online meeting, students need to ask questions and respond to unexpected answers. English becomes a tool for connecting with another person rather than simply a school subject.",
+          "ja": "この変化の重要な理由の一つは、実際のコミュニケーションです。オンライン交流では、質問をしたり、予想外の答えに応じたりする必要があります。英語は単なる学校の教科ではなく、他の人とつながるための道具になります。"
+        },
+        {
+          "role": "body2",
+          "text": "As a result, students may become more motivated to improve their speaking skills. After noticing that they cannot explain a favorite hobby clearly, for instance, they have a specific reason to learn new vocabulary and practice expressing their ideas.",
+          "ja": "その結果、生徒は話す力を向上させたいという意欲が高まるかもしれません。例えば、好きな趣味をうまく説明できないと気付くと、新しい語彙を学び、自分の考えを伝える練習をする具体的な理由ができます。"
+        },
+        {
+          "role": "body3",
+          "text": "Another effect is greater cultural awareness. Students may discover that their partners have similar interests but different daily routines. Such experiences can challenge simple assumptions and encourage curiosity about other ways of life.",
+          "ja": "もう一つの効果は、文化への理解が深まることです。交流相手が似た興味を持ちながら異なる日常生活を送っていると気付くかもしれません。こうした経験は単純な思い込みを見直し、他の暮らし方への好奇心を育てます。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "Overall, international exchanges can influence both language learning and personal growth. Schools should provide regular opportunities for meaningful communication, followed by reflection on what students have learned.",
+          "ja": "全体として、国際交流は言語学習と個人の成長の両方に影響を与えられます。学校は意味のある交流の機会を定期的に設け、その後に生徒が学んだことを振り返るべきです。"
+        }
+      ]
+    },
+    {
+      "id": "writing-essay-b2-books",
+      "level": "B2",
+      "genre": "Argumentative",
+      "title": "Is daily reading still essential in the digital age?",
+      "ja": "デジタル時代でも毎日の読書は不可欠か",
+      "format": "five-paragraph",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "In an age dominated by short videos, notifications and rapidly changing information, sustained reading can appear less relevant to students than it once did. Nevertheless, schools should continue to promote regular reading, not simply as a traditional academic activity, but as a means of developing linguistic precision, critical thinking and intellectual independence.",
+          "ja": "短い動画、通知、急速に変化する情報に支配される時代に、じっくり読むことは以前ほど生徒に重要でないように見えるかもしれません。それでも学校は、単なる伝統的な学習活動としてではなく、言語の正確さ、批判的思考、知的自立を育てる手段として、定期的な読書を奨励し続けるべきです。"
+        },
+        {
+          "role": "body1",
+          "text": "First, extended texts expose learners to patterns of language that are difficult to acquire from isolated exercises. By following a writer's argument across several paragraphs, students encounter cohesive devices, varied sentence structures and vocabulary used in context. These experiences provide models for expressing increasingly complex ideas in their own writing.",
+          "ja": "第一に、長い文章は、個別の練習問題からは習得しにくい言語のパターンに学習者を触れさせます。複数の段落にわたって筆者の論点を追うことで、文を結び付ける表現、多様な文構造、文脈の中で使われる語彙に出会います。こうした経験は、自分の作文でより複雑な考えを表現するための手本になります。"
+        },
+        {
+          "role": "body2",
+          "text": "Second, sustained reading encourages readers to examine claims rather than react immediately to them. An article that presents competing viewpoints, for example, requires students to distinguish evidence from opinion and evaluate whether a conclusion follows from its supporting reasons. Such skills are especially valuable when online information is abundant but uneven in quality.",
+          "ja": "第二に、じっくり読むことは、主張にすぐ反応するのではなく、その内容を吟味するよう促します。例えば、対立する見解を示す記事では、根拠と意見を区別し、結論がそれを支える理由から導かれているか評価する必要があります。オンライン情報が豊富でありながら質にばらつきがあるとき、こうした技能は特に重要です。"
+        },
+        {
+          "role": "body3",
+          "text": "Critics may argue that digital media offer more engaging and accessible alternatives. This is a reasonable concern, particularly for reluctant readers. However, encouraging reading does not require rejecting technology. Schools can offer digital texts, audiobooks alongside written materials and opportunities for students to select topics relevant to their lives.",
+          "ja": "批判する人は、デジタルメディアがより魅力的で利用しやすい代替手段を提供すると主張するかもしれません。特に読書が苦手な生徒については妥当な懸念です。しかし、読書の奨励はテクノロジーの否定を必要としません。学校はデジタル文章、文字教材と併用するオーディオブック、自分の生活に関係するテーマを選ぶ機会を提供できます。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "Ultimately, the objective is not to preserve a particular medium but to cultivate the ability to engage deeply with ideas. By integrating meaningful reading into daily school life, educators can equip students with skills that remain valuable regardless of how technology develops.",
+          "ja": "最終的な目的は、特定の媒体を守ることではなく、考えに深く向き合う能力を育てることです。意味のある読書を日常の学校生活に取り入れることで、教育者はテクノロジーがどう発展しても価値を持つ技能を生徒に身に付けさせられます。"
+        }
+      ]
+    },
+    {
+      "id": "writing-essay-b2-ai",
+      "level": "B2",
+      "genre": "Argumentative",
+      "title": "Rethinking assessment in the age of generative AI",
+      "ja": "生成AI時代の評価を考え直す",
+      "format": "five-paragraph",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "Generative AI has made it possible for students to produce polished essays within minutes. This development raises an important question: should schools continue to assess written products in the same way? Rather than abandoning writing assignments or relying entirely on detection tools, educators should evaluate the process through which students develop and communicate their ideas.",
+          "ja": "生成AIによって、生徒は数分で洗練されたエッセイを作れるようになりました。この発展は、学校がこれまでと同じ方法で文章の完成品を評価し続けるべきかという重要な問いを投げかけます。作文課題を廃止したり検出ツールだけに頼ったりするのではなく、教育者は生徒が考えを発展させ伝える過程を評価すべきです。"
+        },
+        {
+          "role": "body1",
+          "text": "One reason is that a final essay reveals only part of a learner's competence. A fluent text may conceal difficulties in organizing ideas, selecting evidence or explaining a conclusion. Requiring students to submit an outline and an initial draft makes these otherwise invisible aspects of learning more observable.",
+          "ja": "理由の一つは、完成したエッセイが学習者の能力の一部しか示さないことです。流暢な文章の背後に、考えの整理、根拠の選択、結論の説明に関する困難が隠れているかもしれません。構成案と最初の下書きの提出を求めれば、通常は見えない学習の側面を観察しやすくなります。"
+        },
+        {
+          "role": "body2",
+          "text": "A second reason is that AI can contribute to learning when its use is transparent. Students who compare their own drafts with AI feedback must decide which suggestions are justified. If they document those decisions, teachers can assess not only linguistic improvement but also the quality of students' judgments.",
+          "ja": "第二の理由は、利用方法が明確ならAIが学習に貢献できることです。自分の下書きとAIの助言を比較する生徒は、どの提案が妥当か判断する必要があります。その判断を記録すれば、先生は言語面の改善だけでなく、生徒の判断の質も評価できます。"
+        },
+        {
+          "role": "body3",
+          "text": "Admittedly, process-based assessment demands additional time and may be challenging in large classes. Yet this difficulty can be reduced through concise reflection sheets, peer review and selective assessment of key stages. A short oral explanation of a student's main argument can also complement written evidence without requiring teachers to examine every revision.",
+          "ja": "確かに、過程を重視する評価には追加の時間が必要で、大人数のクラスでは難しい場合があります。しかし、簡潔な振り返りシート、相互評価、重要な段階を選んだ評価によって負担を減らせます。主要な論点を生徒が短く口頭で説明することも、先生がすべての修正を確認せずに文章による証拠を補う方法です。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "In conclusion, the rise of AI offers schools an opportunity to reconsider what writing assessment is intended to measure. By emphasizing reasoning, revision and responsible tool use, educators can preserve the educational value of writing while preparing students for a technologically changing world.",
+          "ja": "結論として、AIの普及は、作文評価が何を測るべきかを学校が再考する機会になります。論理的思考、推敲、責任ある道具の利用を重視することで、教育者は作文の教育的価値を保ちながら、技術が変化する世界に生徒を備えさせられます。"
+        }
+      ]
+    },
+    {
+      "id": "writing-essay-b2-environment",
+      "level": "B2",
+      "genre": "Problem & Solution",
+      "title": "Making sustainable choices easier at school",
+      "ja": "学校で持続可能な選択をしやすくする",
+      "format": "five-paragraph",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "Schools frequently encourage students to act in environmentally responsible ways, yet awareness does not always lead to consistent behavior. When sustainable alternatives are inconvenient or expensive, even well-informed students may struggle to adopt them. Effective environmental education should therefore combine individual awareness with changes to the school environment.",
+          "ja": "学校はしばしば環境に配慮した行動を促しますが、意識が必ずしも一貫した行動につながるわけではありません。持続可能な選択肢が不便だったり高価だったりすると、十分な知識を持つ生徒でも実践が難しくなります。そのため、効果的な環境教育は個人の意識と学校環境の変化を組み合わせるべきです。"
+        },
+        {
+          "role": "body1",
+          "text": "A major obstacle is the gap between what students are told and what they can realistically do. For instance, a school may encourage the use of reusable bottles while providing few places to refill them. In such circumstances, purchasing a disposable bottle remains the more convenient choice.",
+          "ja": "大きな障害は、生徒が指示されることと実際にできることの間にある隔たりです。例えば、水筒の使用を奨励していても、給水できる場所が少ない学校もあるかもしれません。そのような状況では、使い捨てボトルを購入する方が便利な選択のままです。"
+        },
+        {
+          "role": "body2",
+          "text": "One practical solution is to improve the infrastructure that supports sustainable behavior. Schools could install accessible drinking water stations and provide clearly labeled recycling facilities. By reducing the effort required to make responsible choices, these measures could encourage wider participation without depending solely on personal motivation.",
+          "ja": "実践的な解決策の一つは、持続可能な行動を支える設備を改善することです。学校は利用しやすい給水設備を設置し、分かりやすい表示のある資源回収設備を用意できます。責任ある選択に必要な手間を減らせば、個人の意欲だけに頼らず、より広い参加を促せます。"
+        },
+        {
+          "role": "body3",
+          "text": "A further step is to involve students in evaluating the effectiveness of such measures. For example, student groups could monitor changes in disposable bottle use and interview classmates about remaining barriers. This would turn sustainability into an opportunity to collect evidence, reflect on outcomes and propose improvements.",
+          "ja": "さらに、そのような対策の効果を評価することに生徒を参加させられます。例えば、生徒のグループが使い捨てボトルの使用量の変化を調べ、残る障害について同級生に聞き取りを行えます。これによって持続可能性は、根拠を集め、結果を振り返り、改善を提案する機会になります。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "Ultimately, sustainable behavior becomes easier to maintain when educational messages are supported by practical conditions. By improving facilities and giving students an active role in decision-making, schools can create an environment in which environmentally responsible choices become part of everyday life.",
+          "ja": "最終的に、教育的なメッセージが実際の条件によって支えられると、持続可能な行動を続けやすくなります。設備を改善し、意思決定に生徒が主体的に関われるようにすることで、環境に配慮した選択が日常生活の一部となる環境を学校は作れます。"
         }
       ]
     }
