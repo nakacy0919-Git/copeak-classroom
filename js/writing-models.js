@@ -3079,6 +3079,576 @@ window.CopeakWritingModels = {
           "ja": "最終的に資源利用の責任をすべて消費者に負わせるべきではありません。製造業者を含む仕組みは使い捨て製品から耐久性があり資源回収しやすい設計への移行を支えられます。"
         }
       ]
+    },
+    {
+      "id": "writing-sdg-13-a1",
+      "level": "A1",
+      "genre": "Opinion",
+      "title": "Small actions for our planet",
+      "ja": "地球のための小さな行動",
+      "format": "five-paragraph",
+      "sdg": 13,
+      "sdgTitle": "Climate Action",
+      "sdgJa": "気候変動に具体的な対策を",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "I want to help our planet. We can do small things every day.",
+          "ja": "地球のために役立ちたいです。毎日小さなことができます。"
+        },
+        {
+          "role": "sdgreason1",
+          "text": "First, I walk to nearby shops. I do not need a car.",
+          "ja": "まず、近くの店まで歩きます。車は必要ありません。"
+        },
+        {
+          "role": "sdgreason2",
+          "text": "Second, I turn off the lights in empty rooms.",
+          "ja": "次に、誰もいない部屋の照明を消します。"
+        },
+        {
+          "role": "sdgreason3",
+          "text": "Third, I use my bag many times. I do not need a new bag.",
+          "ja": "第三に、かばんを何度も使います。新しい袋は必要ありません。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "Small actions are a good start. We can act together.",
+          "ja": "小さな行動はよい出発点です。みんなで行動できます。"
+        }
+      ]
+    },
+    {
+      "id": "writing-sdg-13-a2",
+      "level": "A2",
+      "genre": "Process",
+      "title": "Planning a climate action day",
+      "ja": "気候変動対策の日を計画する",
+      "format": "five-paragraph",
+      "sdg": 13,
+      "sdgTitle": "Climate Action",
+      "sdgJa": "気候変動に具体的な対策を",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "Our school can hold a climate action day. Students can learn about the environment and try practical activities.",
+          "ja": "学校で気候変動対策の日を開催できます。生徒は環境について学び、実践的な活動を試せます。"
+        },
+        {
+          "role": "sdgstep1",
+          "text": "First, each class chooses a topic, such as energy use or travel. Students find out how their daily choices affect the environment.",
+          "ja": "まず各クラスはエネルギー利用や移動などのテーマを選びます。日々の選択が環境にどう影響するか調べます。"
+        },
+        {
+          "role": "sdgstep2",
+          "text": "Next, groups plan one activity. For example, they can check classroom lights or make a poster about saving energy.",
+          "ja": "次にグループで活動を一つ計画します。例えば教室の照明を確認したり、節電ポスターを作ったりできます。"
+        },
+        {
+          "role": "sdgstep3",
+          "text": "Finally, students share their results and choose an action to continue after the event.",
+          "ja": "最後に結果を共有し、行事の後も続ける行動を選びます。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "A climate action day can turn learning into action. The most important thing is to keep improving our habits.",
+          "ja": "気候変動対策の日は学びを行動につなげられます。最も大切なのは習慣を改善し続けることです。"
+        }
+      ]
+    },
+    {
+      "id": "writing-sdg-13-b2",
+      "level": "B2",
+      "genre": "Compare & Contrast",
+      "title": "Climate mitigation and climate adaptation",
+      "ja": "気候変動の緩和策と適応策",
+      "format": "five-paragraph",
+      "sdg": 13,
+      "sdgTitle": "Climate Action",
+      "sdgJa": "気候変動に具体的な対策を",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "Climate policy involves two complementary responses: mitigation, which addresses the causes of climate change, and adaptation, which reduces vulnerability to its effects. Although these approaches have different objectives, neither is sufficient on its own. Effective policy requires attention to both.",
+          "ja": "気候政策には二つの補完的な対応があります。気候変動の原因に取り組む緩和策と、その影響への脆弱性を減らす適応策です。目的は異なりますが、どちらか一方では十分ではありません。効果的な政策には両方が必要です。"
+        },
+        {
+          "role": "sdgshared",
+          "text": "Both approaches aim to protect human well-being and natural systems. They require reliable information, long-term investment and cooperation among governments, businesses and communities. Their benefits often depend on decisions made before environmental risks become immediate emergencies.",
+          "ja": "どちらも人間の幸福と自然の仕組みを守ることを目指します。信頼できる情報、長期的な投資、政府・企業・地域の協力が必要です。利益は環境リスクが緊急事態になる前の判断に左右されることが多いです。"
+        },
+        {
+          "role": "sdgsideA",
+          "text": "Mitigation focuses on reducing greenhouse gas emissions or increasing their removal from the atmosphere. Expanding clean electricity, improving energy efficiency and protecting carbon-rich ecosystems can contribute to this objective. The resulting benefits are shared globally, even when actions are taken locally.",
+          "ja": "緩和策は温室効果ガスの排出削減や大気からの除去の増加に焦点を当てます。クリーン電力の拡大、省エネ、炭素を多く蓄える生態系の保護はこの目的に貢献できます。地域での行動でも利益は世界で共有されます。"
+        },
+        {
+          "role": "sdgsideB",
+          "text": "Adaptation, by contrast, responds to climate impacts that are already occurring or expected in the future. Heat action plans, improved drainage and climate-resilient agriculture can reduce local risks. However, adaptation has limits when environmental changes become too severe or rapid.",
+          "ja": "一方適応策はすでに起きている、または将来予想される影響に対応します。暑さ対策計画、排水設備の改善、気候変動に強い農業は地域のリスクを減らせます。ただし環境変化が深刻すぎたり急速すぎたりすると適応には限界があります。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "Ultimately, mitigation can limit the scale of future climate risks, while adaptation can reduce harm from unavoidable impacts. Integrating both into public planning is more effective than treating them as competing priorities.",
+          "ja": "最終的に緩和策は将来の気候リスクの規模を抑え、適応策は避けられない影響による被害を減らせます。競合する優先事項と見るより、両方を公共計画に組み込む方が効果的です。"
+        }
+      ]
+    },
+    {
+      "id": "writing-sdg-14-a1",
+      "level": "A1",
+      "genre": "Narrative",
+      "title": "A clean beach",
+      "ja": "きれいな海岸",
+      "format": "five-paragraph",
+      "sdg": 14,
+      "sdgTitle": "Life Below Water",
+      "sdgJa": "海の豊かさを守ろう",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "Last Sunday, I went to the beach with my family.",
+          "ja": "先週の日曜日、家族と海岸へ行きました。"
+        },
+        {
+          "role": "sdgevent1",
+          "text": "I saw plastic bottles on the sand. I felt sad.",
+          "ja": "砂浜にペットボトルがありました。悲しくなりました。"
+        },
+        {
+          "role": "sdgevent2",
+          "text": "We joined a beach cleanup with other people.",
+          "ja": "他の人々と海岸清掃に参加しました。"
+        },
+        {
+          "role": "sdgevent3",
+          "text": "After the cleanup, the beach looked better. We were happy.",
+          "ja": "清掃後、海岸はきれいになりました。うれしかったです。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "I want to keep the sea clean.",
+          "ja": "海をきれいに保ちたいです。"
+        }
+      ]
+    },
+    {
+      "id": "writing-sdg-14-b1",
+      "level": "B1",
+      "genre": "Cause & Effect",
+      "title": "How abandoned fishing gear harms marine life",
+      "ja": "放置された漁具が海洋生物に与える影響",
+      "format": "five-paragraph",
+      "sdg": 14,
+      "sdgTitle": "Life Below Water",
+      "sdgJa": "海の豊かさを守ろう",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "Fishing gear is necessary for many people who work at sea. However, nets and lines that are lost or abandoned can continue to harm marine animals long after they are no longer used.",
+          "ja": "漁具は海で働く多くの人に必要です。しかし失われたり放置されたりした網や釣り糸は、使われなくなってからも長く海洋生物に害を与え続けることがあります。"
+        },
+        {
+          "role": "sdgcauseBody",
+          "text": "Gear may be lost during storms, accidents or normal fishing activities. Retrieving it can be difficult, especially when it sinks or moves with ocean currents.",
+          "ja": "漁具は嵐、事故、通常の漁業活動で失われることがあります。特に沈んだり海流で移動したりすると回収が難しくなります。"
+        },
+        {
+          "role": "sdgeffectBody",
+          "text": "Lost nets can trap fish, turtles and other animals. Some animals may be injured or unable to escape, even though the gear is no longer being actively used for fishing.",
+          "ja": "失われた網は魚、ウミガメなどを捕らえることがあります。漁業に使われていないにもかかわらず、けがをしたり逃げられなかったりする動物もいます。"
+        },
+        {
+          "role": "sdgimplication",
+          "text": "Fishing communities can reduce these risks by marking equipment, reporting losses and supporting safe retrieval programs. Manufacturers can also explore designs that reduce harm when gear is lost.",
+          "ja": "漁業地域は漁具に印を付け、紛失を報告し、安全な回収活動を支援することでリスクを減らせます。製造業者も紛失時の被害を減らす設計を検討できます。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "Overall, preventing and recovering lost gear can help protect marine ecosystems. Cooperation among fishing communities, researchers and authorities is important.",
+          "ja": "全体として漁具の紛失防止と回収は海洋生態系の保護につながります。漁業地域、研究者、行政の協力が重要です。"
+        }
+      ]
+    },
+    {
+      "id": "writing-sdg-14-b2",
+      "level": "B2",
+      "genre": "Argumentative",
+      "title": "Can marine protected areas support both nature and livelihoods?",
+      "ja": "海洋保護区は自然と生計の両方を支えられるか",
+      "format": "five-paragraph",
+      "sdg": 14,
+      "sdgTitle": "Life Below Water",
+      "sdgJa": "海の豊かさを守ろう",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "Marine protected areas are established to conserve habitats and species, yet restrictions on fishing or other activities can affect people whose livelihoods depend on the sea. Rather than treating conservation and economic activity as incompatible, policy makers should design protected areas that combine ecological objectives with meaningful community participation.",
+          "ja": "海洋保護区は生息地と種を守るために設けられますが、漁業などの制限は海に生計を頼る人々に影響します。保全と経済活動を両立不可能と見るのではなく、生態学的目標と実質的な地域参加を組み合わせて設計すべきです。"
+        },
+        {
+          "role": "sdgargument1",
+          "text": "Effective protection can allow damaged habitats to recover and provide refuge for vulnerable species. Healthy marine ecosystems support a range of benefits, including biodiversity, recreation and, under suitable conditions, the recovery of fish populations in surrounding waters.",
+          "ja": "効果的な保護は傷ついた生息地の回復を可能にし、脆弱な種の避難場所を提供できます。健康な海洋生態系は生物多様性、レクリエーション、適切な条件下で周辺海域の魚類の回復などの利益を支えます。"
+        },
+        {
+          "role": "sdgargument2",
+          "text": "Community involvement is equally important. Local fishers may possess detailed knowledge of seasonal patterns and marine conditions. Consulting them can improve the practicality of boundaries and rules, while transparent decisions can help build trust.",
+          "ja": "地域参加も同じように重要です。地元の漁業者は季節的な変化や海の状態について詳しい知識を持つことがあります。相談により境界や規則の実用性を高め、透明な決定で信頼を築けます。"
+        },
+        {
+          "role": "sdgrebuttal",
+          "text": "Critics may argue that restrictions impose immediate economic losses on coastal communities. Such concerns should not be dismissed. Transition assistance, phased implementation and monitoring of social outcomes can reduce unnecessary hardship while maintaining effective protection.",
+          "ja": "制限が沿岸地域に直ちに経済的損失をもたらすと主張する人もいます。こうした懸念を無視すべきではありません。移行支援、段階的実施、社会的結果の観察は効果的な保護を保ちながら不要な困難を減らせます。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "In conclusion, marine protected areas are more likely to achieve lasting results when ecological goals are supported by fair governance. Conservation should involve the people whose futures are linked to the ocean.",
+          "ja": "結論として生態学的目標が公正な管理に支えられると、海洋保護区は持続的な成果を上げやすくなります。保全には海と将来が結び付いている人々が関わるべきです。"
+        }
+      ]
+    },
+    {
+      "id": "writing-sdg-15-a2",
+      "level": "A2",
+      "genre": "Process",
+      "title": "Making a small wildlife garden",
+      "ja": "小さな生き物の庭を作る",
+      "format": "five-paragraph",
+      "sdg": 15,
+      "sdgTitle": "Life on Land",
+      "sdgJa": "陸の豊かさも守ろう",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "A small garden can provide food and shelter for insects and birds. Our school can make one by planning carefully.",
+          "ja": "小さな庭は昆虫や鳥に食べ物とすみかを提供できます。学校でもよく計画して作れます。"
+        },
+        {
+          "role": "sdgstep1",
+          "text": "First, students learn which plants grow naturally in the area. They choose suitable plants that can support local wildlife.",
+          "ja": "まず地域に自然に生える植物を学びます。地域の生き物を支えられる適した植物を選びます。"
+        },
+        {
+          "role": "sdgstep2",
+          "text": "Next, they prepare a safe space and plant flowers. They leave some areas quiet so animals can visit without disturbance.",
+          "ja": "次に安全な場所を準備し、花を植えます。生き物が邪魔されず訪れられるよう静かな場所も残します。"
+        },
+        {
+          "role": "sdgstep3",
+          "text": "Finally, students look after the garden and record which animals they see. They do not catch or disturb the wildlife.",
+          "ja": "最後に庭を世話し、見た動物を記録します。生き物を捕まえたり邪魔したりしません。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "A wildlife garden can make the school greener and help students learn about local nature.",
+          "ja": "生き物の庭は学校を緑豊かにし、地域の自然を学ぶ助けになります。"
+        }
+      ]
+    },
+    {
+      "id": "writing-sdg-15-b1",
+      "level": "B1",
+      "genre": "Cause & Effect",
+      "title": "Why forests need connected habitats",
+      "ja": "森林に連続した生息地が必要な理由",
+      "format": "five-paragraph",
+      "sdg": 15,
+      "sdgTitle": "Life on Land",
+      "sdgJa": "陸の豊かさも守ろう",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "Forests provide habitats for many plants and animals. When roads, buildings or farmland divide forests into smaller areas, the remaining habitats may become less useful for some species.",
+          "ja": "森林は多くの植物や動物に生息地を提供します。道路、建物、農地が森林を小さく分断すると、残る生息地は一部の種にとって利用しにくくなることがあります。"
+        },
+        {
+          "role": "sdgcauseBody",
+          "text": "Habitat fragmentation can occur when natural areas are separated by human development. Animals that need to move over large distances may find it difficult to travel between isolated areas.",
+          "ja": "生息地の分断は自然地域が人間の開発によって切り離されると起こり得ます。長距離を移動する必要のある動物は孤立した地域間を移動しにくくなることがあります。"
+        },
+        {
+          "role": "sdgeffectBody",
+          "text": "This can limit access to food, shelter and potential mates. Smaller isolated populations may also face difficulties when local conditions change or natural disasters occur.",
+          "ja": "これにより食べ物、すみか、繁殖相手へのアクセスが制限されます。小さく孤立した個体群は地域の条件が変わったり自然災害が起きたりした際にも困難に直面することがあります。"
+        },
+        {
+          "role": "sdgimplication",
+          "text": "Communities can help by protecting connected areas of habitat and creating suitable wildlife corridors where possible. Planning new development carefully can also prevent unnecessary fragmentation.",
+          "ja": "地域はつながった生息地を保護し、可能な場所に適切な野生生物の移動経路を作ることで支援できます。新しい開発を慎重に計画することも不要な分断を防げます。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "Therefore, forest conservation should consider connections between habitats, not just the total area of forest. Maintaining these connections can support healthier ecosystems.",
+          "ja": "したがって森林保全は森林面積の合計だけでなく生息地間のつながりを考慮すべきです。そのつながりを維持することでより健康な生態系を支えられます。"
+        }
+      ]
+    },
+    {
+      "id": "writing-sdg-15-b2",
+      "level": "B2",
+      "genre": "Compare & Contrast",
+      "title": "Tree planting and protecting existing forests",
+      "ja": "植林と既存森林の保護",
+      "format": "five-paragraph",
+      "sdg": 15,
+      "sdgTitle": "Life on Land",
+      "sdgJa": "陸の豊かさも守ろう",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "Tree planting is a visible response to environmental degradation, while protecting existing forests often receives less public attention. Both approaches can contribute to restoring natural systems, but their ecological value depends on the location, species involved and long-term management.",
+          "ja": "植林は環境悪化への目に見える対応ですが、既存森林の保護は世間の注目を受けにくいことがあります。両方とも自然の回復に貢献できますが、生態学的価値は場所、種、長期管理に左右されます。"
+        },
+        {
+          "role": "sdgshared",
+          "text": "Both strategies can support biodiversity, water regulation and the storage of carbon. They require suitable land management and should involve people who depend on local ecosystems. Success should be measured by ecological outcomes rather than simply the number of trees involved.",
+          "ja": "両方とも生物多様性、水の調節、炭素の貯蔵を支えられます。適切な土地管理が必要で、地域の生態系に頼る人々の参加も必要です。成功は木の数だけでなく生態学的成果で測るべきです。"
+        },
+        {
+          "role": "sdgsideA",
+          "text": "Protecting established forests preserves complex relationships that have developed over long periods. Mature forests may contain diverse species, soils and structures that cannot be recreated quickly. Preventing their destruction avoids losses that new planting may take decades to address.",
+          "ja": "既存森林を保護すれば長期間に発達した複雑な関係を維持できます。成熟した森林には短期間では再現できない多様な種、土壌、構造が含まれることがあります。破壊を防ぐことで新たな植林が何十年もかけて対処する損失を避けられます。"
+        },
+        {
+          "role": "sdgsideB",
+          "text": "Tree planting can be valuable in degraded areas where forest restoration is appropriate. However, planting unsuitable species or establishing plantations in naturally open ecosystems can damage biodiversity. Restoration plans should therefore reflect local ecological conditions and allow for natural regeneration where feasible.",
+          "ja": "森林回復が適切な劣化地域では植林は有益です。しかし不適切な種の植栽や本来開けた生態系への植林地造成は生物多様性を損なう場合があります。回復計画は地域の生態条件を反映し、可能なら自然再生を活用すべきです。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "In conclusion, planting trees should not be treated as a substitute for protecting existing ecosystems. A balanced conservation strategy prioritizes preventing damage while restoring suitable areas through carefully selected methods.",
+          "ja": "結論として植林は既存生態系の保護の代替と見なすべきではありません。バランスの取れた保全戦略は損害の防止を優先しながら、適切な地域を慎重に選んだ方法で回復します。"
+        }
+      ]
+    },
+    {
+      "id": "writing-sdg-16-a1",
+      "level": "A1",
+      "genre": "Narrative",
+      "title": "Solving a problem with words",
+      "ja": "言葉で問題を解決する",
+      "format": "five-paragraph",
+      "sdg": 16,
+      "sdgTitle": "Peace, Justice and Strong Institutions",
+      "sdgJa": "平和と公正をすべての人に",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "Two friends wanted to use the same ball. They were angry.",
+          "ja": "二人の友達が同じボールを使いたがり、怒っていました。"
+        },
+        {
+          "role": "sdgevent1",
+          "text": "I asked them to stop and talk.",
+          "ja": "私は二人に立ち止まって話すよう頼みました。"
+        },
+        {
+          "role": "sdgevent2",
+          "text": "Each friend told us what they wanted. We listened.",
+          "ja": "それぞれがしたいことを話しました。私たちは聞きました。"
+        },
+        {
+          "role": "sdgevent3",
+          "text": "We made a plan to take turns. Both friends agreed.",
+          "ja": "交代で使う計画を立てました。二人とも賛成しました。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "We learned that talking can help us solve problems.",
+          "ja": "話し合いが問題解決に役立つと学びました。"
+        }
+      ]
+    },
+    {
+      "id": "writing-sdg-16-a2",
+      "level": "A2",
+      "genre": "Process",
+      "title": "How to make a fair class rule",
+      "ja": "公正なクラスのルールを作る方法",
+      "format": "five-paragraph",
+      "sdg": 16,
+      "sdgTitle": "Peace, Justice and Strong Institutions",
+      "sdgJa": "平和と公正をすべての人に",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "Class rules help students learn together. A good rule should be clear and fair to everyone.",
+          "ja": "クラスのルールは生徒が一緒に学ぶ助けになります。よいルールは明確で全員に公正であるべきです。"
+        },
+        {
+          "role": "sdgstep1",
+          "text": "First, talk about the problem. For example, some students cannot hear others during group discussions.",
+          "ja": "まず問題について話し合います。例えばグループでの話し合い中に他の人の声が聞こえない生徒がいます。"
+        },
+        {
+          "role": "sdgstep2",
+          "text": "Next, listen to different ideas. Students can suggest taking turns or using a quiet signal.",
+          "ja": "次に異なる考えを聞きます。順番に話すことや静かにする合図を提案できます。"
+        },
+        {
+          "role": "sdgstep3",
+          "text": "Finally, choose a rule together and try it for a week. Ask everyone if it is helping.",
+          "ja": "最後にルールを一緒に選び、一週間試します。役立っているか全員に尋ねます。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "Fair rules are easier to understand when people help make them. Listening and checking are important.",
+          "ja": "公正なルールは作る過程に参加すると理解しやすくなります。聞くことと確認することが重要です。"
+        }
+      ]
+    },
+    {
+      "id": "writing-sdg-16-b1",
+      "level": "B1",
+      "genre": "Opinion",
+      "title": "Why reliable information supports peaceful communities",
+      "ja": "信頼できる情報が平和な地域を支える理由",
+      "format": "five-paragraph",
+      "sdg": 16,
+      "sdgTitle": "Peace, Justice and Strong Institutions",
+      "sdgJa": "平和と公正をすべての人に",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "People need reliable information to discuss community problems and make decisions together. I believe schools should teach students how to check information before sharing it, because this can support more respectful and peaceful communication.",
+          "ja": "人々は地域の問題を話し合い、一緒に判断するために信頼できる情報を必要とします。共有前に情報を確認する方法を学校で教えるべきだと思います。それは互いを尊重する平和なコミュニケーションを支えられるからです。"
+        },
+        {
+          "role": "sdgreason1",
+          "text": "First, checking information can prevent misunderstandings. A message that describes an event incorrectly may lead people to blame someone who was not responsible. Reading several reliable sources can help clarify what actually happened.",
+          "ja": "第一に情報確認は誤解を防げます。出来事を誤って伝えるメッセージによって責任のない人が非難されることがあります。複数の信頼できる情報源を読むと実際に何が起きたか明確にできます。"
+        },
+        {
+          "role": "sdgreason2",
+          "text": "Second, reliable information helps people discuss disagreements more constructively. Instead of repeating rumors, participants can explain their views using evidence that others are able to examine.",
+          "ja": "第二に信頼できる情報は意見の相違をより建設的に話し合う助けになります。うわさを繰り返す代わりに、他者が検討できる根拠を使って考えを説明できます。"
+        },
+        {
+          "role": "sdgreason3",
+          "text": "Third, knowing how to correct a mistake is also important. When students discover that something they shared was false, they should be encouraged to acknowledge it and provide more accurate information.",
+          "ja": "第三に誤りを訂正する方法を知ることも重要です。共有した内容が誤りだと分かったときは、それを認め、より正確な情報を伝えるよう励ますべきです。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "For these reasons, information literacy is valuable beyond school subjects. It can help young people participate responsibly in communities where differences of opinion are handled peacefully.",
+          "ja": "これらの理由から情報リテラシーは教科を超えて価値があります。意見の違いを平和的に扱う地域で若者が責任を持って参加する助けになります。"
+        }
+      ]
+    },
+    {
+      "id": "writing-sdg-17-a1",
+      "level": "A1",
+      "genre": "Descriptive",
+      "title": "Our world friendship wall",
+      "ja": "世界の友達の掲示板",
+      "format": "five-paragraph",
+      "sdg": 17,
+      "sdgTitle": "Partnerships for the Goals",
+      "sdgJa": "パートナーシップで目標を達成しよう",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "Our classroom has a friendship wall. It is about friends in other countries.",
+          "ja": "教室には友達の掲示板があります。他の国の友達についてのものです。"
+        },
+        {
+          "role": "sdgfeature1",
+          "text": "There is a big world map on the wall. We can see many countries.",
+          "ja": "壁には大きな世界地図があります。多くの国が見えます。"
+        },
+        {
+          "role": "sdgfeature2",
+          "text": "There are drawings and English messages from our friends.",
+          "ja": "友達からの絵や英語のメッセージがあります。"
+        },
+        {
+          "role": "sdgfeature3",
+          "text": "We write new messages together. We learn about each other.",
+          "ja": "一緒に新しいメッセージを書きます。互いについて学びます。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "The wall shows our friendship. We can learn together.",
+          "ja": "掲示板は友情を示します。一緒に学べます。"
+        }
+      ]
+    },
+    {
+      "id": "writing-sdg-17-b1",
+      "level": "B1",
+      "genre": "Process",
+      "title": "Starting an international partnership project",
+      "ja": "国際連携プロジェクトの始め方",
+      "format": "five-paragraph",
+      "sdg": 17,
+      "sdgTitle": "Partnerships for the Goals",
+      "sdgJa": "パートナーシップで目標を達成しよう",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "An international school partnership can help students understand shared challenges and learn from different perspectives. To make such a project meaningful, teachers and students should agree on clear goals and practical ways to cooperate.",
+          "ja": "国際的な学校連携は共通の課題を理解し、異なる視点から学ぶ助けになります。意味のある活動にするため、先生と生徒は明確な目標と実践的な協力方法に合意すべきです。"
+        },
+        {
+          "role": "sdgstep1",
+          "text": "First, the partner schools should identify a topic that matters to both communities. They can exchange short introductions and discuss what students already know and what they would like to investigate.",
+          "ja": "まず連携校は双方の地域にとって重要なテーマを特定すべきです。短い自己紹介を交換し、生徒がすでに知っていることと調べたいことを話し合えます。"
+        },
+        {
+          "role": "sdgstep2",
+          "text": "Next, teachers can plan shared tasks that fit the schools' schedules and language levels. Small groups might compare observations, create presentations or propose actions that can be tried in both locations.",
+          "ja": "次に先生は各校の予定と語学レベルに合った共通課題を計画できます。小グループで観察結果を比較し、発表を作り、双方で試せる行動を提案できます。"
+        },
+        {
+          "role": "sdgstep3",
+          "text": "Finally, students should share their results and reflect on the experience. They can explain what they learned from their partners and identify ways to improve the next activity.",
+          "ja": "最後に生徒は結果を共有し、経験を振り返るべきです。相手から学んだことを説明し、次の活動を改善する方法を特定できます。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "A successful partnership requires more than a single meeting. Shared goals, regular communication and mutual respect can help build lasting cooperation.",
+          "ja": "成功する連携には一回の交流以上のものが必要です。共通の目標、定期的な交流、相互尊重が持続的な協力を築きます。"
+        }
+      ]
+    },
+    {
+      "id": "writing-sdg-17-b2",
+      "level": "B2",
+      "genre": "Argumentative",
+      "title": "Why global partnerships need local leadership",
+      "ja": "国際連携に地域の主導が必要な理由",
+      "format": "five-paragraph",
+      "sdg": 17,
+      "sdgTitle": "Partnerships for the Goals",
+      "sdgJa": "パートナーシップで目標を達成しよう",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "Global partnerships can mobilize funding, expertise and technology to address challenges that cross national borders. However, projects designed without sufficient local participation may fail to respond to the needs of the communities they intend to support. Effective partnerships should therefore combine international resources with genuine local leadership.",
+          "ja": "国際連携は国境を越える課題に取り組むため資金、専門知識、技術を動員できます。しかし十分な地域参加なしに設計された事業は支援対象の地域の必要に応えられない場合があります。効果的な連携は国際的資源と実質的な地域主導を組み合わせるべきです。"
+        },
+        {
+          "role": "sdgargument1",
+          "text": "Local organizations possess knowledge of cultural practices, existing institutions and practical constraints that outside partners may overlook. Giving these organizations a meaningful role in selecting objectives can help prevent the adoption of solutions that are technically impressive but unsuitable for everyday conditions.",
+          "ja": "地域団体は外部の連携相手が見落としがちな文化的慣習、既存制度、実践上の制約について知識を持っています。目標選択で実質的な役割を与えると、技術的には優れていても日常条件に不適切な解決策の採用を防げます。"
+        },
+        {
+          "role": "sdgargument2",
+          "text": "Shared decision-making can also strengthen the sustainability of a project. When local participants gain skills and authority, they are better positioned to maintain services after external funding ends. Transparent agreements concerning responsibilities and resources can support this process.",
+          "ja": "意思決定の共有は事業の持続性も高められます。地域の参加者が技能と権限を得れば、外部資金が終了した後もサービスを維持しやすくなります。責任と資源についての透明な合意はこの過程を支えます。"
+        },
+        {
+          "role": "sdgrebuttal",
+          "text": "Some may argue that international specialists should lead projects because they have technical expertise. Such expertise is certainly valuable, but technical knowledge does not eliminate the need for local knowledge. Partnerships can establish joint teams that combine complementary strengths rather than concentrating authority in one group.",
+          "ja": "国際的専門家が技術知識を持つため事業を主導すべきだという意見もあります。専門知識は確かに有益ですが地域知識の必要性をなくすものではありません。一つの集団に権限を集中させず、補完的な強みを組み合わせる共同チームを作れます。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "Ultimately, a successful global partnership is not measured only by the resources it delivers. Its lasting value depends on whether it strengthens local capacity, respects community priorities and creates relationships based on mutual responsibility.",
+          "ja": "最終的に成功する国際連携は提供する資源だけで測られません。持続的価値は地域の能力を強化し、地域の優先事項を尊重し、相互責任に基づく関係を作れるかに左右されます。"
+        }
+      ]
     }
   ]
 };
