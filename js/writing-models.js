@@ -2395,6 +2395,690 @@ window.CopeakWritingModels = {
           "ja": "最終的に衛生設備は単なる個人的な便利さではありません。その質が地域社会の安全な生活、学習、就労に影響する公共サービスです。"
         }
       ]
+    },
+    {
+      "id": "writing-sdg-07-a1",
+      "level": "A1",
+      "genre": "Process",
+      "title": "Saving energy at home",
+      "ja": "家庭で節電する",
+      "format": "five-paragraph",
+      "sdg": 7,
+      "sdgTitle": "Affordable and Clean Energy",
+      "sdgJa": "エネルギーをみんなに そしてクリーンに",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "I use electricity every day. I want to use less.",
+          "ja": "私は毎日電気を使います。使用量を減らしたいです。"
+        },
+        {
+          "role": "sdgstep1",
+          "text": "First, I turn off lights when I leave a room.",
+          "ja": "まず、部屋を出るときに照明を消します。"
+        },
+        {
+          "role": "sdgstep2",
+          "text": "Next, I open the curtains on sunny days. I use sunlight.",
+          "ja": "次に、晴れた日はカーテンを開けます。太陽の光を使います。"
+        },
+        {
+          "role": "sdgstep3",
+          "text": "Finally, I turn off the TV when nobody is watching.",
+          "ja": "最後に、誰も見ていないときはテレビを消します。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "These small actions help us save energy.",
+          "ja": "こうした小さな行動で節電できます。"
+        }
+      ]
+    },
+    {
+      "id": "writing-sdg-07-b1",
+      "level": "B1",
+      "genre": "Cause & Effect",
+      "title": "Why renewable energy needs better storage",
+      "ja": "再生可能エネルギーに蓄電が必要な理由",
+      "format": "five-paragraph",
+      "sdg": 7,
+      "sdgTitle": "Affordable and Clean Energy",
+      "sdgJa": "エネルギーをみんなに そしてクリーンに",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "Solar and wind power can reduce dependence on fossil fuels, but their output changes with weather and time. Energy storage can help electricity systems deal with these changes.",
+          "ja": "太陽光と風力は化石燃料への依存を減らせますが、発電量は天候や時間によって変わります。蓄電は電力システムがこの変化に対応する助けになります。"
+        },
+        {
+          "role": "sdgcauseBody",
+          "text": "Solar panels produce less electricity at night, while wind turbines depend on wind conditions. The times when electricity is generated do not always match the times when people need it.",
+          "ja": "太陽光パネルは夜間の発電量が少なく、風力タービンは風の条件に左右されます。発電する時間と人々が電気を必要とする時間は必ずしも一致しません。"
+        },
+        {
+          "role": "sdgeffectBody",
+          "text": "Storage systems can keep some of the electricity produced during periods of high output. Later, that stored energy can be used when demand is higher or renewable production is lower.",
+          "ja": "蓄電設備は発電量の多い時間帯の電気の一部を蓄えられます。その後、需要が高いときや再生可能エネルギーの発電量が少ないときに利用できます。"
+        },
+        {
+          "role": "sdgimplication",
+          "text": "Better storage is not the only solution. Connecting different regions, managing electricity demand and using a mix of energy sources can also improve reliability. Each approach has costs and limitations.",
+          "ja": "蓄電の改善だけが解決策ではありません。地域間の接続、電力需要の管理、複数の電源の組み合わせも信頼性を高められます。それぞれに費用と限界があります。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "Overall, storage can make renewable electricity more useful. It should be developed alongside other measures that keep energy affordable and reliable.",
+          "ja": "全体として蓄電は再生可能電力をより有効に使う助けになります。電力を手頃で安定したものにする他の対策と並行して進めるべきです。"
+        }
+      ]
+    },
+    {
+      "id": "writing-sdg-07-b2",
+      "level": "B2",
+      "genre": "Argumentative",
+      "title": "Who should pay for the transition to clean energy?",
+      "ja": "クリーンエネルギーへの移行費用を誰が負担するべきか",
+      "format": "five-paragraph",
+      "sdg": 7,
+      "sdgTitle": "Affordable and Clean Energy",
+      "sdgJa": "エネルギーをみんなに そしてクリーンに",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "Moving toward cleaner energy requires investment in generation, electricity networks and efficiency. Although these changes can bring long-term benefits, the initial costs may fall unevenly on households and businesses. A fair transition should distribute costs according to people's capacity to pay while protecting access to essential energy services.",
+          "ja": "よりクリーンなエネルギーへの移行には発電、送電網、効率化への投資が必要です。長期的利益が期待される一方、初期費用は家庭や企業に不均等にかかる可能性があります。公平な移行は必要なエネルギーサービスへのアクセスを守り、負担能力に応じて費用を分配すべきです。"
+        },
+        {
+          "role": "sdgargument1",
+          "text": "First, low-income households may have limited ability to invest in insulation or efficient appliances, even when these improvements would eventually lower their bills. Targeted financial support can prevent cleaner technology from becoming available only to people who already possess substantial resources.",
+          "ja": "第一に、断熱や省エネ家電が将来的に光熱費を下げるとしても、低所得世帯には投資する余裕が限られます。対象を絞った経済支援により、クリーンな技術が十分な資産を持つ人だけのものになることを防げます。"
+        },
+        {
+          "role": "sdgargument2",
+          "text": "Second, businesses that benefit from energy infrastructure should contribute to its development. Predictable rules can encourage companies to invest in cleaner production while allowing them to plan for changes in operating costs.",
+          "ja": "第二に、エネルギー基盤の恩恵を受ける企業はその整備に貢献すべきです。予測可能な規則は企業にクリーンな生産への投資を促し、運営費の変化に備えられるようにします。"
+        },
+        {
+          "role": "sdgrebuttal",
+          "text": "Critics may argue that financial assistance distorts market incentives. Poorly designed subsidies can indeed create inefficiencies. However, temporary support with clear eligibility and regular evaluation can address genuine barriers without removing incentives to conserve energy.",
+          "ja": "経済支援は市場の誘因をゆがめるという意見もあります。設計の悪い補助金は確かに非効率を生みます。しかし明確な対象基準と定期評価を伴う一時的支援なら、節電の動機を失わせず実際の障壁に対処できます。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "In conclusion, clean energy policy should pursue environmental benefits and social fairness together. The transition is more likely to gain lasting support when its opportunities and responsibilities are shared transparently.",
+          "ja": "結論としてクリーンエネルギー政策は環境上の利益と社会的公平を同時に追求すべきです。機会と責任を透明に共有すれば、移行は持続的な支持を得やすくなります。"
+        }
+      ]
+    },
+    {
+      "id": "writing-sdg-08-a1",
+      "level": "A1",
+      "genre": "Descriptive",
+      "title": "My idea of a good workplace",
+      "ja": "よい職場とは",
+      "format": "five-paragraph",
+      "sdg": 8,
+      "sdgTitle": "Decent Work and Economic Growth",
+      "sdgJa": "働きがいも経済成長も",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "I want to work in a nice place one day.",
+          "ja": "いつかよい場所で働きたいです。"
+        },
+        {
+          "role": "sdgfeature1",
+          "text": "A good workplace is safe and clean. People can work without fear.",
+          "ja": "よい職場は安全で清潔です。人々は不安なく働けます。"
+        },
+        {
+          "role": "sdgfeature2",
+          "text": "Workers have time to rest. They can eat lunch and take breaks.",
+          "ja": "働く人には休む時間があります。昼食や休憩を取れます。"
+        },
+        {
+          "role": "sdgfeature3",
+          "text": "People are kind to each other. They listen and help.",
+          "ja": "人々は互いに親切です。話を聞き助け合います。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "I hope to work in a place like this.",
+          "ja": "このような場所で働きたいです。"
+        }
+      ]
+    },
+    {
+      "id": "writing-sdg-08-a2",
+      "level": "A2",
+      "genre": "Opinion",
+      "title": "Why students should learn about different jobs",
+      "ja": "さまざまな仕事を学ぶべき理由",
+      "format": "five-paragraph",
+      "sdg": 8,
+      "sdgTitle": "Decent Work and Economic Growth",
+      "sdgJa": "働きがいも経済成長も",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "Students will make many choices about work in the future. I think schools should help them learn about different jobs.",
+          "ja": "生徒は将来、仕事について多くの選択をします。学校はさまざまな仕事を知る助けをするべきだと思います。"
+        },
+        {
+          "role": "sdgreason1",
+          "text": "First, meeting workers helps students understand what people actually do. A job may be different from what they imagine.",
+          "ja": "第一に、働く人に会うと実際の仕事内容を理解できます。仕事は想像と違うかもしれません。"
+        },
+        {
+          "role": "sdgreason2",
+          "text": "Second, students can learn which skills are useful. They may find a reason to study harder.",
+          "ja": "第二に、どんな技能が役立つか学べます。もっと勉強する理由が見つかるかもしれません。"
+        },
+        {
+          "role": "sdgreason3",
+          "text": "Finally, students can learn about safe workplaces and fair pay. These things are important for everyone.",
+          "ja": "最後に、安全な職場と公正な報酬について学べます。これらは誰にとっても大切です。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "Learning about work can help students make better choices for their future.",
+          "ja": "仕事について学ぶことは、よりよい将来の選択につながります。"
+        }
+      ]
+    },
+    {
+      "id": "writing-sdg-08-b1",
+      "level": "B1",
+      "genre": "Problem & Solution",
+      "title": "Supporting young workers in their first jobs",
+      "ja": "初めて働く若者を支援する",
+      "format": "five-paragraph",
+      "sdg": 8,
+      "sdgTitle": "Decent Work and Economic Growth",
+      "sdgJa": "働きがいも経済成長も",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "Starting a first job can be exciting, but young workers may lack experience and confidence. Employers can make this transition safer and more productive through clear guidance and fair working conditions.",
+          "ja": "初めての仕事は楽しみな一方、若い労働者は経験や自信が不足することがあります。雇用主は明確な指導と公正な労働条件でこの移行を安全で生産的にできます。"
+        },
+        {
+          "role": "sdgproblemBody",
+          "text": "A common difficulty is that new workers do not always know what is expected of them. They may be afraid to ask questions about tasks, schedules or workplace rules.",
+          "ja": "よくある困難は、新人が何を求められているか必ずしも分からないことです。作業、予定、職場の規則について質問するのを恐れる場合があります。"
+        },
+        {
+          "role": "sdgsolution1",
+          "text": "Employers can offer structured training and assign an experienced colleague as a mentor. A short meeting each week can give young workers a chance to discuss problems before they become serious.",
+          "ja": "雇用主は体系的な研修を提供し、経験豊かな同僚を指導役にできます。毎週の短い面談で、問題が深刻になる前に話し合う機会を設けられます。"
+        },
+        {
+          "role": "sdgsolution2",
+          "text": "Workplaces should also explain pay, breaks and reporting procedures in plain language. This information helps new employees understand their rights and responsibilities without depending entirely on informal advice.",
+          "ja": "職場は給与、休憩、報告手続きも平易な言葉で説明すべきです。新人は非公式な助言だけに頼らず権利と責任を理解できます。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "In conclusion, good first-job experiences benefit workers and employers. Investing in guidance and fair conditions can help young people develop skills and confidence.",
+          "ja": "結論としてよい初就業の経験は労働者と雇用主双方に利益をもたらします。指導と公正な条件への投資は若者の技能と自信を育てます。"
+        }
+      ]
+    },
+    {
+      "id": "writing-sdg-09-a1",
+      "level": "A1",
+      "genre": "Narrative",
+      "title": "Building a bridge in class",
+      "ja": "授業で橋を作る",
+      "format": "five-paragraph",
+      "sdg": 9,
+      "sdgTitle": "Industry, Innovation and Infrastructure",
+      "sdgJa": "産業と技術革新の基盤をつくろう",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "Yesterday, we made a small bridge in class.",
+          "ja": "昨日、授業で小さな橋を作りました。"
+        },
+        {
+          "role": "sdgevent1",
+          "text": "We used paper and tape. Our first bridge was weak.",
+          "ja": "紙とテープを使いました。最初の橋は弱かったです。"
+        },
+        {
+          "role": "sdgevent2",
+          "text": "We looked at pictures of real bridges. Then we tried a new shape.",
+          "ja": "本物の橋の写真を見ました。それから新しい形を試しました。"
+        },
+        {
+          "role": "sdgevent3",
+          "text": "Our new bridge held more books. We were happy.",
+          "ja": "新しい橋はもっと多くの本を支えられました。うれしかったです。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "I learned that new ideas can solve problems.",
+          "ja": "新しい考えが問題を解決できると学びました。"
+        }
+      ]
+    },
+    {
+      "id": "writing-sdg-09-a2",
+      "level": "A2",
+      "genre": "Process",
+      "title": "How to improve a simple invention",
+      "ja": "簡単な発明を改良する方法",
+      "format": "five-paragraph",
+      "sdg": 9,
+      "sdgTitle": "Industry, Innovation and Infrastructure",
+      "sdgJa": "産業と技術革新の基盤をつくろう",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "New inventions often begin with a small problem. We can improve an idea by testing it carefully.",
+          "ja": "新しい発明は小さな問題から始まることがよくあります。注意深く試すことで考えを改良できます。"
+        },
+        {
+          "role": "sdgstep1",
+          "text": "First, choose a problem. For example, pencils often fall off a small desk. Draw an idea for a pencil holder.",
+          "ja": "まず問題を選びます。例えば小さな机から鉛筆がよく落ちます。鉛筆立ての案を描きます。"
+        },
+        {
+          "role": "sdgstep2",
+          "text": "Next, make a simple model with paper or cardboard. Test it with several pencils.",
+          "ja": "次に紙や段ボールで簡単な模型を作ります。数本の鉛筆で試します。"
+        },
+        {
+          "role": "sdgstep3",
+          "text": "Finally, ask other students to use it. Listen to their ideas and change the design if necessary.",
+          "ja": "最後に他の生徒に使ってもらいます。考えを聞き、必要なら設計を変えます。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "Inventions improve through many small steps. Testing and listening are important parts of making something useful.",
+          "ja": "発明は多くの小さな段階を通して改良されます。試すことと話を聞くことは役立つ物を作る重要な要素です。"
+        }
+      ]
+    },
+    {
+      "id": "writing-sdg-09-b2",
+      "level": "B2",
+      "genre": "Compare & Contrast",
+      "title": "Repairing infrastructure or building new infrastructure?",
+      "ja": "社会基盤の修繕と新設の比較",
+      "format": "five-paragraph",
+      "sdg": 9,
+      "sdgTitle": "Industry, Innovation and Infrastructure",
+      "sdgJa": "産業と技術革新の基盤をつくろう",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "Public infrastructure supports economic activity and daily life, yet governments frequently face difficult choices between repairing existing facilities and constructing new ones. Both approaches can improve services, but they differ in their costs, risks and long-term implications.",
+          "ja": "公共の社会基盤は経済活動と日常生活を支えますが、政府は既存施設の修繕と新設の間で難しい選択を迫られることがあります。どちらもサービスを改善できますが、費用、リスク、長期的な影響が異なります。"
+        },
+        {
+          "role": "sdgshared",
+          "text": "Both options require a careful assessment of present and future needs. Planners should examine the condition of existing assets, expected demand and the environmental consequences of a project. Transparent decisions can help residents understand why particular investments are necessary.",
+          "ja": "どちらも現在と将来の必要性を慎重に評価する必要があります。計画者は既存資産の状態、予想需要、環境への影響を検討すべきです。透明な決定は住民が投資の必要性を理解する助けになります。"
+        },
+        {
+          "role": "sdgsideA",
+          "text": "Repairing existing infrastructure can extend its useful life and avoid the disruption associated with major construction. Preventive maintenance may also reduce the likelihood of sudden failures. However, some older facilities cannot easily meet modern accessibility or capacity requirements.",
+          "ja": "既存の社会基盤の修繕は使用期間を延ばし、大規模工事に伴う混乱を避けられます。予防的な維持管理は突然の故障の可能性も減らせます。ただし古い施設の中には現代の利用しやすさや容量の要件を満たしにくいものもあります。"
+        },
+        {
+          "role": "sdgsideB",
+          "text": "New construction offers greater freedom to adopt improved technology and respond to changing population patterns. Nevertheless, it can require substantial funding, land and materials. A poorly justified project may create a long-term maintenance burden without delivering proportionate benefits.",
+          "ja": "新設では改良された技術を導入し、人口分布の変化に対応する自由度が高まります。一方で多額の資金、土地、資材が必要な場合があります。根拠が不十分な事業は相応の利益をもたらさず、長期的な維持負担を生む可能性があります。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "Ultimately, infrastructure policy should not automatically favor novelty or preservation. Comparing alternatives over their entire life cycles can help communities choose investments that provide reliable, sustainable services.",
+          "ja": "最終的に社会基盤政策は新しさや保存を自動的に優先すべきではありません。選択肢を全使用期間にわたり比較すれば、信頼できる持続可能なサービスを提供する投資を選べます。"
+        }
+      ]
+    },
+    {
+      "id": "writing-sdg-10-a1",
+      "level": "A1",
+      "genre": "Narrative",
+      "title": "Helping a new classmate",
+      "ja": "新しい同級生を助ける",
+      "format": "five-paragraph",
+      "sdg": 10,
+      "sdgTitle": "Reduced Inequalities",
+      "sdgJa": "人や国の不平等をなくそう",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "A new student came to my class today. He did not know our school.",
+          "ja": "今日、新しい生徒がクラスに来ました。学校のことを知りませんでした。"
+        },
+        {
+          "role": "sdgevent1",
+          "text": "He looked for the library. He could not find it.",
+          "ja": "彼は図書室を探しました。見つけられませんでした。"
+        },
+        {
+          "role": "sdgevent2",
+          "text": "I showed him a map. We walked there together.",
+          "ja": "地図を見せました。一緒にそこへ歩きました。"
+        },
+        {
+          "role": "sdgevent3",
+          "text": "He smiled and said thank you. Later, we ate lunch together.",
+          "ja": "彼は笑顔でお礼を言いました。その後一緒に昼食を食べました。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "I want everyone to feel welcome at school.",
+          "ja": "学校で誰もが歓迎されていると感じてほしいです。"
+        }
+      ]
+    },
+    {
+      "id": "writing-sdg-10-a2",
+      "level": "A2",
+      "genre": "Descriptive",
+      "title": "An accessible town",
+      "ja": "誰もが利用しやすいまち",
+      "format": "five-paragraph",
+      "sdg": 10,
+      "sdgTitle": "Reduced Inequalities",
+      "sdgJa": "人や国の不平等をなくそう",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "An accessible town is a place where people with different needs can move around and use public services. It has several useful features.",
+          "ja": "誰もが利用しやすいまちは、異なる必要性を持つ人が移動し公共サービスを使える場所です。役立つ特徴がいくつかあります。"
+        },
+        {
+          "role": "sdgfeature1",
+          "text": "Streets have wide paths and safe crossings. People using wheelchairs or walking with young children can move more easily.",
+          "ja": "道には広い歩道と安全な横断場所があります。車いす利用者や幼い子どもと歩く人が移動しやすくなります。"
+        },
+        {
+          "role": "sdgfeature2",
+          "text": "Public buildings have clear signs, ramps and accessible toilets. Visitors can find their way without asking for help every time.",
+          "ja": "公共施設には分かりやすい表示、スロープ、利用しやすいトイレがあります。毎回助けを求めずに移動できます。"
+        },
+        {
+          "role": "sdgfeature3",
+          "text": "Important information is available in different formats. For example, some signs use pictures as well as words.",
+          "ja": "重要な情報は異なる形式で提供されます。例えば文字だけでなく絵を使う表示もあります。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "These features make a town easier to use for many people. Accessibility benefits the whole community.",
+          "ja": "こうした特徴は多くの人にとってまちを利用しやすくします。利用しやすさは地域全体に利益をもたらします。"
+        }
+      ]
+    },
+    {
+      "id": "writing-sdg-10-b1",
+      "level": "B1",
+      "genre": "Problem & Solution",
+      "title": "Making public information easier to understand",
+      "ja": "公共情報を分かりやすくする",
+      "format": "five-paragraph",
+      "sdg": 10,
+      "sdgTitle": "Reduced Inequalities",
+      "sdgJa": "人や国の不平等をなくそう",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "Public information helps people access services and make important decisions. However, complicated language or inaccessible formats can prevent some residents from obtaining the information they need.",
+          "ja": "公共情報は人々がサービスを利用し重要な判断をする助けになります。しかし複雑な言葉や利用しにくい形式によって必要な情報を得られない住民もいます。"
+        },
+        {
+          "role": "sdgproblemBody",
+          "text": "One problem is that official notices often contain unfamiliar terms and long sentences. Residents who are learning the local language or who have difficulty reading may not understand what action they need to take.",
+          "ja": "問題の一つは公的なお知らせに馴染みのない用語や長文が多いことです。地域の言語を学んでいる住民や読み取りが難しい住民は、必要な行動を理解できない場合があります。"
+        },
+        {
+          "role": "sdgsolution1",
+          "text": "Local governments can provide plain-language summaries with clear headings and examples. Important dates, locations and contact details should be easy to find without reading the entire document.",
+          "ja": "地方自治体は明確な見出しや例を含む平易な要約を提供できます。重要な日付、場所、連絡先は文書全体を読まなくても見つけやすくすべきです。"
+        },
+        {
+          "role": "sdgsolution2",
+          "text": "Another solution is to offer information through several channels, including accessible websites, printed notices and staffed help desks. Asking residents to test new materials can reveal problems that officials might overlook.",
+          "ja": "もう一つの解決策は利用しやすいウェブサイト、印刷物、職員のいる相談窓口など複数の方法で情報を提供することです。住民に新しい資料を試してもらうと、職員が見落とす問題が分かります。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "In conclusion, clear public information is an important part of reducing inequality. It allows more residents to understand their options and participate independently in community life.",
+          "ja": "結論として明確な公共情報は不平等を減らす重要な要素です。より多くの住民が選択肢を理解し、自立して地域生活に参加できるようにします。"
+        }
+      ]
+    },
+    {
+      "id": "writing-sdg-11-a1",
+      "level": "A1",
+      "genre": "Descriptive",
+      "title": "A park for our town",
+      "ja": "まちの公園",
+      "format": "five-paragraph",
+      "sdg": 11,
+      "sdgTitle": "Sustainable Cities and Communities",
+      "sdgJa": "住み続けられるまちづくりを",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "There is a park near my home. I like this place.",
+          "ja": "家の近くに公園があります。この場所が好きです。"
+        },
+        {
+          "role": "sdgfeature1",
+          "text": "The park has trees and flowers. Birds come every morning.",
+          "ja": "公園には木と花があります。毎朝鳥が来ます。"
+        },
+        {
+          "role": "sdgfeature2",
+          "text": "There are benches and a wide path. People can walk or sit.",
+          "ja": "ベンチと広い道があります。人々は歩いたり座ったりできます。"
+        },
+        {
+          "role": "sdgfeature3",
+          "text": "Children play there. Older people talk with their friends.",
+          "ja": "子どもがそこで遊びます。高齢者は友達と話します。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "A good park is a place for everyone.",
+          "ja": "よい公園は誰もが使える場所です。"
+        }
+      ]
+    },
+    {
+      "id": "writing-sdg-11-b1",
+      "level": "B1",
+      "genre": "Process",
+      "title": "Planning a safer route to school",
+      "ja": "より安全な通学路を計画する",
+      "format": "five-paragraph",
+      "sdg": 11,
+      "sdgTitle": "Sustainable Cities and Communities",
+      "sdgJa": "住み続けられるまちづくりを",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "A safe route to school allows students to travel with fewer worries. Students, families and local authorities can work together to identify problems and improve the routes that children use.",
+          "ja": "安全な通学路は生徒が心配を減らして移動できるようにします。生徒、家庭、地方自治体は協力して問題を見つけ、子どもが使う経路を改善できます。"
+        },
+        {
+          "role": "sdgstep1",
+          "text": "First, students can map the routes they normally take and note places where they feel unsafe. They should identify features such as busy crossings, narrow paths and areas with poor lighting, without sharing private home addresses.",
+          "ja": "まず生徒は普段の通学路を地図にし、危険を感じる場所を記録できます。自宅住所を共有せず、交通量の多い横断場所、狭い歩道、照明の少ない場所などを特定します。"
+        },
+        {
+          "role": "sdgstep2",
+          "text": "Next, teachers and local officials can examine these observations and visit selected public locations. They can discuss whether problems could be reduced through clearer signs, traffic calming measures or improved pedestrian facilities.",
+          "ja": "次に先生と地域の担当者は観察結果を検討し、選んだ公共の場所を訪れます。明確な表示、交通速度を抑える対策、歩行者設備の改善で問題を減らせるか話し合えます。"
+        },
+        {
+          "role": "sdgstep3",
+          "text": "Finally, the community can introduce practical changes and collect feedback afterward. Students should also receive guidance on safe behavior, while adults remain responsible for making the physical environment safer.",
+          "ja": "最後に地域は実践的な変更を導入し、その後意見を集めます。生徒は安全な行動について指導を受けるべきですが、物理的環境を安全にする責任は大人にあります。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "This process can turn students' everyday experiences into useful information for community planning. A safer town is created through ongoing cooperation and improvement.",
+          "ja": "この過程は生徒の日常経験を地域計画に役立つ情報に変えられます。より安全なまちは継続的な協力と改善によって作られます。"
+        }
+      ]
+    },
+    {
+      "id": "writing-sdg-11-b2",
+      "level": "B2",
+      "genre": "Argumentative",
+      "title": "Should cities prioritize public transport over private cars?",
+      "ja": "都市は自家用車より公共交通を優先すべきか",
+      "format": "five-paragraph",
+      "sdg": 11,
+      "sdgTitle": "Sustainable Cities and Communities",
+      "sdgJa": "住み続けられるまちづくりを",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "Urban transport policy shapes access to employment, education and essential services. While private cars remain important for many journeys, cities with limited road space should prioritize reliable public transport and safe alternatives to driving. This approach can support mobility without assuming that every resident owns a car.",
+          "ja": "都市交通政策は雇用、教育、不可欠なサービスへのアクセスを左右します。自家用車は多くの移動に重要ですが、道路空間が限られる都市は信頼できる公共交通と安全な代替手段を優先すべきです。すべての住民が車を所有するという前提なしに移動を支えられます。"
+        },
+        {
+          "role": "sdgargument1",
+          "text": "Public transport can move many passengers within a relatively small amount of road space. When services are frequent and connections are convenient, residents have a realistic alternative to driving for routine trips. This may reduce congestion and the need for extensive parking facilities.",
+          "ja": "公共交通は比較的少ない道路空間で多くの乗客を運べます。運行頻度が高く乗り継ぎが便利なら、日常移動で運転に代わる現実的な選択肢になります。渋滞や大規模駐車施設の必要を減らせる可能性があります。"
+        },
+        {
+          "role": "sdgargument2",
+          "text": "Another argument concerns access. Young people, some older residents and people unable to afford a car depend on other ways of traveling. Affordable fares, accessible stations and routes connecting residential areas with essential destinations can expand their opportunities.",
+          "ja": "もう一つの論点はアクセスです。若者、一部の高齢者、車を購入できない人は他の移動方法に頼ります。手頃な運賃、利用しやすい駅、住宅地と重要な目的地を結ぶ路線は機会を広げられます。"
+        },
+        {
+          "role": "sdgrebuttal",
+          "text": "Critics may point out that public transport cannot meet every need, particularly in low-density areas or for people with specific mobility requirements. This is valid, but prioritization need not mean prohibiting cars. Cities can combine public networks with flexible transport services and appropriate road access.",
+          "ja": "公共交通は特に人口密度の低い地域や特別な移動上の必要がある人のすべての需要を満たせないという指摘もあります。妥当な指摘ですが、優先することは車を禁止することではありません。公共交通網と柔軟な移動サービス、適切な道路アクセスを組み合わせられます。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "In conclusion, transport investment should focus on moving people rather than simply moving vehicles. A balanced system that makes public transport attractive can help create more inclusive and sustainable cities.",
+          "ja": "結論として交通投資は単に車両を移動させるのではなく、人を移動させることを重視すべきです。公共交通を魅力的にするバランスの取れた仕組みは、より包摂的で持続可能な都市づくりにつながります。"
+        }
+      ]
+    },
+    {
+      "id": "writing-sdg-12-a2",
+      "level": "A2",
+      "genre": "Compare & Contrast",
+      "title": "Buying new things and buying used things",
+      "ja": "新品と中古品を買うこと",
+      "format": "five-paragraph",
+      "sdg": 12,
+      "sdgTitle": "Responsible Consumption and Production",
+      "sdgJa": "つくる責任 つかう責任",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "People can buy new products or choose used ones. Both choices can meet our needs, but they have different advantages.",
+          "ja": "人々は新品を買うことも中古品を選ぶこともできます。どちらも必要を満たせますが、異なる長所があります。"
+        },
+        {
+          "role": "sdgshared",
+          "text": "Both new and used products can be useful. We should check their quality and think about how long we will use them.",
+          "ja": "新品も中古品も役立ちます。品質を確認し、どれくらい長く使うか考えるべきです。"
+        },
+        {
+          "role": "sdgsideA",
+          "text": "New products may come with a guarantee and instructions. However, making a new product often requires more materials and energy.",
+          "ja": "新品には保証や説明書が付くことがあります。しかし新しく作るには多くの場合、追加の資材とエネルギーが必要です。"
+        },
+        {
+          "role": "sdgsideB",
+          "text": "Used products can cost less and keep useful things from becoming waste. Still, buyers should check their condition and safety.",
+          "ja": "中古品は費用が安く、使える物がごみになるのを防げます。ただし状態と安全性を確認すべきです。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "Neither choice is always best. We can make responsible decisions by buying only what we need and using it for longer.",
+          "ja": "どちらかが常に最善ではありません。必要な物だけ買い長く使うことで責任ある判断ができます。"
+        }
+      ]
+    },
+    {
+      "id": "writing-sdg-12-b1",
+      "level": "B1",
+      "genre": "Cause & Effect",
+      "title": "How product design affects waste",
+      "ja": "製品設計が廃棄物に与える影響",
+      "format": "five-paragraph",
+      "sdg": 12,
+      "sdgTitle": "Responsible Consumption and Production",
+      "sdgJa": "つくる責任 つかう責任",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "People often think about waste when a product is thrown away. However, the amount of waste a product creates can be influenced much earlier, when companies decide how to design and manufacture it.",
+          "ja": "人は製品を捨てるときにごみを考えがちです。しかし製品が生み出す廃棄物の量は、企業が設計や製造方法を決めるもっと早い段階で影響を受けます。"
+        },
+        {
+          "role": "sdgcauseBody",
+          "text": "If a product is difficult to repair or its parts cannot be replaced, consumers may have to discard it after a small failure. This can increase demand for new products and additional materials.",
+          "ja": "製品の修理が難しかったり部品を交換できなかったりすると、消費者は小さな故障でも捨てなければならない場合があります。それは新品や追加資材への需要を増やす可能性があります。"
+        },
+        {
+          "role": "sdgeffectBody",
+          "text": "Designing products with replaceable components and clear repair instructions can extend their useful lives. A customer who can replace a damaged part may not need to purchase an entirely new item.",
+          "ja": "交換可能な部品と明確な修理説明を備えた設計は使用期間を延ばせます。壊れた部品を交換できる顧客は製品全体を新しく買う必要がなくなるかもしれません。"
+        },
+        {
+          "role": "sdgimplication",
+          "text": "Better design can also make products easier to recycle at the end of their lives. However, suitable collection systems and facilities are needed to ensure that materials are actually recovered.",
+          "ja": "よい設計は使用期間の終わりにリサイクルしやすくすることもできます。ただし資材が実際に回収されるためには適切な収集設備や施設が必要です。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "Overall, waste prevention begins with design as well as consumer behavior. Companies and communities can cooperate to make products last longer and use resources more responsibly.",
+          "ja": "全体として廃棄物の発生防止は消費者の行動だけでなく設計から始まります。企業と地域は協力し、製品を長持ちさせ資源をより責任を持って使えます。"
+        }
+      ]
+    },
+    {
+      "id": "writing-sdg-12-b2",
+      "level": "B2",
+      "genre": "Argumentative",
+      "title": "Should manufacturers be responsible for products after sale?",
+      "ja": "製造業者は販売後の製品にも責任を負うべきか",
+      "format": "five-paragraph",
+      "sdg": 12,
+      "sdgTitle": "Responsible Consumption and Production",
+      "sdgJa": "つくる責任 つかう責任",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "Conventional markets often treat a sale as the end of a manufacturer's responsibility for a product. Yet the environmental consequences of that product may continue for years. Requiring producers to contribute to repair, collection and recycling can align business decisions more closely with the full costs of consumption.",
+          "ja": "従来の市場では販売が製造業者の製品責任の終わりと見なされることがよくあります。しかし製品の環境上の影響は何年も続く可能性があります。製造業者に修理、回収、リサイクルへの貢献を求めれば、企業の判断を消費の全費用により近づけられます。"
+        },
+        {
+          "role": "sdgargument1",
+          "text": "First, responsibility beyond the point of sale can encourage better product design. If companies must contribute to managing discarded products, they have stronger reasons to consider durability, ease of repair and the recovery of valuable materials during development.",
+          "ja": "第一に販売後の責任はよりよい製品設計を促せます。企業が廃棄製品の管理に貢献する必要があれば、開発時に耐久性、修理の容易さ、有用な資材の回収を考える理由が強くなります。"
+        },
+        {
+          "role": "sdgargument2",
+          "text": "Second, producers often possess technical knowledge that consumers and local waste authorities lack. Providing spare parts, repair information or accessible collection services can make responsible disposal and maintenance more practical for everyone involved.",
+          "ja": "第二に製造業者は消費者や地域の廃棄物管理者にない技術知識を持つことがあります。交換部品、修理情報、利用しやすい回収サービスを提供すれば、関係者全員にとって責任ある廃棄と維持が実践的になります。"
+        },
+        {
+          "role": "sdgrebuttal",
+          "text": "Opponents may argue that additional obligations increase product prices or place disproportionate burdens on smaller firms. These risks require careful policy design. Shared collection systems and phased requirements can reduce unnecessary costs while maintaining meaningful incentives to prevent waste.",
+          "ja": "反対者は追加の義務が製品価格を上げ、小規模企業に不釣り合いな負担をかけると主張するかもしれません。こうしたリスクには慎重な政策設計が必要です。共同回収の仕組みや段階的要件は、廃棄物防止の動機を保ちつつ不要な費用を減らせます。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "Ultimately, responsibility for resource use should not rest entirely with consumers. A system that includes producers can support a shift from disposable products toward more durable and recoverable designs.",
+          "ja": "最終的に資源利用の責任をすべて消費者に負わせるべきではありません。製造業者を含む仕組みは使い捨て製品から耐久性があり資源回収しやすい設計への移行を支えられます。"
+        }
+      ]
     }
   ]
 };
