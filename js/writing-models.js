@@ -5225,6 +5225,776 @@ window.CopeakWritingModels = {
           "ja": "こうした手順は情報についてより信頼できる判断を支えます。"
         }
       ]
+    },
+    {
+      "id": "writing-essay-b1-local-history",
+      "level": "B1",
+      "genre": "Opinion",
+      "title": "Why students should learn local history",
+      "ja": "地域の歴史を学ぶべき理由",
+      "format": "five-paragraph",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "History lessons often focus on major national or international events. I believe students should also learn about the history of their own towns because it connects learning with their everyday lives.",
+          "ja": "歴史の授業は国内外の大きな出来事に注目することが多いです。地域の歴史は学びと日常生活を結び付けるため、生徒は自分の町の歴史も学ぶべきだと思います。"
+        },
+        {
+          "role": "sdgreason1",
+          "text": "First, local history makes familiar places more meaningful. An old bridge or a small temple can tell us something about the people who lived in the area before us.",
+          "ja": "第一に地域の歴史は身近な場所に意味を与えます。古い橋や小さな寺は以前そこに住んでいた人々について何かを教えてくれます。"
+        },
+        {
+          "role": "sdgreason2",
+          "text": "Second, students can practice research skills. They might examine photographs, compare maps or interview residents with their permission. These activities encourage them to ask questions about evidence.",
+          "ja": "第二に調査技能を練習できます。写真を調べ、地図を比較し、許可を得て住民に聞き取りをすることもできます。こうした活動は根拠について疑問を持つことを促します。"
+        },
+        {
+          "role": "sdgreason3",
+          "text": "Third, learning about changes in the town can help students understand present challenges. They may discover why certain streets, industries or traditions developed and consider what should be preserved.",
+          "ja": "第三に町の変化を学ぶことは現在の課題を理解する助けになります。通り、産業、伝統が発達した理由を発見し、何を保存すべきか考えられます。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "For these reasons, local history deserves a place in education. It can help students become more curious about the past and more engaged with the communities around them.",
+          "ja": "これらの理由から地域の歴史は教育で扱う価値があります。過去への好奇心と周囲の地域社会への関心を高められます。"
+        }
+      ]
+    },
+    {
+      "id": "writing-essay-a2-morning-evening",
+      "level": "A2",
+      "genre": "Compare & Contrast",
+      "title": "Studying in the morning or at night",
+      "ja": "朝の勉強と夜の勉強",
+      "format": "five-paragraph",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "Some students like to study in the morning, while others prefer to study at night. Both times can be useful for different reasons.",
+          "ja": "朝に勉強するのが好きな生徒もいれば夜が好きな生徒もいます。どちらも異なる理由で役立ちます。"
+        },
+        {
+          "role": "sdgshared",
+          "text": "At both times, students need a quiet place and a clear goal. A short plan can help them use their time well.",
+          "ja": "どちらの時間帯でも静かな場所と明確な目標が必要です。短い計画は時間の有効活用につながります。"
+        },
+        {
+          "role": "sdgsideA",
+          "text": "In the morning, I often feel fresh after a good night's sleep. I can review vocabulary before going to school.",
+          "ja": "朝はよく眠った後で頭がすっきりしていることが多いです。登校前に語彙を復習できます。"
+        },
+        {
+          "role": "sdgsideB",
+          "text": "At night, I have more time after my other activities. However, I sometimes feel tired, so I try not to stay up too late.",
+          "ja": "夜は他の活動の後に時間が多く取れます。しかし疲れていることもあるので夜更かししないようにします。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "The best time depends on the student. Getting enough sleep and choosing a regular time are more important than copying another person's routine.",
+          "ja": "最適な時間は生徒によります。他人の習慣をまねるより十分に眠り、一定の時間を選ぶことが大切です。"
+        }
+      ]
+    },
+    {
+      "id": "writing-essay-b2-original-remake",
+      "level": "B2",
+      "genre": "Compare & Contrast",
+      "title": "Original films and modern remakes",
+      "ja": "オリジナル映画と現代のリメイク",
+      "format": "five-paragraph",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "Film remakes frequently invite comparisons with the works on which they are based. Although an original film and its remake may share characters and a central narrative, they can offer substantially different experiences because they emerge from distinct cultural and technological contexts.",
+          "ja": "映画のリメイクは元の作品との比較を招くことがよくあります。登場人物と中心的な物語が共通でも、異なる文化的・技術的背景から生まれるため、大きく異なる体験を提供できます。"
+        },
+        {
+          "role": "sdgshared",
+          "text": "Both versions must communicate a story through choices about performance, imagery, sound and pacing. Their effectiveness depends on how these elements work together, rather than simply on the amount of money invested in production.",
+          "ja": "どちらも演技、映像、音、展開速度についての選択を通して物語を伝える必要があります。効果は制作費の多さだけでなく、これらの要素がどう連携するかに左右されます。"
+        },
+        {
+          "role": "sdgsideA",
+          "text": "An original film often captures the artistic conventions and social concerns of its period. Limitations in technology may encourage inventive solutions, while performances can preserve styles that are no longer common. These qualities can make the original valuable as a cultural record.",
+          "ja": "オリジナル映画はその時代の芸術的慣習と社会的関心を捉えることがよくあります。技術的制約が創意工夫を促し、演技が現在では一般的でない様式を保存することもあります。こうした性質は文化的記録としての価値を高めます。"
+        },
+        {
+          "role": "sdgsideB",
+          "text": "A remake, by contrast, can reinterpret a familiar narrative for contemporary audiences. Updated settings, different perspectives or new visual techniques may reveal aspects of the story that were previously overlooked. However, reproducing familiar scenes without a clear artistic purpose may add little to the original.",
+          "ja": "一方リメイクは現代の観客向けに馴染みのある物語を再解釈できます。新しい舞台、異なる視点、新たな映像技術は以前見落とされた側面を明らかにするかもしれません。ただし明確な芸術的目的なく場面を再現しても元の作品にほとんど価値を加えない場合があります。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "Ultimately, judging a remake solely by its faithfulness to the original is insufficient. Comparing the intentions, contexts and creative decisions of both films can deepen appreciation of each as an independent work.",
+          "ja": "最終的に原作への忠実さだけでリメイクを判断するのは不十分です。双方の意図、背景、創造的判断を比較することで、独立した作品としての理解を深められます。"
+        }
+      ]
+    },
+    {
+      "id": "writing-essay-a1-wet-shoes",
+      "level": "A1",
+      "genre": "Cause & Effect",
+      "title": "Why my shoes got wet",
+      "ja": "靴がぬれた理由",
+      "format": "five-paragraph",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "My shoes were wet after school. I know why.",
+          "ja": "放課後、靴がぬれていました。理由は分かっています。"
+        },
+        {
+          "role": "sdgcauseBody",
+          "text": "It rained hard in the afternoon. I did not have boots.",
+          "ja": "午後に雨が強く降りました。長靴を持っていませんでした。"
+        },
+        {
+          "role": "sdgeffectBody",
+          "text": "I walked through a big puddle. Water went into my shoes.",
+          "ja": "大きな水たまりを歩きました。水が靴に入りました。"
+        },
+        {
+          "role": "sdgimplication",
+          "text": "At home, I took off my shoes. I put them in a dry place.",
+          "ja": "家で靴を脱ぎ、乾いた場所に置きました。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "Next time, I will check the weather before school.",
+          "ja": "次は登校前に天気を確認します。"
+        }
+      ]
+    },
+    {
+      "id": "writing-essay-b1-maps",
+      "level": "B1",
+      "genre": "Cause & Effect",
+      "title": "How maps change the way we explore cities",
+      "ja": "地図が街の探索を変える仕組み",
+      "format": "five-paragraph",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "Maps do more than show where places are located. The kind of map a visitor uses can influence the routes they choose, the places they notice and the way they understand a city.",
+          "ja": "地図は場所を示すだけではありません。訪問者が使う地図の種類は選ぶ経路、気付く場所、街の理解の仕方に影響します。"
+        },
+        {
+          "role": "sdgcauseBody",
+          "text": "Navigation apps often recommend the quickest route to a destination. This is helpful when someone has limited time, but it can encourage travelers to focus entirely on reaching a particular place.",
+          "ja": "ナビアプリは目的地への最短時間の経路を勧めることがよくあります。時間が限られる場合に便利ですが、特定の場所への到着だけに集中するよう促すこともあります。"
+        },
+        {
+          "role": "sdgeffectBody",
+          "text": "As a result, visitors may pass interesting streets, small shops or historical buildings without noticing them. A printed map that shows a wider area may encourage them to consider alternative routes.",
+          "ja": "その結果、面白い通り、小さな店、歴史的建物に気付かず通り過ぎることがあります。広い範囲を示す紙の地図は別の経路を考えるよう促すかもしれません。"
+        },
+        {
+          "role": "sdgimplication",
+          "text": "The purpose of a journey also matters. Someone catching a train may need precise directions, while a person exploring on a free afternoon may prefer a route that leaves room for discovery.",
+          "ja": "移動の目的も重要です。電車に乗る人には正確な道順が必要ですが、自由な午後に探索する人は発見の余地がある経路を好むかもしれません。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "Therefore, maps can shape our experiences as well as guide our movements. Choosing a map that matches the purpose of a journey can make exploring more enjoyable.",
+          "ja": "したがって地図は移動を導くだけでなく経験も形作れます。目的に合った地図を選ぶと探索がより楽しくなります。"
+        }
+      ]
+    },
+    {
+      "id": "writing-essay-b2-acoustics",
+      "level": "B2",
+      "genre": "Cause & Effect",
+      "title": "How classroom acoustics influence participation",
+      "ja": "教室の音響環境が参加に与える影響",
+      "format": "five-paragraph",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "Classroom design is often discussed in terms of furniture, lighting and digital equipment, yet the acoustic environment also influences learning. When speech is difficult to distinguish from background noise, students may face barriers that are not immediately visible to their teachers.",
+          "ja": "教室設計は家具、照明、デジタル機器について語られがちですが、音響環境も学習に影響します。話し声と背景騒音の区別が難しいと、先生にはすぐ見えない障壁に直面することがあります。"
+        },
+        {
+          "role": "sdgcauseBody",
+          "text": "Hard surfaces can reflect sound, while traffic, ventilation systems and conversations in nearby rooms can add competing noise. These conditions may make spoken instructions less intelligible, particularly when several people are speaking or a listener is seated far from the teacher.",
+          "ja": "硬い表面は音を反射し、交通、換気設備、近くの部屋の会話は競合する騒音を加えることがあります。特に複数の人が話す場合や先生から離れた席では、口頭指示が聞き取りにくくなることがあります。"
+        },
+        {
+          "role": "sdgeffectBody",
+          "text": "Students who repeatedly struggle to understand speech may need to devote additional effort to identifying words rather than considering their meaning. They may miss parts of discussions or hesitate to answer questions because they are uncertain about what was said.",
+          "ja": "繰り返し聞き取りに苦労する生徒は意味を考えるより単語の識別に余分な労力を使う必要があるかもしれません。議論の一部を聞き逃したり発言内容が不確かで回答をためらったりすることがあります。"
+        },
+        {
+          "role": "sdgimplication",
+          "text": "Appropriate acoustic treatment, thoughtful seating arrangements and written summaries of important instructions can reduce some of these difficulties. Teachers can also ask students about their listening experiences rather than assuming that quiet behavior indicates full comprehension.",
+          "ja": "適切な音響処理、座席の工夫、重要な指示の文書化はこうした困難の一部を減らせます。静かな態度が十分な理解を示すと思い込まず、生徒に聞き取りの経験を尋ねることもできます。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "Ultimately, an accessible classroom must support effective communication. Improving the acoustic environment can help create conditions in which more students are able to listen, respond and participate confidently.",
+          "ja": "最終的に利用しやすい教室は効果的な意思疎通を支える必要があります。音響環境の改善はより多くの生徒が自信を持って聞き、応答し、参加できる条件を作れます。"
+        }
+      ]
+    },
+    {
+      "id": "writing-essay-a1-desk",
+      "level": "A1",
+      "genre": "Problem & Solution",
+      "title": "Keeping my desk tidy",
+      "ja": "机を整理する",
+      "format": "five-paragraph",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "My desk is often messy. I cannot find things easily.",
+          "ja": "机はよく散らかっています。物を簡単に見つけられません。"
+        },
+        {
+          "role": "sdgproblemBody",
+          "text": "I have many papers and books on it. Some are old.",
+          "ja": "紙や本がたくさんあります。古い物もあります。"
+        },
+        {
+          "role": "sdgsolution1",
+          "text": "I put my important papers in a folder. I put books on a shelf.",
+          "ja": "大切な紙をファイルに入れ、本を棚に置きます。"
+        },
+        {
+          "role": "sdgsolution2",
+          "text": "I clean my desk for five minutes every evening. Now I have more space.",
+          "ja": "毎晩五分間机を整理します。今は空間が広くなりました。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "A tidy desk helps me get ready to study.",
+          "ja": "整理した机は勉強の準備に役立ちます。"
+        }
+      ]
+    },
+    {
+      "id": "writing-essay-a2-group-work",
+      "level": "A2",
+      "genre": "Problem & Solution",
+      "title": "Helping everyone speak in group work",
+      "ja": "グループ活動で全員が発言できるように",
+      "format": "five-paragraph",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "Group work can help students share ideas. However, sometimes only one or two people speak, while the others remain quiet.",
+          "ja": "グループ活動は考えを共有する助けになります。しかし時に一人か二人だけが話し、他の人は静かなままです。"
+        },
+        {
+          "role": "sdgproblemBody",
+          "text": "Some students need more time to think. Others may worry about making mistakes in front of their classmates.",
+          "ja": "考える時間がもっと必要な生徒もいます。同級生の前で間違えることを心配する人もいます。"
+        },
+        {
+          "role": "sdgsolution1",
+          "text": "One solution is to give everyone a minute to write an idea before the discussion begins. This can help students prepare what to say.",
+          "ja": "解決策の一つは議論の前に全員に一分間考えを書く時間を与えることです。発言の準備を助けられます。"
+        },
+        {
+          "role": "sdgsolution2",
+          "text": "Groups can also take turns speaking and ask quiet members if they would like to share something. Nobody should be forced to speak before they are ready.",
+          "ja": "グループは順番に話し、静かな人に共有したいことがあるか尋ねることもできます。準備ができる前に無理に話させるべきではありません。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "These small changes can give more students a chance to join the discussion and learn from each other.",
+          "ja": "こうした小さな変更はより多くの生徒に議論への参加と互いから学ぶ機会を与えます。"
+        }
+      ]
+    },
+    {
+      "id": "writing-essay-b2-archive",
+      "level": "B2",
+      "genre": "Problem & Solution",
+      "title": "Preserving digital family memories",
+      "ja": "デジタル時代の家族の思い出を保存する",
+      "format": "five-paragraph",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "Families increasingly record important memories through digital photographs, videos and messages. Although collecting these materials is easier than ever, preserving them over several decades poses challenges that require deliberate planning rather than reliance on a single device or platform.",
+          "ja": "家族はデジタル写真、動画、メッセージで大切な思い出を記録することが増えています。資料の収集はかつてないほど容易ですが、数十年にわたる保存には単一の端末やサービスに頼らない計画が必要です。"
+        },
+        {
+          "role": "sdgproblemBody",
+          "text": "One difficulty is technological change. Files can become inaccessible when devices fail, accounts are closed or older formats are no longer supported. In addition, photographs without names or dates may lose much of their meaning for future generations.",
+          "ja": "困難の一つは技術の変化です。端末の故障、アカウント閉鎖、古い形式の非対応でファイルが利用できなくなることがあります。さらに名前や日付のない写真は将来世代にとって意味の多くを失うかもしれません。"
+        },
+        {
+          "role": "sdgsolution1",
+          "text": "Families can address these risks by maintaining backups in separate locations and periodically checking whether files remain readable. Using widely supported formats and keeping an organized collection can make future migration easier.",
+          "ja": "別の場所にバックアップを保持し、ファイルが読めるか定期的に確認することでリスクに対処できます。広く対応される形式を使い整理しておくと将来の移行が容易になります。"
+        },
+        {
+          "role": "sdgsolution2",
+          "text": "Another practical measure is to record context alongside selected memories. Short descriptions of people, places and events can preserve information that images alone cannot communicate. Families should also agree on which private materials may be shared and with whom.",
+          "ja": "もう一つの実践的対策は選んだ思い出とともに背景を記録することです。人物、場所、出来事の短い説明は画像だけでは伝わらない情報を保存できます。私的資料を誰と共有してよいかも家族で合意すべきです。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "In conclusion, preserving digital memories is not simply a matter of storing more files. A thoughtful approach combines reliable preservation, meaningful organization and respect for the privacy of the people represented.",
+          "ja": "結論としてデジタルの思い出の保存はファイルを増やすだけではありません。よく考えた方法は信頼できる保存、意味のある整理、写っている人のプライバシーへの尊重を組み合わせます。"
+        }
+      ]
+    },
+    {
+      "id": "writing-essay-a1-cake",
+      "level": "A1",
+      "genre": "Narrative",
+      "title": "My first cake",
+      "ja": "初めてのケーキ作り",
+      "format": "five-paragraph",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "Last Sunday, I made a cake with my brother.",
+          "ja": "先週の日曜日、兄とケーキを作りました。"
+        },
+        {
+          "role": "sdgevent1",
+          "text": "We put the ingredients in a bowl. I mixed them with a spoon.",
+          "ja": "材料をボウルに入れました。スプーンで混ぜました。"
+        },
+        {
+          "role": "sdgevent2",
+          "text": "My brother put the cake in the oven. We waited together.",
+          "ja": "兄がケーキをオーブンに入れました。一緒に待ちました。"
+        },
+        {
+          "role": "sdgevent3",
+          "text": "The cake was not beautiful, but it tasted good. Our family ate it.",
+          "ja": "ケーキはきれいではありませんでしたがおいしかったです。家族が食べました。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "I was proud of our cake. I want to make another one.",
+          "ja": "私たちのケーキを誇りに思いました。また作りたいです。"
+        }
+      ]
+    },
+    {
+      "id": "writing-essay-a2-lost-wallet",
+      "level": "A2",
+      "genre": "Narrative",
+      "title": "A wallet I found",
+      "ja": "見つけた財布",
+      "format": "five-paragraph",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "One afternoon, I found a wallet on a bench near a shopping center. I was on my way home from school.",
+          "ja": "ある午後、ショッピングセンター近くのベンチで財布を見つけました。学校からの帰り道でした。"
+        },
+        {
+          "role": "sdgevent1",
+          "text": "I looked around, but I could not see anyone searching for it. I did not know who the wallet belonged to.",
+          "ja": "周囲を見ましたが探している人は見当たりませんでした。誰の財布か分かりませんでした。"
+        },
+        {
+          "role": "sdgevent2",
+          "text": "I took it to a nearby police box and explained where I had found it. The officer thanked me and recorded the information.",
+          "ja": "近くの交番に持っていき、見つけた場所を説明しました。警察官はお礼を言い情報を記録しました。"
+        },
+        {
+          "role": "sdgevent3",
+          "text": "Later, I heard that the owner had received the wallet. I felt glad that it was back with the right person.",
+          "ja": "後で持ち主が財布を受け取ったと聞きました。持ち主に戻ってよかったと感じました。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "That experience taught me that even a small honest action can make someone else's day better.",
+          "ja": "小さな正直な行動でも他の人の一日をよくできると学びました。"
+        }
+      ]
+    },
+    {
+      "id": "writing-essay-b1-team-failure",
+      "level": "B1",
+      "genre": "Narrative",
+      "title": "What our failed science project taught us",
+      "ja": "失敗した科学プロジェクトから学んだこと",
+      "format": "five-paragraph",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "Our science group once tried to build a model that could move using wind power. We were confident at the beginning because our design looked impressive on paper.",
+          "ja": "科学のグループで風力で動く模型を作ろうとしたことがあります。紙に描いた設計は立派に見えたので最初は自信がありました。"
+        },
+        {
+          "role": "sdgevent1",
+          "text": "During our first test, the model hardly moved. We blamed different parts of the design and began to disagree about what to change. The deadline was approaching, and we felt increasingly frustrated.",
+          "ja": "最初の実験で模型はほとんど動きませんでした。設計の異なる部分を原因と考え、何を変えるか意見が割れました。締切が近づき、いら立ちが増しました。"
+        },
+        {
+          "role": "sdgevent2",
+          "text": "Our teacher suggested that we test one change at a time. We began recording the results of each trial instead of rebuilding everything whenever a new idea appeared.",
+          "ja": "先生は一度に一つの変更を試すよう勧めました。新しい考えが出るたびに全部作り直すのではなく、各試行の結果を記録し始めました。"
+        },
+        {
+          "role": "sdgevent3",
+          "text": "Eventually, we discovered that several small adjustments made the model work better. Our final presentation explained both the successful design and the mistakes that had helped us reach it.",
+          "ja": "最終的にいくつかの小さな調整で模型がよく動くと分かりました。最後の発表では成功した設計とそこに至る助けになった失敗の両方を説明しました。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "I learned that failure becomes valuable when we examine it carefully. Working as a team also means listening to evidence rather than defending our first ideas.",
+          "ja": "失敗は注意深く検討すると価値を持つと学びました。チームで働くとは最初の考えを守るより根拠に耳を傾けることでもあります。"
+        }
+      ]
+    },
+    {
+      "id": "writing-essay-b2-translation-mistake",
+      "level": "B2",
+      "genre": "Narrative",
+      "title": "When a translation mistake became a lesson",
+      "ja": "翻訳の間違いが学びになったとき",
+      "format": "five-paragraph",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "During an international exchange project, I volunteered to translate a message introducing our school's annual festival. I felt confident because the original text was short and most of its vocabulary appeared familiar.",
+          "ja": "国際交流プロジェクトで学校の年一回の祭りを紹介するメッセージの翻訳を引き受けました。原文が短く語彙のほとんどが馴染みのあるものだったので自信がありました。"
+        },
+        {
+          "role": "sdgevent1",
+          "text": "I translated each sentence carefully and checked the spelling before sending my draft to a partner overseas. To my surprise, the partner asked several questions about activities that I had assumed were self-explanatory. The words were understandable, but the message did not communicate the intended experience.",
+          "ja": "一文ずつ注意深く翻訳し綴りを確認して海外の交流相手に送りました。驚いたことに当然分かると思っていた活動についていくつか質問されました。言葉は理解できても伝えたい体験が伝わっていなかったのです。"
+        },
+        {
+          "role": "sdgevent2",
+          "text": "Instead of correcting individual words, we discussed what a visitor would need to know. I realized that my translation depended on background knowledge shared by students at my school. I added a brief explanation of the festival and replaced several literal expressions with clearer descriptions.",
+          "ja": "個々の単語を直す代わりに訪問者が何を知る必要があるか話し合いました。翻訳が自校の生徒の共有する背景知識に依存していると気付きました。祭りの短い説明を加え、直訳表現をより明確な描写に置き換えました。"
+        },
+        {
+          "role": "sdgevent3",
+          "text": "When we presented the revised message, our partners were able to ask more specific questions and compare the event with celebrations in their own communities. The conversation became much richer than I had originally expected.",
+          "ja": "修正したメッセージを発表すると交流相手はより具体的な質問をし、行事を自分の地域の祭りと比較できました。会話は当初の予想よりずっと豊かになりました。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "Looking back, I learned that successful translation requires attention to the reader as well as the source text. Communicating meaning involves understanding what others may not already know and being willing to revise one's assumptions.",
+          "ja": "振り返ると、よい翻訳には原文だけでなく読者への注意が必要だと学びました。意味を伝えることには、他者がまだ知らないことを理解し自分の思い込みを改める姿勢が含まれます。"
+        }
+      ]
+    },
+    {
+      "id": "writing-essay-a1-bookshop",
+      "level": "A1",
+      "genre": "Descriptive",
+      "title": "A small bookshop",
+      "ja": "小さな書店",
+      "format": "five-paragraph",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "There is a small bookshop near my house. I often go there.",
+          "ja": "家の近くに小さな書店があります。よく行きます。"
+        },
+        {
+          "role": "sdgfeature1",
+          "text": "It has a green door and two large windows.",
+          "ja": "緑のドアと二つの大きな窓があります。"
+        },
+        {
+          "role": "sdgfeature2",
+          "text": "Inside, there are many shelves. I can find picture books and stories.",
+          "ja": "中にはたくさん棚があります。絵本や物語を見つけられます。"
+        },
+        {
+          "role": "sdgfeature3",
+          "text": "There is a chair near the window. The shop is quiet.",
+          "ja": "窓の近くに椅子があります。店は静かです。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "I like this bookshop. It is a comfortable place for me.",
+          "ja": "この書店が好きです。私にとって居心地のよい場所です。"
+        }
+      ]
+    },
+    {
+      "id": "writing-essay-a1-bicycle",
+      "level": "A1",
+      "genre": "Descriptive",
+      "title": "My old bicycle",
+      "ja": "私の古い自転車",
+      "format": "five-paragraph",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "I have an old bicycle. It is very special to me.",
+          "ja": "古い自転車を持っています。私にとってとても特別です。"
+        },
+        {
+          "role": "sdgfeature1",
+          "text": "It is red with black wheels. It has a small bell.",
+          "ja": "黒い車輪の赤い自転車です。小さなベルがあります。"
+        },
+        {
+          "role": "sdgfeature2",
+          "text": "There is a basket in front. I put my bag in it.",
+          "ja": "前にかごがあります。そこにかばんを入れます。"
+        },
+        {
+          "role": "sdgfeature3",
+          "text": "The seat is soft. I ride it to the park with my friends.",
+          "ja": "サドルは柔らかいです。友達と公園まで乗っていきます。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "My bicycle is not new, but I like it very much.",
+          "ja": "新しくありませんがとても気に入っています。"
+        }
+      ]
+    },
+    {
+      "id": "writing-essay-a2-art-gallery",
+      "level": "A2",
+      "genre": "Descriptive",
+      "title": "A small art gallery",
+      "ja": "小さな美術ギャラリー",
+      "format": "five-paragraph",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "There is a small art gallery in the center of our town. It is a peaceful place where visitors can enjoy the work of local artists.",
+          "ja": "町の中心に小さな美術ギャラリーがあります。地元の芸術家の作品を楽しめる静かな場所です。"
+        },
+        {
+          "role": "sdgfeature1",
+          "text": "The entrance has a glass door and a simple sign. Inside, white walls make the colorful paintings easy to see.",
+          "ja": "入り口にはガラスのドアとシンプルな看板があります。中では白い壁が色鮮やかな絵を見やすくしています。"
+        },
+        {
+          "role": "sdgfeature2",
+          "text": "Some paintings show mountains and rivers, while others show people in everyday situations. Each work has a short explanation beside it.",
+          "ja": "山や川を描いた絵もあれば日常の人々を描いた絵もあります。各作品の横には短い説明があります。"
+        },
+        {
+          "role": "sdgfeature3",
+          "text": "A few wooden benches allow visitors to sit and look at the art slowly. The rooms are quiet, and soft light comes through the windows.",
+          "ja": "木のベンチがいくつかあり、座ってゆっくり作品を見られます。部屋は静かで窓から柔らかな光が入ります。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "I enjoy visiting this gallery because it helps me notice different ways of seeing familiar things.",
+          "ja": "身近な物の異なる見方に気付かせてくれるので、このギャラリーを訪れるのが好きです。"
+        }
+      ]
+    },
+    {
+      "id": "writing-essay-b1-harbor",
+      "level": "B1",
+      "genre": "Descriptive",
+      "title": "A harbor at the end of the day",
+      "ja": "一日の終わりの港",
+      "format": "five-paragraph",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "The harbor near my grandparents' home becomes especially beautiful in the late afternoon. As the working day comes to an end, the atmosphere changes from busy activity to a more peaceful rhythm.",
+          "ja": "祖父母の家の近くの港は夕方に特に美しくなります。仕事の一日が終わるにつれ、にぎやかな活動から穏やかなリズムへと雰囲気が変わります。"
+        },
+        {
+          "role": "sdgfeature1",
+          "text": "Fishing boats return to the harbor and move slowly toward the docks. Their engines create a low sound that mixes with the calls of birds flying above the water.",
+          "ja": "漁船が港に戻り、ゆっくり桟橋に向かいます。エンジンの低い音は水上を飛ぶ鳥の鳴き声と混ざります。"
+        },
+        {
+          "role": "sdgfeature2",
+          "text": "Along the waterfront, workers carry equipment and organize ropes. Nearby, a few visitors sit on benches and watch the boats. The smell of the sea becomes stronger whenever the wind changes direction.",
+          "ja": "海辺では作業員が用具を運びロープを整理します。近くでは訪問者がベンチに座り船を眺めています。風向きが変わるたび海の香りが強くなります。"
+        },
+        {
+          "role": "sdgfeature3",
+          "text": "As the sun moves lower, its light spreads across the water in long orange lines. The buildings on the opposite shore gradually become dark shapes against the sky.",
+          "ja": "太陽が低くなると光が長いオレンジ色の線となって水面に広がります。対岸の建物は徐々に空を背景とした暗い形になります。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "To me, this harbor is a reminder that ordinary places can contain extraordinary moments. I always feel a sense of calm when I stop to watch the evening arrive.",
+          "ja": "私にとってこの港は日常の場所にも特別な瞬間があると思い出させてくれます。足を止め夕方の訪れを見るといつも落ち着きを感じます。"
+        }
+      ]
+    },
+    {
+      "id": "writing-essay-b2-observatory",
+      "level": "B2",
+      "genre": "Descriptive",
+      "title": "Inside an astronomical observatory",
+      "ja": "天文台の中",
+      "format": "five-paragraph",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "An astronomical observatory combines the atmosphere of a scientific workplace with the quiet anticipation of discovery. Although its exterior may appear simple, its interior reveals a careful arrangement of instruments, technology and spaces designed for observation.",
+          "ja": "天文台は科学の職場の雰囲気と発見への静かな期待を併せ持っています。外観は単純に見えても、内部には観測のために設計された機器、技術、空間の慎重な配置が見られます。"
+        },
+        {
+          "role": "sdgfeature1",
+          "text": "The main observation room is dominated by a large telescope mounted on a sturdy structure. Its precise mechanical components contrast with the curved surfaces of the surrounding dome. An opening overhead provides a narrow view of the sky.",
+          "ja": "主観測室には頑丈な構造に取り付けられた大きな望遠鏡が存在感を放っています。精密な機械部品は周囲のドームの曲面と対照的です。頭上の開口部から狭い範囲の空が見えます。"
+        },
+        {
+          "role": "sdgfeature2",
+          "text": "Adjacent rooms contain computer displays, cables and equipment used to monitor observations. Screens show coordinates, images and changing measurements, transforming light from distant objects into information that researchers can examine in detail.",
+          "ja": "隣接する部屋には観測を監視するコンピューター画面、ケーブル、機器があります。画面は座標、画像、変化する測定値を示し、遠くの天体の光を研究者が詳しく調べられる情報に変えます。"
+        },
+        {
+          "role": "sdgfeature3",
+          "text": "The observatory feels unusually still at night. Conversations tend to be quiet, and the movement of the telescope draws attention to the difference between the apparent stillness of the stars and the continuous adjustment required to observe them.",
+          "ja": "夜の天文台はいつになく静かに感じられます。会話は小声になり、望遠鏡の動きが星の見かけの静止と観測に必要な継続的調整の違いに注意を向けさせます。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "The combination of precise equipment and the vast darkness beyond the dome creates a distinctive impression. It is a place where human curiosity takes the practical form of patient, systematic observation.",
+          "ja": "精密な装置とドームの外の広大な暗闇の組み合わせは独特の印象を生みます。人間の好奇心が忍耐強く体系的な観測という実践的な形を取る場所です。"
+        }
+      ]
+    },
+    {
+      "id": "writing-essay-b2-four-day",
+      "level": "B2",
+      "genre": "Argumentative",
+      "title": "Should companies experiment with a four-day workweek?",
+      "ja": "企業は週休3日制を試すべきか",
+      "format": "five-paragraph",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "Interest in a four-day workweek reflects growing concern about how working time relates to productivity and well-being. Rather than adopting the model universally or dismissing it outright, organizations should conduct carefully designed trials where the nature of their work makes such arrangements feasible.",
+          "ja": "週休3日制への関心は労働時間が生産性と健康にどう関わるかへの懸念の高まりを反映します。一律に導入したり全面的に否定したりせず、仕事の性質上実現可能な組織は慎重に設計した試行を行うべきです。"
+        },
+        {
+          "role": "sdgargument1",
+          "text": "One argument in favor is that additional time away from work may allow employees to recover, manage personal responsibilities and return with greater focus. The potential benefits depend, however, on whether total working hours are reduced rather than simply compressed into longer days.",
+          "ja": "賛成の論点の一つは仕事を離れる時間が増えると従業員が回復し個人の責任を管理し集中して戻れる可能性があることです。ただし利益は総労働時間が短縮されるか、単に長い勤務日に圧縮されるかに左右されます。"
+        },
+        {
+          "role": "sdgargument2",
+          "text": "A second argument concerns organizational efficiency. A trial can encourage teams to review unnecessary meetings, clarify priorities and improve coordination. Measuring outcomes instead of assuming that longer hours indicate greater commitment may reveal more effective ways of working.",
+          "ja": "第二の論点は組織の効率です。試行は不要な会議の見直し、優先順位の明確化、連携改善を促せます。長時間労働が熱意を示すと仮定せず成果を測ることで、より効果的な働き方が明らかになる可能性があります。"
+        },
+        {
+          "role": "sdgrebuttal",
+          "text": "Opponents reasonably note that hospitals, customer services and manufacturing facilities may require continuous coverage. These constraints should shape the design of any trial. Staggered schedules, additional staffing where appropriate and clear evaluation criteria may be necessary to protect service quality and prevent excessive workloads.",
+          "ja": "反対者は病院、顧客サービス、製造施設で継続的な稼働が必要な場合があると妥当に指摘します。こうした制約は試行の設計に反映すべきです。サービスの質を守り過度な負担を防ぐには、交代勤務、必要に応じた増員、明確な評価基準が必要な場合があります。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "In conclusion, a shorter workweek should be regarded as a hypothesis to test, not a guaranteed solution. Transparent evaluation of productivity, staff well-being and service quality can help organizations determine whether the arrangement is suitable.",
+          "ja": "結論として短い勤務週は保証された解決策ではなく検証する仮説と捉えるべきです。生産性、従業員の健康、サービスの質を透明に評価することで適切かどうか判断できます。"
+        }
+      ]
+    },
+    {
+      "id": "writing-essay-a1-card",
+      "level": "A1",
+      "genre": "Process",
+      "title": "Making a thank-you card",
+      "ja": "お礼のカードを作る",
+      "format": "five-paragraph",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "I want to make a thank-you card for my friend.",
+          "ja": "友達にお礼のカードを作りたいです。"
+        },
+        {
+          "role": "sdgstep1",
+          "text": "First, I get some paper and a pen. I fold the paper in half.",
+          "ja": "まず紙とペンを用意します。紙を半分に折ります。"
+        },
+        {
+          "role": "sdgstep2",
+          "text": "Next, I draw a small picture on the front.",
+          "ja": "次に表に小さな絵を描きます。"
+        },
+        {
+          "role": "sdgstep3",
+          "text": "Then I write a short message inside. I write my name, too.",
+          "ja": "それから中に短いメッセージを書きます。名前も書きます。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "My card is ready. I can give it to my friend.",
+          "ja": "カードができました。友達に渡せます。"
+        }
+      ]
+    },
+    {
+      "id": "writing-essay-a2-speech",
+      "level": "A2",
+      "genre": "Process",
+      "title": "How to prepare a short speech",
+      "ja": "短いスピーチの準備方法",
+      "format": "five-paragraph",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "Giving a short speech can be difficult at first. A simple plan can help us explain our ideas clearly and feel more confident.",
+          "ja": "短いスピーチは最初は難しいかもしれません。簡単な計画は考えを明確に説明し自信を持つ助けになります。"
+        },
+        {
+          "role": "sdgstep1",
+          "text": "First, choose one main idea and think about who will listen. Write down two or three points that you want your audience to remember.",
+          "ja": "まず中心となる考えを一つ選び、誰が聞くか考えます。聞き手に覚えてほしい点を二つか三つ書きます。"
+        },
+        {
+          "role": "sdgstep2",
+          "text": "Next, put your points in a clear order. Start with an introduction, explain your ideas with examples and finish with a short conclusion.",
+          "ja": "次に要点を分かりやすい順番にします。導入から始め、例を使って説明し、短い結論で終わります。"
+        },
+        {
+          "role": "sdgstep3",
+          "text": "Finally, practice speaking aloud and check the time. Ask a friend to listen and tell you which parts were easy or difficult to understand.",
+          "ja": "最後に声に出して練習し時間を確認します。友達に聞いてもらい、分かりやすい部分と難しい部分を教えてもらいます。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "Good preparation makes a speech easier to follow. Keep practicing until you can speak naturally and clearly.",
+          "ja": "よい準備はスピーチを理解しやすくします。自然かつ明確に話せるまで練習を続けましょう。"
+        }
+      ]
+    },
+    {
+      "id": "writing-essay-b2-exhibition",
+      "level": "B2",
+      "genre": "Process",
+      "title": "Designing an effective small exhibition",
+      "ja": "効果的な小規模展示を設計する",
+      "format": "five-paragraph",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "An effective exhibition does more than display interesting objects. It guides visitors through a coherent experience that encourages them to notice relationships, consider questions and develop an understanding of the subject. Designing such an exhibition requires careful decisions about content and presentation.",
+          "ja": "効果的な展示は面白い物を並べるだけではありません。関係に気付き、疑問を考え、対象の理解を深める一貫した体験へ来場者を導きます。その設計には内容と提示について慎重な判断が必要です。"
+        },
+        {
+          "role": "sdgstep1",
+          "text": "First, identify the central message and the intended audience. Select objects, images or documents that contribute directly to that message, and exclude material that is fascinating but unrelated. A clear purpose helps prevent the exhibition from becoming an overwhelming collection of disconnected information.",
+          "ja": "まず中心メッセージと想定来場者を特定します。そのメッセージに直接貢献する物、画像、文書を選び、魅力的でも関係のない資料は除きます。明確な目的は展示がつながりのない大量の情報になるのを防ぎます。"
+        },
+        {
+          "role": "sdgstep2",
+          "text": "Next, arrange the selected material in an order that supports understanding. Labels should be concise and accessible, while the layout should allow visitors to move comfortably and examine objects without unnecessary confusion. Different levels of detail can accommodate visitors with different interests.",
+          "ja": "次に理解を支える順番で資料を配置します。説明は簡潔で分かりやすく、来場者が不要な混乱なく快適に移動し物を見られる配置にします。詳細さの異なる情報は異なる関心を持つ来場者に対応できます。"
+        },
+        {
+          "role": "sdgstep3",
+          "text": "Finally, test the exhibition with a small group before opening it more widely. Observe where visitors pause, what questions they ask and which explanations they misunderstand. Use this feedback to refine both the content and the physical arrangement.",
+          "ja": "最後に広く公開する前に小グループで展示を試します。どこで立ち止まり、何を質問し、どの説明を誤解するか観察します。この意見を使って内容と物理的配置の両方を改善します。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "By combining a clear message, thoughtful organization and evidence from visitor feedback, designers can create an exhibition that communicates ideas rather than merely presenting objects.",
+          "ja": "明確なメッセージ、工夫した構成、来場者の意見という根拠を組み合わせることで、設計者は物を提示するだけでなく考えを伝える展示を作れます。"
+        }
+      ]
     }
   ]
 };
