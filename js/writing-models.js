@@ -4057,6 +4057,426 @@ window.CopeakWritingModels = {
           "ja": "したがって持続的な専門性には速さだけでなくよく考えられた練習が必要です。"
         }
       ]
+    },
+    {
+      "id": "writing-essay-a1-trip",
+      "level": "A1",
+      "genre": "Narrative",
+      "title": "A day at the zoo",
+      "ja": "動物園での一日",
+      "format": "five-paragraph",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "Last Saturday, I went to the zoo with my family.",
+          "ja": "先週の土曜日、家族と動物園に行きました。"
+        },
+        {
+          "role": "sdgevent1",
+          "text": "First, we saw some monkeys. They jumped from tree to tree.",
+          "ja": "まずサルを見ました。木から木へ飛び移っていました。"
+        },
+        {
+          "role": "sdgevent2",
+          "text": "Then we ate lunch near a pond. I took pictures of birds.",
+          "ja": "それから池の近くで昼食を食べました。鳥の写真を撮りました。"
+        },
+        {
+          "role": "sdgevent3",
+          "text": "Before we went home, we saw a big elephant. It was my favorite animal.",
+          "ja": "帰る前に大きなゾウを見ました。一番好きな動物でした。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "It was a fun day. I want to go there again.",
+          "ja": "楽しい一日でした。また行きたいです。"
+        }
+      ]
+    },
+    {
+      "id": "writing-essay-a1-sandwich",
+      "level": "A1",
+      "genre": "Process",
+      "title": "How to make a sandwich",
+      "ja": "サンドイッチの作り方",
+      "format": "five-paragraph",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "I like making sandwiches. It is easy to make one at home.",
+          "ja": "サンドイッチを作るのが好きです。家で簡単に作れます。"
+        },
+        {
+          "role": "sdgstep1",
+          "text": "First, wash your hands. Put two slices of bread on a clean plate.",
+          "ja": "まず手を洗います。清潔な皿にパンを二枚置きます。"
+        },
+        {
+          "role": "sdgstep2",
+          "text": "Next, put some cheese and lettuce on one slice of bread.",
+          "ja": "次にパン一枚にチーズとレタスを載せます。"
+        },
+        {
+          "role": "sdgstep3",
+          "text": "Finally, put the other slice on top. Put some fruit on the plate, too.",
+          "ja": "最後にもう一枚を上に載せます。皿に果物も載せます。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "Now your lunch is ready. You can eat it with your family.",
+          "ja": "昼食の出来上がりです。家族と食べられます。"
+        }
+      ]
+    },
+    {
+      "id": "writing-essay-a1-room",
+      "level": "A1",
+      "genre": "Descriptive",
+      "title": "My dream bedroom",
+      "ja": "理想の寝室",
+      "format": "five-paragraph",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "I want to have a small, bright bedroom. Here is my idea.",
+          "ja": "小さく明るい寝室がほしいです。これが私の考えです。"
+        },
+        {
+          "role": "sdgfeature1",
+          "text": "There is a bed near a big window. I can see trees outside.",
+          "ja": "大きな窓の近くにベッドがあります。外の木が見えます。"
+        },
+        {
+          "role": "sdgfeature2",
+          "text": "There is a desk with a lamp. I can read and do my homework there.",
+          "ja": "ランプのある机があります。そこで読書や宿題ができます。"
+        },
+        {
+          "role": "sdgfeature3",
+          "text": "There are pictures of my favorite places on the walls. They make me happy.",
+          "ja": "壁には好きな場所の写真があります。幸せな気持ちになります。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "My dream room is simple and comfortable. I can relax there.",
+          "ja": "理想の部屋はシンプルで快適です。そこでくつろげます。"
+        }
+      ]
+    },
+    {
+      "id": "writing-essay-a2-festival",
+      "level": "A2",
+      "genre": "Narrative",
+      "title": "A school festival I will remember",
+      "ja": "心に残る文化祭",
+      "format": "five-paragraph",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "Last autumn, our class decided to run a small cafe at the school festival. We wanted to make a good memory together.",
+          "ja": "昨年の秋、私たちのクラスは文化祭で小さなカフェを開くことにしました。一緒によい思い出を作りたかったのです。"
+        },
+        {
+          "role": "sdgevent1",
+          "text": "At first, we had different ideas about the menu and the room. It was difficult to agree on a plan.",
+          "ja": "最初はメニューや部屋について意見が異なりました。計画に合意するのは難しかったです。"
+        },
+        {
+          "role": "sdgevent2",
+          "text": "Then we divided the work into several small jobs. Some students made signs, while others prepared tables and practiced welcoming visitors.",
+          "ja": "そこで仕事をいくつかに分けました。看板を作る生徒もいれば、机を準備し来客を迎える練習をする生徒もいました。"
+        },
+        {
+          "role": "sdgevent3",
+          "text": "On the festival day, many people visited our cafe. We were tired, but we helped each other until the end.",
+          "ja": "文化祭当日、多くの人がカフェを訪れました。疲れましたが最後まで助け合いました。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "I learned that working together can make a difficult task enjoyable. I will remember that day for a long time.",
+          "ja": "協力すると難しい課題も楽しくなると学びました。その日を長く覚えているでしょう。"
+        }
+      ]
+    },
+    {
+      "id": "writing-essay-a2-dogs",
+      "level": "A2",
+      "genre": "Compare & Contrast",
+      "title": "Dogs and cats as pets",
+      "ja": "ペットとしての犬と猫",
+      "format": "five-paragraph",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "Dogs and cats are popular pets. Both can make people happy, but they have different needs.",
+          "ja": "犬と猫は人気のペットです。どちらも人を幸せにできますが、必要な世話が異なります。"
+        },
+        {
+          "role": "sdgshared",
+          "text": "Both animals need suitable food, fresh water and a safe place to live. Their owners must also care for their health.",
+          "ja": "どちらも適切な食事、新鮮な水、安全な住まいが必要です。飼い主は健康にも気を配らなければなりません。"
+        },
+        {
+          "role": "sdgsideA",
+          "text": "Many dogs enjoy walking and playing outside. Their owners often need to spend time training and exercising them.",
+          "ja": "多くの犬は散歩や外で遊ぶことを好みます。飼い主はしつけや運動に時間を使う必要があります。"
+        },
+        {
+          "role": "sdgsideB",
+          "text": "Cats often enjoy climbing, exploring and resting in quiet places. They also need daily play and attention from their owners.",
+          "ja": "猫は登ること、探検、静かな場所で休むことを好む場合が多いです。毎日の遊びや飼い主の関心も必要です。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "Neither pet is right for everyone. People should think about their lifestyle and the animal's needs before choosing a pet.",
+          "ja": "どちらもすべての人に適するわけではありません。ペットを選ぶ前に生活様式と動物の必要性を考えるべきです。"
+        }
+      ]
+    },
+    {
+      "id": "writing-essay-a2-focus",
+      "level": "A2",
+      "genre": "Cause & Effect",
+      "title": "Why short breaks help me study",
+      "ja": "短い休憩が勉強に役立つ理由",
+      "format": "five-paragraph",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "I used to study for a long time without stopping. Now I take short breaks because they help me study better.",
+          "ja": "以前は休まず長時間勉強していました。今は勉強しやすくなるので短い休憩を取ります。"
+        },
+        {
+          "role": "sdgcauseBody",
+          "text": "When I sit at my desk for too long, I become tired. I sometimes read the same sentence without understanding it.",
+          "ja": "長く机に座ると疲れます。同じ文を理解せずに読むこともあります。"
+        },
+        {
+          "role": "sdgeffectBody",
+          "text": "A short break gives me time to stand up, drink water or look outside. After that, I often feel ready to work again.",
+          "ja": "短い休憩では立ち上がったり水を飲んだり外を見たりできます。その後、また取り組む準備ができたと感じます。"
+        },
+        {
+          "role": "sdgimplication",
+          "text": "I also find it easier to finish small tasks when I plan my breaks. I do not need to think about the whole evening at once.",
+          "ja": "休憩を計画すると小さな課題を終えやすく感じます。夜全体のことを一度に考える必要がありません。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "For me, short breaks make study time more comfortable and useful. I want to continue this habit.",
+          "ja": "私にとって短い休憩は勉強時間を快適で役立つものにします。この習慣を続けたいです。"
+        }
+      ]
+    },
+    {
+      "id": "writing-essay-b1-news",
+      "level": "B1",
+      "genre": "Problem & Solution",
+      "title": "How students can avoid sharing false news",
+      "ja": "誤ったニュースを共有しない方法",
+      "format": "five-paragraph",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "Social media allows people to share information quickly, but not every message is accurate. Students need practical habits that help them check information before passing it on to others.",
+          "ja": "SNSは情報をすぐに共有できますが、すべてのメッセージが正確ではありません。生徒には他の人に伝える前に情報を確認する実践的な習慣が必要です。"
+        },
+        {
+          "role": "sdgproblemBody",
+          "text": "One problem is that surprising headlines can encourage people to react immediately. A headline may leave out important details or describe an old event as if it happened recently.",
+          "ja": "問題の一つは驚くような見出しが即座の反応を促すことです。見出しは重要な詳細を省いたり古い出来事を最近のもののように伝えたりする場合があります。"
+        },
+        {
+          "role": "sdgsolution1",
+          "text": "A useful solution is to check the original source and publication date. Students can also look for independent sources that report the same event, rather than relying on several accounts that repeat one message.",
+          "ja": "有用な解決策は元の情報源と公開日を確認することです。一つの投稿を繰り返す複数のアカウントではなく、同じ出来事を報じる独立した情報源も探せます。"
+        },
+        {
+          "role": "sdgsolution2",
+          "text": "Another habit is to pause when a claim creates a strong emotional reaction. If reliable evidence is unavailable, students can choose not to share the message. Correcting inaccurate posts is also an important part of responsible communication.",
+          "ja": "もう一つの習慣は強い感情を引き起こす主張に出会った際に立ち止まることです。信頼できる根拠がなければ共有しない選択ができます。不正確な投稿の訂正も責任あるコミュニケーションの重要な一部です。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "In conclusion, careful checking does not require students to become experts on every topic. It requires them to recognize uncertainty and make responsible decisions about what they share.",
+          "ja": "結論として注意深い確認はあらゆる話題の専門家になることを求めません。不確かさを認識し、共有内容について責任ある判断をすることを求めます。"
+        }
+      ]
+    },
+    {
+      "id": "writing-essay-b1-debate",
+      "level": "B1",
+      "genre": "Process",
+      "title": "Preparing for a classroom debate",
+      "ja": "授業のディベートに備える",
+      "format": "five-paragraph",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "A good classroom debate is not simply a competition to speak the loudest. It requires a clear position, relevant evidence and an ability to respond respectfully to different opinions.",
+          "ja": "よい授業のディベートは単に一番大きな声で話す競争ではありません。明確な立場、関連する根拠、異なる意見に敬意を持って応じる能力が必要です。"
+        },
+        {
+          "role": "sdgstep1",
+          "text": "First, students should define the issue and decide what their position means. They can write a short statement of their main argument and identify the questions that their team needs to answer.",
+          "ja": "まず論点を定義し自分の立場の意味を決めるべきです。中心的な主張を短く書き、チームが答える必要のある問いを特定できます。"
+        },
+        {
+          "role": "sdgstep2",
+          "text": "Next, the team should collect evidence from suitable sources and discuss how each piece of evidence supports its position. Students should also examine the limitations of their arguments rather than ignoring inconvenient information.",
+          "ja": "次に適切な情報源から根拠を集め、それぞれが立場をどう支えるか話し合うべきです。不都合な情報を無視せず論点の限界も検討すべきです。"
+        },
+        {
+          "role": "sdgstep3",
+          "text": "Finally, students can practice responding to possible counterarguments. Listening carefully, asking questions and explaining disagreements without personal attacks will make the exchange more constructive.",
+          "ja": "最後に想定される反論への応答を練習できます。注意深く聞くこと、質問すること、個人攻撃をせず相違を説明することで、やり取りがより建設的になります。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "Preparing in this way can help students express their ideas with confidence and learn from other perspectives, regardless of which team wins the debate.",
+          "ja": "この方法で準備すると、どちらのチームが勝つかにかかわらず、自信を持って考えを表現し他の視点から学べます。"
+        }
+      ]
+    },
+    {
+      "id": "writing-essay-b1-travel",
+      "level": "B1",
+      "genre": "Compare & Contrast",
+      "title": "Traveling alone and traveling with friends",
+      "ja": "一人旅と友達との旅行",
+      "format": "five-paragraph",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "Travel can offer a chance to experience unfamiliar places and ways of life. Traveling alone and traveling with friends both provide these opportunities, but they involve different kinds of freedom and responsibility.",
+          "ja": "旅行は未知の場所や生活様式を体験する機会を提供します。一人旅も友達との旅行もこうした機会を提供しますが、異なる種類の自由と責任を伴います。"
+        },
+        {
+          "role": "sdgshared",
+          "text": "Both types of travel require planning. Travelers need to consider their budget, transport, accommodation and safety. They can also benefit from learning about local customs before arriving at their destination.",
+          "ja": "どちらの旅行にも計画が必要です。予算、交通手段、宿泊、安全を考える必要があります。到着前に地域の習慣を学ぶことも役立ちます。"
+        },
+        {
+          "role": "sdgsideA",
+          "text": "Traveling alone allows people to choose their own schedule and change their plans when they discover something interesting. It can also encourage independence, although solving unexpected problems alone may be challenging.",
+          "ja": "一人旅では自分の予定を選び、面白いものを見つけたら計画を変更できます。自立性を育てることもできますが、一人で予想外の問題を解決するのは難しい場合があります。"
+        },
+        {
+          "role": "sdgsideB",
+          "text": "Traveling with friends provides opportunities to share experiences and support each other. However, group members may have different interests or expectations, so they need to communicate and make compromises.",
+          "ja": "友達との旅行では経験を共有し助け合う機会があります。ただしグループの興味や期待が異なることもあるため、意思疎通と妥協が必要です。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "In conclusion, the better choice depends on the purpose of the trip and the traveler's preferences. Both approaches can lead to valuable experiences when travelers prepare thoughtfully.",
+          "ja": "結論としてよりよい選択は旅行の目的や好みによります。よく考えて準備すれば、どちらも貴重な経験につながります。"
+        }
+      ]
+    },
+    {
+      "id": "writing-essay-b2-tests",
+      "level": "B2",
+      "genre": "Argumentative",
+      "title": "Should schools use fewer high-stakes tests?",
+      "ja": "学校は重要度の高い試験を減らすべきか",
+      "format": "five-paragraph",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "High-stakes examinations can provide comparable information about student achievement, but their influence on teaching and learning is substantial. Schools should reduce excessive dependence on such tests and combine standardized assessment with evidence gathered through a wider range of learning activities.",
+          "ja": "重要度の高い試験は生徒の達成度について比較可能な情報を提供できますが、指導と学習への影響は大きいです。学校はこうした試験への過度な依存を減らし、標準化された評価と幅広い学習活動を通して集めた証拠を組み合わせるべきです。"
+        },
+        {
+          "role": "sdgargument1",
+          "text": "One concern is that a narrow focus on examination results may encourage students to prioritize memorization and test-taking techniques over exploration and deeper understanding. Although examinations can assess complex skills when carefully designed, limited formats may leave important forms of learning unrecognized.",
+          "ja": "懸念の一つは試験結果への狭い焦点が、探究や深い理解より暗記や試験技術を優先するよう促す可能性があることです。慎重な設計なら複雑な技能も評価できますが、限られた形式では重要な学びが認識されない場合があります。"
+        },
+        {
+          "role": "sdgargument2",
+          "text": "Another argument concerns feedback. Projects, portfolios and regular classroom tasks can reveal how students develop ideas, respond to feedback and improve their performance over time. This information can help teachers identify specific learning needs rather than simply assigning a final score.",
+          "ja": "もう一つの論点はフィードバックです。プロジェクト、ポートフォリオ、日常の課題は、生徒が考えを発展させ、助言に応じ、時間をかけて成果を改善する様子を示せます。この情報は最終得点を付けるだけでなく具体的な学習上の必要を特定する助けになります。"
+        },
+        {
+          "role": "sdgrebuttal",
+          "text": "Supporters of standardized tests may reasonably argue that alternative assessments can be inconsistent between teachers or schools. This concern highlights the need for shared criteria, moderation and transparent examples of expected performance. Reducing dependence on examinations should not mean abandoning reliable assessment.",
+          "ja": "標準化試験の支持者は別の評価方法が教員や学校間で一貫しないと妥当に主張するかもしれません。これは共有基準、評価調整、期待される成果の透明な例の必要性を示します。試験への依存を減らすことは信頼できる評価を放棄することではありません。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "Ultimately, assessment should support learning while providing credible information about achievement. A balanced system can recognize a broader range of abilities and offer students more useful guidance for improvement.",
+          "ja": "最終的に評価は達成度について信頼できる情報を提供しつつ学習を支えるべきです。バランスの取れた仕組みは幅広い能力を認識し、生徒により役立つ改善の指針を提供できます。"
+        }
+      ]
+    },
+    {
+      "id": "writing-essay-b2-culture",
+      "level": "B2",
+      "genre": "Cause & Effect",
+      "title": "How cultural assumptions shape communication",
+      "ja": "文化的な思い込みが意思疎通に与える影響",
+      "format": "five-paragraph",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "International communication involves more than using a shared language. People interpret messages through assumptions shaped by their experiences, social environments and expectations. These assumptions can influence how apparently simple interactions are understood.",
+          "ja": "国際的な意思疎通には共通言語の使用以上のものが関わります。人々は経験、社会環境、期待によって形作られた思い込みを通じてメッセージを解釈します。それらは一見単純なやり取りの理解に影響します。"
+        },
+        {
+          "role": "sdgcauseBody",
+          "text": "One source of misunderstanding is that conversational conventions differ between individuals and communities. A brief silence, for example, may be understood as thoughtful consideration in one context and uncertainty or disagreement in another. Participants may interpret such behavior according to their own familiar expectations.",
+          "ja": "誤解の原因の一つは会話の慣習が個人や地域によって異なることです。例えば短い沈黙はある文脈では熟考、別の文脈では不確かさや反対と理解されることがあります。参加者は自分の馴染みのある期待に従って行動を解釈するかもしれません。"
+        },
+        {
+          "role": "sdgeffectBody",
+          "text": "These different interpretations can affect relationships. If someone assumes that an unfamiliar response indicates disrespect, they may react negatively even when no offense was intended. Repeated misunderstandings may discourage participants from communicating openly.",
+          "ja": "異なる解釈は人間関係に影響します。馴染みのない反応が無礼を示すと思い込むと、悪意がなくても否定的に反応するかもしれません。繰り返す誤解は率直な交流を妨げる場合があります。"
+        },
+        {
+          "role": "sdgimplication",
+          "text": "However, recognizing cultural variation does not mean attributing every action to nationality. Individuals differ within any community. Asking respectful questions, checking interpretations and remaining open to alternative explanations can help people avoid replacing one assumption with another.",
+          "ja": "しかし文化的な違いを認識することは、あらゆる行動を国籍のせいにすることではありません。どの地域でも個人差があります。敬意のある質問、解釈の確認、別の説明への柔軟さは、一つの思い込みを別の思い込みに置き換えるのを防げます。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "In conclusion, effective intercultural communication requires linguistic ability and reflective judgment. Becoming aware of one's own assumptions can support more accurate interpretations and more respectful relationships across different backgrounds.",
+          "ja": "結論として効果的な異文化コミュニケーションには言語能力と省察的判断が必要です。自分の思い込みを意識することで、より正確な解釈と異なる背景を越えた尊重し合う関係を支えられます。"
+        }
+      ]
+    },
+    {
+      "id": "writing-essay-b2-library",
+      "level": "B2",
+      "genre": "Problem & Solution",
+      "title": "Reimagining public libraries in a digital society",
+      "ja": "デジタル社会の公共図書館を再構想する",
+      "format": "five-paragraph",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "Digital information is increasingly accessible through personal devices, raising questions about the role of public libraries. Yet libraries remain valuable as shared spaces for learning, access to resources and community participation. Their challenge is to adapt services without abandoning their commitment to inclusion.",
+          "ja": "デジタル情報は個人の端末からますます利用しやすくなり、公共図書館の役割が問われています。しかし図書館は学習、資源利用、地域参加の共有空間として価値があります。課題は包摂性への責任を捨てずにサービスを適応させることです。"
+        },
+        {
+          "role": "sdgproblemBody",
+          "text": "One difficulty is that digital access is uneven. Some residents lack reliable internet connections, appropriate devices or confidence in using online services. Libraries that shift their resources entirely toward digital delivery may unintentionally exclude the people who need public support most.",
+          "ja": "一つの困難はデジタル利用環境にばらつきがあることです。安定したネット接続、適切な端末、オンラインサービスを使う自信がない住民もいます。資源を完全にデジタル提供へ移すと、公的支援を最も必要とする人を意図せず排除するかもしれません。"
+        },
+        {
+          "role": "sdgsolution1",
+          "text": "A practical response is to offer hybrid services. Libraries can maintain physical collections while providing accessible computers, digital lending and assistance with basic online tasks. Such a combination allows residents to choose resources that fit their circumstances.",
+          "ja": "実践的な対応は複合型サービスの提供です。実物の蔵書を維持しながら利用しやすいコンピューター、デジタル貸出、基本的なオンライン作業への支援を提供できます。住民は状況に合う資源を選べます。"
+        },
+        {
+          "role": "sdgsolution2",
+          "text": "Libraries can also strengthen their role as community learning spaces. Workshops, quiet study areas and opportunities for local groups to meet can serve needs that information websites alone cannot address. Regular consultation with residents can help ensure that new services respond to actual demand.",
+          "ja": "図書館は地域の学習空間としての役割も強化できます。講習会、静かな学習場所、地域団体が集まる機会は情報サイトだけでは対応できない必要を満たせます。住民との定期的な相談は新サービスが実際の需要に応えることを確かにします。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "Ultimately, the future of libraries should not be framed as a choice between books and technology. By combining both with inclusive public spaces, libraries can continue to expand opportunities for independent and lifelong learning.",
+          "ja": "最終的に図書館の未来を本か技術かの選択として捉えるべきではありません。両方を包摂的な公共空間と組み合わせることで、自立した生涯学習の機会を広げ続けられます。"
+        }
+      ]
     }
   ]
 };
