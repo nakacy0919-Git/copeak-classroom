@@ -1,0 +1,21 @@
+/* Writing Theater model library for native Classroom assignment editor. */
+(function(){
+'use strict';
+const lib=window.CopeakWritingModels, type=document.getElementById('assignmentLessonType'), title=document.getElementById('assignmentTitle'), body=document.getElementById('assignmentText');
+if(!lib||!type||!title||!body)return;
+const el=(tag,txt)=>{const n=document.createElement(tag);if(txt)n.textContent=txt;return n;};
+const panel=el('details');panel.className='wt-teacher-library';const summary=el('summary','✍️ Writing Theater — ライティング教材フォルダ');panel.append(summary);
+const intro=el('p','ジャンルとモデル文を選び、構成を確認してから音読課題に取り込めます。');panel.append(intro);
+const genres=el('select');genres.className='input';genres.setAttribute('aria-label','Writing genre');genres.append(new Option('すべてのジャンル','all'));[...new Set(lib.models.map(m=>m.genre))].forEach(g=>genres.append(new Option(g,g)));
+const models=el('select');models.className='input';models.setAttribute('aria-label','Writing model');
+const preview=el('div');preview.className='wt-teacher-preview';
+const btn=el('button','この教材を課題に取り込む');btn.type='button';btn.className='btn btn-light';
+const status=el('p');status.setAttribute('role','status');
+panel.append(genres,models,preview,btn,status);type.closest('.field').after(panel);
+function selected(){return lib.models.find(m=>m.id===models.value);}
+function draw(){preview.replaceChildren();const m=selected();if(!m){btn.disabled=true;return;}btn.disabled=false;preview.append(el('strong',m.title+' · '+m.level+' / '+m.ja));m.zones.forEach(z=>{const role=lib.roles[z.role];const block=el('div');block.className='wt-teacher-zone wt-'+role[2];block.append(el('b',role[0]+' / '+role[1]),el('p',z.text));preview.append(block);});}
+function filter(){models.replaceChildren();lib.models.filter(m=>genres.value==='all'||m.genre===genres.value).forEach(m=>models.append(new Option(m.level+' · '+m.title,m.id)));draw();}
+genres.addEventListener('change',filter);models.addEventListener('change',draw);
+btn.addEventListener('click',()=>{const m=selected();if(!m)return;if((title.value.trim()||body.value.trim()||type.value!=='text')&&!confirm('現在のタイトルと英文を置き換えますか？'))return;type.value='text';type.dispatchEvent(new Event('change',{bubbles:true}));title.value=m.title;body.value=m.zones.map(z=>z.text).join('\n');for(const field of [title,body])field.dispatchEvent(new Event('input',{bubbles:true}));if(window.CopeakFocus?.restore)window.CopeakFocus.restore('assignmentText',[]);status.textContent='取り込み完了。対象クラス・期限・合格基準を確認して、通常どおり課題を登録してください。';});
+filter();
+})();
