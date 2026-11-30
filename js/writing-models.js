@@ -3649,6 +3649,414 @@ window.CopeakWritingModels = {
           "ja": "最終的に成功する国際連携は提供する資源だけで測られません。持続的価値は地域の能力を強化し、地域の優先事項を尊重し、相互責任に基づく関係を作れるかに左右されます。"
         }
       ]
+    },
+    {
+      "id": "writing-short-a1-pet",
+      "level": "A1",
+      "genre": "Descriptive",
+      "title": "My pet rabbit",
+      "ja": "私のウサギ",
+      "zones": [
+        {
+          "role": "intro",
+          "text": "My pet is a small rabbit.",
+          "ja": "私のペットは小さなウサギです。"
+        },
+        {
+          "role": "sdgfeature1",
+          "text": "It has soft white fur.",
+          "ja": "柔らかい白い毛があります。"
+        },
+        {
+          "role": "sdgfeature2",
+          "text": "It likes to eat hay.",
+          "ja": "干し草を食べるのが好きです。"
+        },
+        {
+          "role": "sdgfeature3",
+          "text": "It often sits near me.",
+          "ja": "よく私のそばに座ります。"
+        },
+        {
+          "role": "conclusion",
+          "text": "I love my rabbit.",
+          "ja": "私はウサギが大好きです。"
+        }
+      ]
+    },
+    {
+      "id": "writing-short-a1-breakfast",
+      "level": "A1",
+      "genre": "Process",
+      "title": "Making my breakfast",
+      "ja": "朝食を作る",
+      "zones": [
+        {
+          "role": "intro",
+          "text": "I make breakfast on Sundays.",
+          "ja": "日曜日には朝食を作ります。"
+        },
+        {
+          "role": "sdgstep1",
+          "text": "First, I put bread in the toaster.",
+          "ja": "まずパンをトースターに入れます。"
+        },
+        {
+          "role": "sdgstep2",
+          "text": "Next, I put fruit on a plate.",
+          "ja": "次に果物を皿に載せます。"
+        },
+        {
+          "role": "sdgstep3",
+          "text": "Then I pour some milk.",
+          "ja": "それから牛乳を注ぎます。"
+        },
+        {
+          "role": "conclusion",
+          "text": "My breakfast is ready.",
+          "ja": "朝食の出来上がりです。"
+        }
+      ]
+    },
+    {
+      "id": "writing-short-a1-rain",
+      "level": "A1",
+      "genre": "Narrative",
+      "title": "A rainy morning",
+      "ja": "雨の朝",
+      "zones": [
+        {
+          "role": "setting",
+          "text": "It was raining this morning.",
+          "ja": "今朝は雨が降っていました。"
+        },
+        {
+          "role": "event",
+          "text": "I left my umbrella at home.",
+          "ja": "傘を家に置いてきました。"
+        },
+        {
+          "role": "turn",
+          "text": "My friend saw me at the bus stop.",
+          "ja": "友達がバス停で私を見かけました。"
+        },
+        {
+          "role": "outcome",
+          "text": "We shared her umbrella.",
+          "ja": "彼女の傘に一緒に入りました。"
+        },
+        {
+          "role": "ending",
+          "text": "I was very happy.",
+          "ja": "とてもうれしかったです。"
+        }
+      ]
+    },
+    {
+      "id": "writing-short-a2-music",
+      "level": "A2",
+      "genre": "Opinion",
+      "title": "Music during study time",
+      "ja": "勉強中の音楽",
+      "zones": [
+        {
+          "role": "position",
+          "text": "I think quiet music can help some students study.",
+          "ja": "静かな音楽は一部の生徒の勉強に役立つと思います。"
+        },
+        {
+          "role": "reason",
+          "text": "It can make the room feel relaxing.",
+          "ja": "部屋を落ち着いた雰囲気にできます。"
+        },
+        {
+          "role": "example",
+          "text": "For example, I sometimes listen to piano music while drawing.",
+          "ja": "例えば絵を描くときにピアノ音楽を聴くことがあります。"
+        },
+        {
+          "role": "explanation",
+          "text": "However, I turn it off when I need to read carefully.",
+          "ja": "ただし注意深く読む必要があるときは止めます。"
+        },
+        {
+          "role": "conclusion",
+          "text": "We should choose music according to our task.",
+          "ja": "課題に応じて音楽を選ぶべきです。"
+        }
+      ]
+    },
+    {
+      "id": "writing-short-a2-letters",
+      "level": "A2",
+      "genre": "Compare & Contrast",
+      "title": "Letters and text messages",
+      "ja": "手紙とメッセージ",
+      "zones": [
+        {
+          "role": "intro",
+          "text": "Letters and text messages are ways to keep in touch.",
+          "ja": "手紙とメッセージは連絡を取り合う方法です。"
+        },
+        {
+          "role": "comparison",
+          "text": "Both allow us to share news and feelings.",
+          "ja": "どちらも近況や気持ちを共有できます。"
+        },
+        {
+          "role": "sdgsideA",
+          "text": "Letters take longer, but they can feel special.",
+          "ja": "手紙は時間がかかりますが特別に感じられます。"
+        },
+        {
+          "role": "sdgsideB",
+          "text": "Text messages arrive quickly and are easy to send.",
+          "ja": "メッセージはすぐに届き、送りやすいです。"
+        },
+        {
+          "role": "conclusion",
+          "text": "We can choose either way depending on the situation.",
+          "ja": "状況に応じてどちらかを選べます。"
+        }
+      ]
+    },
+    {
+      "id": "writing-short-a2-forget",
+      "level": "A2",
+      "genre": "Problem & Solution",
+      "title": "Remembering school assignments",
+      "ja": "学校の課題を忘れないために",
+      "zones": [
+        {
+          "role": "intro",
+          "text": "Some students forget their school assignments.",
+          "ja": "学校の課題を忘れる生徒もいます。"
+        },
+        {
+          "role": "cause",
+          "text": "They may have many tasks and no clear plan.",
+          "ja": "多くの課題があり明確な計画がないのかもしれません。"
+        },
+        {
+          "role": "solution",
+          "text": "One solution is to keep a small weekly calendar.",
+          "ja": "解決策の一つは小さな週間カレンダーを使うことです。"
+        },
+        {
+          "role": "outcome",
+          "text": "Students can check it every evening and prepare for the next day.",
+          "ja": "毎晩確認し翌日の準備ができます。"
+        },
+        {
+          "role": "conclusion",
+          "text": "A simple plan can make school life easier.",
+          "ja": "簡単な計画で学校生活が楽になります。"
+        }
+      ]
+    },
+    {
+      "id": "writing-short-b1-hobbies",
+      "level": "B1",
+      "genre": "Cause & Effect",
+      "title": "How hobbies build confidence",
+      "ja": "趣味が自信を育てる仕組み",
+      "zones": [
+        {
+          "role": "intro",
+          "text": "Hobbies can influence the way people see their own abilities.",
+          "ja": "趣味は自分の能力の捉え方に影響します。"
+        },
+        {
+          "role": "cause",
+          "text": "When people practice an activity regularly, they begin to notice small improvements.",
+          "ja": "定期的に活動を練習すると小さな上達に気付き始めます。"
+        },
+        {
+          "role": "effect",
+          "text": "These achievements can make unfamiliar challenges feel less intimidating.",
+          "ja": "こうした達成は未知の課題への不安を減らせます。"
+        },
+        {
+          "role": "explanation",
+          "text": "For instance, learning a difficult song may encourage someone to try another skill.",
+          "ja": "例えば難しい曲を習得すると別の技能を試すきっかけになることがあります。"
+        },
+        {
+          "role": "conclusion",
+          "text": "Hobbies can therefore provide valuable experiences of personal growth.",
+          "ja": "したがって趣味は個人の成長に貴重な経験を提供できます。"
+        }
+      ]
+    },
+    {
+      "id": "writing-short-b1-review",
+      "level": "B1",
+      "genre": "Process",
+      "title": "Giving useful peer feedback",
+      "ja": "役立つ相互フィードバックをする",
+      "zones": [
+        {
+          "role": "intro",
+          "text": "Effective peer feedback should help a writer improve a draft.",
+          "ja": "効果的な相互フィードバックは書き手が下書きを改善する助けになるべきです。"
+        },
+        {
+          "role": "sdgstep1",
+          "text": "First, read the entire text to understand its main message.",
+          "ja": "まず文章全体を読んで中心メッセージを理解します。"
+        },
+        {
+          "role": "sdgstep2",
+          "text": "Next, identify one strength and one point that needs clarification.",
+          "ja": "次に長所と明確化が必要な点を一つずつ特定します。"
+        },
+        {
+          "role": "sdgstep3",
+          "text": "Finally, offer a specific suggestion instead of rewriting the whole text.",
+          "ja": "最後に全文を書き直すのではなく具体的な提案をします。"
+        },
+        {
+          "role": "conclusion",
+          "text": "Constructive feedback gives the writer a clear next step.",
+          "ja": "建設的な助言は書き手に明確な次の行動を示します。"
+        }
+      ]
+    },
+    {
+      "id": "writing-short-b1-museum",
+      "level": "B1",
+      "genre": "Narrative",
+      "title": "A surprising museum visit",
+      "ja": "意外な博物館訪問",
+      "zones": [
+        {
+          "role": "setting",
+          "text": "I expected our museum trip to be rather boring.",
+          "ja": "博物館への遠足はかなり退屈だと思っていました。"
+        },
+        {
+          "role": "event",
+          "text": "At first, I walked past the exhibits without paying much attention.",
+          "ja": "最初はあまり注意せず展示を通り過ぎました。"
+        },
+        {
+          "role": "turn",
+          "text": "Then a guide explained the story behind an ordinary-looking old photograph.",
+          "ja": "すると案内人が普通に見える古い写真の背景を説明しました。"
+        },
+        {
+          "role": "outcome",
+          "text": "I realized that even familiar objects can reveal unexpected aspects of history.",
+          "ja": "身近な物でも歴史の意外な側面を明らかにできると気付きました。"
+        },
+        {
+          "role": "ending",
+          "text": "Since then, I have tried to look more closely at things around me.",
+          "ja": "それ以来、周囲の物をより注意深く見るようにしています。"
+        }
+      ]
+    },
+    {
+      "id": "writing-short-b2-privacy",
+      "level": "B2",
+      "genre": "Argumentative",
+      "title": "Personal data and convenience",
+      "ja": "個人データと利便性",
+      "zones": [
+        {
+          "role": "position",
+          "text": "Digital services should offer convenience without collecting unnecessary personal data.",
+          "ja": "デジタルサービスは不要な個人データを集めず利便性を提供すべきです。"
+        },
+        {
+          "role": "reason",
+          "text": "Excessive collection increases the consequences of a potential data breach.",
+          "ja": "過剰な収集はデータ漏えい時の影響を拡大します。"
+        },
+        {
+          "role": "counter",
+          "text": "Supporters of personalization may argue that additional data makes services more useful.",
+          "ja": "個別化の支持者は追加データがサービスを便利にすると主張するかもしれません。"
+        },
+        {
+          "role": "response",
+          "text": "However, clear consent and limited collection can preserve useful features while reducing avoidable risks.",
+          "ja": "しかし明確な同意と限定的な収集で便利な機能を保ちつつ避けられるリスクを減らせます。"
+        },
+        {
+          "role": "conclusion",
+          "text": "Privacy should be treated as a design principle rather than an obstacle to innovation.",
+          "ja": "プライバシーは革新の障害ではなく設計原則として扱うべきです。"
+        }
+      ]
+    },
+    {
+      "id": "writing-short-b2-translation",
+      "level": "B2",
+      "genre": "Compare & Contrast",
+      "title": "Human translation and machine translation",
+      "ja": "人間翻訳と機械翻訳",
+      "zones": [
+        {
+          "role": "intro",
+          "text": "Human and machine translation both aim to communicate meaning across languages.",
+          "ja": "人間翻訳も機械翻訳も言語を越えて意味を伝えることを目指します。"
+        },
+        {
+          "role": "comparison",
+          "text": "Both require attention to context and the intended audience.",
+          "ja": "どちらも文脈と想定読者への注意が必要です。"
+        },
+        {
+          "role": "sdgsideA",
+          "text": "Human translators can interpret subtle cultural references and negotiate ambiguous meanings.",
+          "ja": "人間の翻訳者は微妙な文化的言及を解釈し曖昧な意味を調整できます。"
+        },
+        {
+          "role": "sdgsideB",
+          "text": "Machine translation can process routine texts rapidly, but its output still requires judgment.",
+          "ja": "機械翻訳は定型文を迅速に処理できますが、出力にはなお判断が必要です。"
+        },
+        {
+          "role": "conclusion",
+          "text": "Combining appropriate technology with human review can improve both efficiency and reliability.",
+          "ja": "適切な技術と人間の確認の組み合わせで効率と信頼性を高められます。"
+        }
+      ]
+    },
+    {
+      "id": "writing-short-b2-expertise",
+      "level": "B2",
+      "genre": "Cause & Effect",
+      "title": "Why expertise takes time",
+      "ja": "専門性の習得に時間がかかる理由",
+      "zones": [
+        {
+          "role": "intro",
+          "text": "Expertise develops through more than repeated exposure to information.",
+          "ja": "専門性は情報に繰り返し触れることだけでは身に付きません。"
+        },
+        {
+          "role": "cause",
+          "text": "Learners need opportunities to apply knowledge, receive feedback and identify weaknesses.",
+          "ja": "学習者には知識を応用し助言を受け弱点を特定する機会が必要です。"
+        },
+        {
+          "role": "effect",
+          "text": "Over time, these experiences can improve judgment and reduce recurring errors.",
+          "ja": "時間をかけてこうした経験が判断力を高め繰り返す誤りを減らせます。"
+        },
+        {
+          "role": "explanation",
+          "text": "Without deliberate reflection, however, repetition may simply reinforce ineffective habits.",
+          "ja": "しかし意識的な振り返りがなければ反復は非効果的な習慣を強めるだけかもしれません。"
+        },
+        {
+          "role": "conclusion",
+          "text": "Lasting expertise therefore requires thoughtful practice rather than speed alone.",
+          "ja": "したがって持続的な専門性には速さだけでなくよく考えられた練習が必要です。"
+        }
+      ]
     }
   ]
 };
