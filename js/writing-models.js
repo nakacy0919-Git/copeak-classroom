@@ -1711,6 +1711,690 @@ window.CopeakWritingModels = {
           "ja": "このプロジェクトを通じて国境を越えて互いに学べることを知りました。協力することでよりよい解決策を見つけられます。"
         }
       ]
+    },
+    {
+      "id": "writing-sdg-01-a1",
+      "level": "A1",
+      "genre": "Opinion",
+      "title": "Sharing school things",
+      "ja": "学校の物を分け合う",
+      "format": "five-paragraph",
+      "sdg": 1,
+      "sdgTitle": "No Poverty",
+      "sdgJa": "貧困をなくそう",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "I think sharing things at school is a good idea.",
+          "ja": "学校で物を分け合うのはよい考えだと思います。"
+        },
+        {
+          "role": "sdgreason1",
+          "text": "First, we can share pencils and books. Not everyone has enough of them.",
+          "ja": "まず、鉛筆や本を分け合えます。十分に持っていない人もいます。"
+        },
+        {
+          "role": "sdgreason2",
+          "text": "Second, we can use old things again. This can save money.",
+          "ja": "次に、古い物を再び使えます。節約につながります。"
+        },
+        {
+          "role": "sdgreason3",
+          "text": "Third, we can help our friends. We can all learn together.",
+          "ja": "第三に、友達を助けられます。みんなで学べます。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "Sharing can make school better for everyone.",
+          "ja": "分け合うことで、学校を誰にとってもよりよい場所にできます。"
+        }
+      ]
+    },
+    {
+      "id": "writing-sdg-01-a2",
+      "level": "A2",
+      "genre": "Narrative",
+      "title": "A school supply exchange",
+      "ja": "学用品の交換会",
+      "format": "five-paragraph",
+      "sdg": 1,
+      "sdgTitle": "No Poverty",
+      "sdgJa": "貧困をなくそう",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "Last week, our class had a school supply exchange. We wanted to help students get the things they needed.",
+          "ja": "先週、私たちのクラスは学用品の交換会を行いました。生徒が必要な物を手に入れられるようにしたかったのです。"
+        },
+        {
+          "role": "sdgevent1",
+          "text": "At first, we collected clean notebooks, bags and pencil cases that students did not use.",
+          "ja": "最初に、生徒が使っていないきれいなノート、かばん、筆箱を集めました。"
+        },
+        {
+          "role": "sdgevent2",
+          "text": "Then we put everything on tables. Anyone could take something without explaining why they needed it.",
+          "ja": "次に、すべてを机に並べました。必要な理由を説明せず、誰でも物を取ることができました。"
+        },
+        {
+          "role": "sdgevent3",
+          "text": "Many students joined the event. Some brought supplies, and others found useful things for their classes.",
+          "ja": "多くの生徒が参加しました。学用品を持参した人も、授業に役立つ物を見つけた人もいました。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "I learned that a simple exchange can help people save money and feel included.",
+          "ja": "簡単な交換会でも節約や仲間としての安心感につながると学びました。"
+        }
+      ]
+    },
+    {
+      "id": "writing-sdg-01-b2",
+      "level": "B2",
+      "genre": "Argumentative",
+      "title": "Should poverty reduction focus on cash or services?",
+      "ja": "貧困対策は現金給付と公共サービスのどちらを重視すべきか",
+      "format": "five-paragraph",
+      "sdg": 1,
+      "sdgTitle": "No Poverty",
+      "sdgJa": "貧困をなくそう",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "Poverty involves more than a shortage of income. It can restrict access to education, housing, health care and opportunities to participate in society. Although cash assistance can address immediate needs, it should form part of a broader strategy that also makes essential services accessible.",
+          "ja": "貧困は収入不足だけではありません。教育、住居、医療、社会参加の機会を制限することがあります。現金給付は当面の必要に対応できますが、不可欠なサービスへのアクセスを確保する広い戦略の一部とすべきです。"
+        },
+        {
+          "role": "sdgargument1",
+          "text": "Direct financial support gives households flexibility. Families differ in their circumstances, so a payment that allows them to decide whether to purchase food, cover transport costs or pay an urgent bill can respect their priorities more effectively than a fixed package of goods.",
+          "ja": "直接的な経済支援は家庭に柔軟性を与えます。家庭の状況は異なるため、食費、交通費、急な支払いのどれに使うか選べる給付は、一律の物資配布より各家庭の優先事項を尊重できます。"
+        },
+        {
+          "role": "sdgargument2",
+          "text": "However, money cannot solve every barrier if services are unavailable or prohibitively expensive. Affordable housing, accessible clinics and quality public education can reduce recurring costs and create opportunities that individual purchases alone cannot provide.",
+          "ja": "しかし、サービスが存在しなかったり極端に高価だったりすれば、現金ですべての障壁は解消できません。手頃な住居、利用しやすい診療所、質の高い公教育は継続的な負担を減らし、個人の購入だけでは得られない機会を作れます。"
+        },
+        {
+          "role": "sdgrebuttal",
+          "text": "Some argue that providing both forms of assistance makes programs unnecessarily costly. Nevertheless, carefully coordinated support can address different problems without treating families as if they all faced identical circumstances. Clear eligibility rules and accessible application procedures are essential.",
+          "ja": "両方の支援は不必要に費用を増やすという意見もあります。しかし、慎重に連携させた支援なら、すべての家庭を同一視せずに異なる問題に対応できます。明確な対象基準と利用しやすい申請手続きが不可欠です。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "Ultimately, poverty reduction should expand people's real choices. Combining flexible financial assistance with dependable public services is more likely to support lasting improvements than relying on either approach alone.",
+          "ja": "最終的に貧困対策は人々の実質的な選択肢を広げるべきです。柔軟な経済支援と信頼できる公共サービスを組み合わせる方が、どちらか一方に頼るより持続的な改善につながりやすいでしょう。"
+        }
+      ]
+    },
+    {
+      "id": "writing-sdg-02-a1",
+      "level": "A1",
+      "genre": "Process",
+      "title": "Taking only the food I need",
+      "ja": "必要な分だけ食べ物を取る",
+      "format": "five-paragraph",
+      "sdg": 2,
+      "sdgTitle": "Zero Hunger",
+      "sdgJa": "飢餓をゼロに",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "Food is important to everyone. I try not to waste it.",
+          "ja": "食べ物は誰にとっても大切です。私は無駄にしないようにしています。"
+        },
+        {
+          "role": "sdgstep1",
+          "text": "First, I look at the food before I take it.",
+          "ja": "まず、取る前に食べ物を見ます。"
+        },
+        {
+          "role": "sdgstep2",
+          "text": "Next, I take a small amount. I can take more if I am hungry.",
+          "ja": "次に、少しだけ取ります。お腹が空いていたら追加できます。"
+        },
+        {
+          "role": "sdgstep3",
+          "text": "After lunch, I tell my family about this habit.",
+          "ja": "昼食後、この習慣について家族に話します。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "These small steps can help us waste less food.",
+          "ja": "こうした小さな手順で食品の無駄を減らせます。"
+        }
+      ]
+    },
+    {
+      "id": "writing-sdg-02-b1",
+      "level": "B1",
+      "genre": "Cause & Effect",
+      "title": "Why school meals matter",
+      "ja": "学校給食が大切な理由",
+      "format": "five-paragraph",
+      "sdg": 2,
+      "sdgTitle": "Zero Hunger",
+      "sdgJa": "飢餓をゼロに",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "A nutritious school meal is more than a break between lessons. For students who cannot always get enough food at home, access to a regular meal may support their health and participation in school.",
+          "ja": "栄養のある給食は授業間の休憩以上の意味を持ちます。家庭で十分な食事をいつも取れるとは限らない生徒にとって、定期的な食事は健康と学校参加を支えます。"
+        },
+        {
+          "role": "sdgcauseBody",
+          "text": "Food insecurity can affect a student's daily routine. When families have limited resources, they may have difficulty providing regular meals, especially when prices rise or household income falls.",
+          "ja": "食料の不安定さは生徒の日常に影響します。家庭の資源が限られる場合、特に物価上昇や収入減少の際には定期的な食事の提供が難しくなります。"
+        },
+        {
+          "role": "sdgeffectBody",
+          "text": "Students who are hungry may find it harder to concentrate or take part in classroom activities. A dependable meal can help reduce this barrier and give students energy for the rest of the school day.",
+          "ja": "空腹の生徒は集中したり授業活動に参加したりすることが難しくなる場合があります。安定した食事はこの障壁を減らし、その後の学校生活に必要なエネルギーを与えられます。"
+        },
+        {
+          "role": "sdgimplication",
+          "text": "School meals also create opportunities to learn about nutrition and food production. When meals are inclusive and designed to meet different dietary needs, more students can participate comfortably.",
+          "ja": "給食は栄養や食品生産を学ぶ機会にもなります。多様な食事上の必要に対応し、誰もが参加できる給食なら、より多くの生徒が安心して利用できます。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "Therefore, school meal programs can support both learning and well-being. They work best when combined with wider efforts to improve household food security.",
+          "ja": "したがって給食事業は学習と健康の両方を支えられます。家庭の食料確保を改善する広い取り組みと組み合わせるとより効果的です。"
+        }
+      ]
+    },
+    {
+      "id": "writing-sdg-02-b2",
+      "level": "B2",
+      "genre": "Compare & Contrast",
+      "title": "Food donations and long-term food security",
+      "ja": "食品寄付と長期的な食料安全保障",
+      "format": "five-paragraph",
+      "sdg": 2,
+      "sdgTitle": "Zero Hunger",
+      "sdgJa": "飢餓をゼロに",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "Food banks and policies that improve food security address a shared problem: people being unable to obtain sufficient nutritious food. Yet the approaches operate on different time scales. Understanding their respective strengths and limitations can help communities design more effective responses to hunger.",
+          "ja": "フードバンクと食料安全保障を改善する政策は、十分で栄養のある食事を得られないという共通の問題に取り組みます。ただし、時間軸は異なります。それぞれの長所と限界を理解することは、より効果的な飢餓対策に役立ちます。"
+        },
+        {
+          "role": "sdgshared",
+          "text": "Both approaches aim to make adequate food available while respecting the dignity of recipients. They depend on coordination among organizations and reliable information about local needs. Neither should be evaluated solely by the quantity of food distributed, since nutritional quality and accessibility also matter.",
+          "ja": "両方とも受け取る人の尊厳を尊重しながら十分な食事を提供することを目指します。団体間の連携と地域の必要に関する確かな情報が重要です。栄養の質や利用しやすさも重要なので、配布量だけで評価すべきではありません。"
+        },
+        {
+          "role": "sdgsideA",
+          "text": "Food donations can provide immediate assistance during a financial crisis or emergency. They can also redirect suitable surplus food that might otherwise be discarded. However, unpredictable supplies and limited storage facilities can make it difficult to offer a consistent variety of nutritious products.",
+          "ja": "食品寄付は経済的危機や緊急時に即時支援を提供できます。廃棄されかねない適切な余剰食品も活用できます。しかし供給が不安定で保管施設が限られると、栄養のある多様な食品を安定して提供することが難しくなります。"
+        },
+        {
+          "role": "sdgsideB",
+          "text": "Long-term food security policies instead focus on conditions such as household income, affordable food markets, resilient agriculture and access to essential services. These measures require sustained investment, but they can reduce the circumstances that make emergency food assistance necessary in the first place.",
+          "ja": "長期的な食料安全保障政策は、家庭の収入、手頃な食品市場、強靱な農業、不可欠なサービスへのアクセスなどの条件に焦点を当てます。継続的な投資が必要ですが、そもそも緊急食料支援を必要にする状況を減らせます。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "In conclusion, food donations and structural policies should complement rather than replace each other. Immediate assistance protects people facing urgent hardship, while long-term measures aim to prevent that hardship from recurring.",
+          "ja": "結論として、食品寄付と構造的な政策は互いに取って代わるのではなく補い合うべきです。即時支援は緊急の困難に直面する人を守り、長期的な対策はその困難の再発を防ぐことを目指します。"
+        }
+      ]
+    },
+    {
+      "id": "writing-sdg-03-a2",
+      "level": "A2",
+      "genre": "Compare & Contrast",
+      "title": "Walking and team sports",
+      "ja": "ウォーキングと団体競技",
+      "format": "five-paragraph",
+      "sdg": 3,
+      "sdgTitle": "Good Health and Well-Being",
+      "sdgJa": "すべての人に健康と福祉を",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "People can stay active in many ways. Walking and team sports are two activities that can help us stay healthy.",
+          "ja": "人はさまざまな方法で活動的に過ごせます。ウォーキングと団体競技は健康に役立つ二つの活動です。"
+        },
+        {
+          "role": "sdgshared",
+          "text": "Both activities involve moving our bodies. They can also give us a break from sitting at a desk.",
+          "ja": "どちらも体を動かす活動です。机に座り続けることからの休憩にもなります。"
+        },
+        {
+          "role": "sdgsideA",
+          "text": "Walking is easy to start. We can walk alone or with a friend at a comfortable speed.",
+          "ja": "ウォーキングは始めやすいです。一人でも友達とでも無理のない速さで歩けます。"
+        },
+        {
+          "role": "sdgsideB",
+          "text": "Team sports are different because players work together. They can help us make friends, but we may need equipment or a team.",
+          "ja": "団体競技は選手が協力する点が異なります。友達を作る助けになりますが、用具やチームが必要な場合があります。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "Both activities have benefits. We should choose safe activities that we enjoy and can continue.",
+          "ja": "どちらにも利点があります。安全で楽しめ、続けられる活動を選ぶべきです。"
+        }
+      ]
+    },
+    {
+      "id": "writing-sdg-03-b1",
+      "level": "B1",
+      "genre": "Problem & Solution",
+      "title": "Helping students manage school stress",
+      "ja": "生徒が学校生活のストレスに対処するために",
+      "format": "five-paragraph",
+      "sdg": 3,
+      "sdgTitle": "Good Health and Well-Being",
+      "sdgJa": "すべての人に健康と福祉を",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "School life can be rewarding, but students sometimes feel pressure from exams, relationships and busy schedules. Schools can support well-being by creating an environment where students can seek help without embarrassment.",
+          "ja": "学校生活は充実したものになり得ますが、試験、人間関係、忙しい予定からプレッシャーを感じることもあります。学校は恥ずかしさを感じずに支援を求められる環境を作ることで健康を支えられます。"
+        },
+        {
+          "role": "sdgproblemBody",
+          "text": "A common problem is that students may hide their worries because they think they should solve everything alone. As a result, teachers and friends may not realize that someone needs support.",
+          "ja": "よくある問題は、すべてを一人で解決すべきだと考え、悩みを隠す生徒がいることです。その結果、先生や友達は支援の必要に気付かないことがあります。"
+        },
+        {
+          "role": "sdgsolution1",
+          "text": "One solution is to provide clear information about trusted adults and counseling services. Students should know where they can go and how to ask for a private conversation when they need one.",
+          "ja": "解決策の一つは信頼できる大人や相談サービスについて明確な情報を提供することです。必要なときにどこへ行き、個別相談をどう求めるか知っておくべきです。"
+        },
+        {
+          "role": "sdgsolution2",
+          "text": "Schools can also review homework schedules and teach practical skills such as planning tasks and taking regular breaks. These measures cannot remove all stress, but they can make daily demands more manageable.",
+          "ja": "学校は宿題の予定を見直し、課題の計画や定期的な休憩などの実践的な技能も教えられます。すべてのストレスをなくせませんが、日常の負担を管理しやすくできます。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "In conclusion, supporting mental well-being is a shared responsibility. Schools should combine accessible professional support with reasonable expectations and a culture of listening.",
+          "ja": "結論として心の健康を支えることは共通の責任です。利用しやすい専門的支援と無理のない期待、話を聞く文化を組み合わせるべきです。"
+        }
+      ]
+    },
+    {
+      "id": "writing-sdg-03-b2",
+      "level": "B2",
+      "genre": "Argumentative",
+      "title": "Should cities design public spaces for everyday health?",
+      "ja": "都市は日常の健康を支える公共空間を設計すべきか",
+      "format": "five-paragraph",
+      "sdg": 3,
+      "sdgTitle": "Good Health and Well-Being",
+      "sdgJa": "すべての人に健康と福祉を",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "Health is often discussed as a matter of individual behavior, yet the physical environment strongly shapes the choices available to residents. Cities should therefore regard safe parks, accessible walking routes and welcoming public spaces as part of a broader public health strategy.",
+          "ja": "健康は個人の行動の問題として語られがちですが、物理的な環境は住民が選べる行動を大きく左右します。都市は安全な公園、利用しやすい歩行経路、居心地のよい公共空間を広い公衆衛生戦略の一部と考えるべきです。"
+        },
+        {
+          "role": "sdgargument1",
+          "text": "Well-designed public spaces can make physical activity easier to incorporate into everyday routines. Residents who have comfortable routes to shops, schools or transport stops may have more opportunities to walk, rather than needing separate time or money for organized exercise.",
+          "ja": "よく設計された公共空間は日常生活に身体活動を取り入れやすくします。店や学校、交通機関の停留所まで快適な経路があれば、運動のために別の時間や費用を必要とせず歩く機会が増える可能性があります。"
+        },
+        {
+          "role": "sdgargument2",
+          "text": "Public spaces can also support social connections. A park with seating, shade and accessible facilities allows people of different ages to spend time outside and meet others. Such opportunities are valuable for communities in which some residents experience social isolation.",
+          "ja": "公共空間は社会的なつながりも支えられます。座席、日陰、利用しやすい設備のある公園では、異なる年齢の人が外で時間を過ごし交流できます。孤立を経験する住民がいる地域ではこうした機会が重要です。"
+        },
+        {
+          "role": "sdgrebuttal",
+          "text": "Critics may point out that improving public spaces requires land, maintenance and funding. These constraints are real, but investment can be targeted toward neighborhoods with the greatest barriers. Consulting residents can also prevent projects from overlooking accessibility or safety concerns.",
+          "ja": "公共空間の改善には土地、維持管理、資金が必要だと指摘する人もいます。制約は現実的ですが、障壁が大きい地域に投資を集中できます。住民と相談すれば利用しやすさや安全上の懸念を見落とすことも防げます。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "Ultimately, urban planning cannot replace medical care or individual decisions. It can, however, create conditions in which healthy choices become more practical and more equally available to the population.",
+          "ja": "最終的に都市計画は医療や個人の判断に取って代わるものではありません。しかし健康的な選択をより実践的で平等に利用できる条件を作れます。"
+        }
+      ]
+    },
+    {
+      "id": "writing-sdg-04-a1",
+      "level": "A1",
+      "genre": "Opinion",
+      "title": "Everyone should be able to learn",
+      "ja": "誰もが学べるように",
+      "format": "five-paragraph",
+      "sdg": 4,
+      "sdgTitle": "Quality Education",
+      "sdgJa": "質の高い教育をみんなに",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "I like going to school. I think every child should be able to learn.",
+          "ja": "私は学校へ行くのが好きです。すべての子どもが学べるべきだと思います。"
+        },
+        {
+          "role": "sdgreason1",
+          "text": "First, school helps us read and write. These skills are useful.",
+          "ja": "まず、学校は読み書きを助けてくれます。この技能は役立ちます。"
+        },
+        {
+          "role": "sdgreason2",
+          "text": "Second, we learn about the world. We can ask many questions.",
+          "ja": "次に、世界について学びます。たくさん質問できます。"
+        },
+        {
+          "role": "sdgreason3",
+          "text": "Third, we learn with friends. We can help each other.",
+          "ja": "第三に、友達と学びます。互いに助け合えます。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "Education is important for all children.",
+          "ja": "教育はすべての子どもにとって大切です。"
+        }
+      ]
+    },
+    {
+      "id": "writing-sdg-04-a2",
+      "level": "A2",
+      "genre": "Descriptive",
+      "title": "A classroom for everyone",
+      "ja": "誰もが学べる教室",
+      "format": "five-paragraph",
+      "sdg": 4,
+      "sdgTitle": "Quality Education",
+      "sdgJa": "質の高い教育をみんなに",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "My ideal classroom is a place where all students can learn comfortably. It has several important features.",
+          "ja": "理想の教室は、すべての生徒が快適に学べる場所です。いくつか大切な特徴があります。"
+        },
+        {
+          "role": "sdgfeature1",
+          "text": "The room has clear signs and enough space to move around. Students can reach books and other materials easily.",
+          "ja": "教室には分かりやすい表示と十分な移動空間があります。生徒は本や教材を簡単に取れます。"
+        },
+        {
+          "role": "sdgfeature2",
+          "text": "Lessons use different kinds of materials, such as pictures, short texts and audio. Students can learn in different ways.",
+          "ja": "授業では絵、短い文章、音声などさまざまな教材を使います。生徒は異なる方法で学べます。"
+        },
+        {
+          "role": "sdgfeature3",
+          "text": "The teacher listens to questions and gives students time to think. Classmates also help one another when someone needs support.",
+          "ja": "先生は質問を聞き、考える時間を与えます。同級生も誰かが支援を必要とするときに助け合います。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "A good classroom is not only about desks and books. It is also a place where everyone feels welcome.",
+          "ja": "よい教室は机や本だけの問題ではありません。誰もが歓迎されていると感じる場所でもあります。"
+        }
+      ]
+    },
+    {
+      "id": "writing-sdg-04-b1",
+      "level": "B1",
+      "genre": "Compare & Contrast",
+      "title": "Learning alone and learning with others",
+      "ja": "一人で学ぶことと仲間と学ぶこと",
+      "format": "five-paragraph",
+      "sdg": 4,
+      "sdgTitle": "Quality Education",
+      "sdgJa": "質の高い教育をみんなに",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "Students need opportunities to learn both independently and collaboratively. Although these two approaches share the goal of understanding new ideas, each develops skills that the other may not fully provide.",
+          "ja": "生徒には自立して学ぶ機会と協働して学ぶ機会の両方が必要です。新しい考えを理解するという目標は共通ですが、それぞれが異なる技能を伸ばします。"
+        },
+        {
+          "role": "sdgshared",
+          "text": "In both situations, students can set goals, review information and check their understanding. Effective learning requires active thinking rather than simply copying information from a textbook or another person.",
+          "ja": "どちらの場合も目標を設定し、情報を復習し、理解を確認できます。効果的な学習には教科書や他者から情報を写すだけでなく主体的な思考が必要です。"
+        },
+        {
+          "role": "sdgsideA",
+          "text": "Independent learning allows students to work at their own pace. They can spend additional time on difficult topics, choose suitable resources and develop the ability to manage their own progress.",
+          "ja": "自立学習では自分のペースで取り組めます。難しい内容に時間をかけ、適切な資料を選び、自分の進捗を管理する能力を伸ばせます。"
+        },
+        {
+          "role": "sdgsideB",
+          "text": "Collaborative learning allows students to encounter different viewpoints. Explaining an idea to a partner or discussing a disagreement can reveal misunderstandings and encourage clearer communication. However, tasks should be designed so that everyone participates.",
+          "ja": "協働学習では異なる視点に出会えます。仲間に考えを説明したり意見の相違を話し合ったりすると、誤解に気付き、より明確な伝達が促されます。ただし全員が参加できる課題設計が必要です。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "Rather than choosing one method for every lesson, teachers should combine both. A balanced approach can help students become independent thinkers who also learn effectively with others.",
+          "ja": "毎回どちらか一つの方法を選ぶのではなく、先生は両方を組み合わせるべきです。バランスの取れた方法は、自立して考えながら他者とも効果的に学ぶ生徒を育てます。"
+        }
+      ]
+    },
+    {
+      "id": "writing-sdg-05-a1",
+      "level": "A1",
+      "genre": "Narrative",
+      "title": "Everyone can join our club",
+      "ja": "誰もが部活動に参加できる",
+      "format": "five-paragraph",
+      "sdg": 5,
+      "sdgTitle": "Gender Equality",
+      "sdgJa": "ジェンダー平等を実現しよう",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "Yesterday, a new student came to our club. She wanted to play soccer.",
+          "ja": "昨日、新しい生徒が部活動に来ました。彼女はサッカーをしたいと思っていました。"
+        },
+        {
+          "role": "sdgevent1",
+          "text": "At first, she was quiet. She did not know the other players.",
+          "ja": "最初、彼女は静かでした。他の選手を知りませんでした。"
+        },
+        {
+          "role": "sdgevent2",
+          "text": "We asked her to play with us. We showed her our game.",
+          "ja": "私たちは一緒にプレーするよう誘い、ゲームの仕方を教えました。"
+        },
+        {
+          "role": "sdgevent3",
+          "text": "She played well, and everyone had fun.",
+          "ja": "彼女は上手にプレーし、みんな楽しみました。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "I learned that everyone should have a chance to join.",
+          "ja": "誰もが参加する機会を持つべきだと学びました。"
+        }
+      ]
+    },
+    {
+      "id": "writing-sdg-05-a2",
+      "level": "A2",
+      "genre": "Opinion",
+      "title": "Sharing jobs at home",
+      "ja": "家庭の仕事を分担する",
+      "format": "five-paragraph",
+      "sdg": 5,
+      "sdgTitle": "Gender Equality",
+      "sdgJa": "ジェンダー平等を実現しよう",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "Families have many jobs to do at home. I think everyone should help, whatever their gender is.",
+          "ja": "家庭には多くの家事があります。性別に関係なく全員が手伝うべきだと思います。"
+        },
+        {
+          "role": "sdgreason1",
+          "text": "First, sharing jobs can make life easier. One person does not have to do all the cooking or cleaning.",
+          "ja": "第一に、分担すると生活が楽になります。一人が料理や掃除をすべてする必要がありません。"
+        },
+        {
+          "role": "sdgreason2",
+          "text": "Second, everyone can learn useful skills. Boys and girls can both learn to cook and wash clothes.",
+          "ja": "第二に、誰もが役立つ技能を学べます。男の子も女の子も料理や洗濯を学べます。"
+        },
+        {
+          "role": "sdgreason3",
+          "text": "Finally, sharing jobs shows respect. We can understand how much work other family members do.",
+          "ja": "最後に、分担は尊重を示します。他の家族がどれほど働いているか理解できます。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "For these reasons, families should share jobs fairly. Everyone can help in a way that fits their situation.",
+          "ja": "これらの理由から家事は公平に分担すべきです。誰もが自分の状況に合った方法で手伝えます。"
+        }
+      ]
+    },
+    {
+      "id": "writing-sdg-05-b2",
+      "level": "B2",
+      "genre": "Problem & Solution",
+      "title": "Making career guidance more gender inclusive",
+      "ja": "進路指導をよりジェンダー包摂的にする",
+      "format": "five-paragraph",
+      "sdg": 5,
+      "sdgTitle": "Gender Equality",
+      "sdgJa": "ジェンダー平等を実現しよう",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "Career guidance can broaden young people's ambitions, but it may also reinforce assumptions about which occupations are appropriate for particular genders. Schools should examine how advice, resources and examples influence students' choices and take practical steps to ensure that guidance expands rather than restricts their options.",
+          "ja": "進路指導は若者の希望を広げられますが、どの職業が特定の性別にふさわしいかという思い込みを強めることもあります。学校は助言、資料、事例が選択に与える影響を検討し、選択肢を制限せず広げるための対策を取るべきです。"
+        },
+        {
+          "role": "sdgproblemBody",
+          "text": "One problem is that stereotypes may appear indirectly through familiar examples or everyday comments. If technical careers are repeatedly associated with men and caring professions with women, students may rule out opportunities before considering their actual interests and abilities.",
+          "ja": "問題の一つは、身近な事例や日常の発言を通じて固定観念が間接的に現れることです。技術職が繰り返し男性と、ケア職が女性と結び付けられると、生徒は実際の興味や能力を考える前に選択肢を除外するかもしれません。"
+        },
+        {
+          "role": "sdgsolution1",
+          "text": "Schools can respond by reviewing guidance materials and including a wider range of career stories. Encounters with professionals whose experiences challenge conventional expectations can make less familiar pathways more visible without suggesting that students must choose them.",
+          "ja": "学校は進路資料を見直し、より多様な職業経験を紹介できます。従来の期待を覆す職業人との出会いは、生徒にその道を強制することなく、馴染みの少ない進路を見えるようにできます。"
+        },
+        {
+          "role": "sdgsolution2",
+          "text": "Another measure is to train advisers to ask open questions and evaluate guidance outcomes. Anonymous feedback can reveal whether students feel encouraged to explore all relevant options. Schools can then revise materials or practices when patterns suggest that opportunities are being presented unevenly.",
+          "ja": "もう一つの対策は、指導者が開かれた質問をし、指導の結果を評価できるよう研修することです。匿名の意見から、生徒が関連するすべての選択肢を探求するよう励まされているか分かります。機会の提示に偏りが見られれば資料や実践を改められます。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "In conclusion, inclusive career guidance is not about producing identical career choices. It is about ensuring that students have the information, encouragement and freedom necessary to make decisions based on their own aspirations.",
+          "ja": "結論として、包摂的な進路指導は同じ進路を選ばせることではありません。自分の希望に基づいて判断するために必要な情報、励まし、自由を確保することです。"
+        }
+      ]
+    },
+    {
+      "id": "writing-sdg-06-a2",
+      "level": "A2",
+      "genre": "Cause & Effect",
+      "title": "Why clean water changes daily life",
+      "ja": "きれいな水が日常生活を変える理由",
+      "format": "five-paragraph",
+      "sdg": 6,
+      "sdgTitle": "Clean Water and Sanitation",
+      "sdgJa": "安全な水とトイレを世界中に",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "People need safe water every day. When clean water is difficult to get, many parts of daily life can become harder.",
+          "ja": "人々は毎日安全な水を必要とします。きれいな水を得るのが難しいと、日常生活の多くが困難になります。"
+        },
+        {
+          "role": "sdgcauseBody",
+          "text": "Some families must travel far to collect water. This can take a lot of time and energy.",
+          "ja": "水をくむために遠くまで行かなければならない家庭もあります。多くの時間と労力がかかることがあります。"
+        },
+        {
+          "role": "sdgeffectBody",
+          "text": "If the water is unsafe, people may become ill. Children may also miss school when they are sick.",
+          "ja": "水が安全でなければ病気になることがあります。子どもは病気で学校を休むこともあります。"
+        },
+        {
+          "role": "sdgimplication",
+          "text": "Reliable water systems can save time and support good hygiene. People can use more time for school, work or family activities.",
+          "ja": "安定した水道設備は時間を節約し、衛生を支えます。学校、仕事、家族との活動により多くの時間を使えます。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "Clean water is therefore important for health and opportunity. Communities need water systems that are safe and reliable.",
+          "ja": "したがってきれいな水は健康と機会に重要です。地域には安全で安定した水道設備が必要です。"
+        }
+      ]
+    },
+    {
+      "id": "writing-sdg-06-b1",
+      "level": "B1",
+      "genre": "Compare & Contrast",
+      "title": "Central water systems and local water solutions",
+      "ja": "集中型水道設備と地域の水供給対策",
+      "format": "five-paragraph",
+      "sdg": 6,
+      "sdgTitle": "Clean Water and Sanitation",
+      "sdgJa": "安全な水とトイレを世界中に",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "Communities can obtain safe drinking water through large public networks or smaller local systems. Both approaches can be useful, but their suitability depends on geography, resources and the ability to maintain equipment over time.",
+          "ja": "地域社会は大規模な公共水道網や小規模な地域設備を通じて安全な飲料水を得られます。どちらも役立ちますが、適性は地理、資源、長期的な維持能力によります。"
+        },
+        {
+          "role": "sdgshared",
+          "text": "Both systems must provide water that meets appropriate safety standards. Regular testing, trained maintenance staff and clear information for users are important regardless of the size of the network.",
+          "ja": "どちらも適切な安全基準を満たす水を供給する必要があります。規模に関係なく定期的な検査、訓練された維持管理者、利用者への明確な情報が重要です。"
+        },
+        {
+          "role": "sdgsideA",
+          "text": "A central network can distribute treated water to many homes and institutions. However, building and maintaining long pipelines may be expensive in remote areas where houses are widely separated.",
+          "ja": "集中型の水道網は処理済みの水を多くの家庭や施設に供給できます。しかし住宅が離れている遠隔地では長い配管の建設・維持費が高くなることがあります。"
+        },
+        {
+          "role": "sdgsideB",
+          "text": "Smaller local systems may be more practical for some communities. Their success depends on selecting appropriate technology, protecting water sources and ensuring that local operators have sufficient resources and training.",
+          "ja": "一部の地域では小規模な設備がより実践的です。適切な技術の選択、水源の保護、運営者への十分な資源と研修が成功を左右します。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "In conclusion, neither approach is suitable everywhere. Communities should choose systems based on local conditions while making safety, reliability and long-term maintenance central priorities.",
+          "ja": "結論として、どちらかがあらゆる場所に適するわけではありません。安全性、信頼性、長期維持を中心に置きながら地域の条件に合う設備を選ぶべきです。"
+        }
+      ]
+    },
+    {
+      "id": "writing-sdg-06-b2",
+      "level": "B2",
+      "genre": "Argumentative",
+      "title": "Why sanitation must be treated as essential infrastructure",
+      "ja": "衛生設備を不可欠な社会基盤として扱うべき理由",
+      "format": "five-paragraph",
+      "sdg": 6,
+      "sdgTitle": "Clean Water and Sanitation",
+      "sdgJa": "安全な水とトイレを世界中に",
+      "zones": [
+        {
+          "role": "essayIntro",
+          "text": "Access to safe sanitation is fundamental to health, dignity and participation in public life. Nevertheless, sanitation may receive less attention than visible investments such as roads or buildings. Governments should treat reliable sanitation systems as essential infrastructure and plan their financing, maintenance and accessibility accordingly.",
+          "ja": "安全な衛生設備へのアクセスは健康、尊厳、公共生活への参加の基盤です。しかし道路や建物のような目に見える投資より注目されにくい場合があります。政府は信頼できる衛生設備を不可欠な社会基盤として扱い、資金、維持管理、利用しやすさを計画すべきです。"
+        },
+        {
+          "role": "sdgargument1",
+          "text": "First, sanitation helps prevent contamination of water and living environments. Facilities that safely manage human waste can reduce exposure to harmful pathogens. Their effectiveness, however, depends on the entire service chain, including proper collection, treatment and disposal.",
+          "ja": "第一に、衛生設備は水や生活環境の汚染を防ぐ助けになります。排泄物を安全に処理する設備は有害な病原体への曝露を減らせます。ただし効果は適切な収集、処理、廃棄を含むサービス全体に依存します。"
+        },
+        {
+          "role": "sdgargument2",
+          "text": "Second, accessible facilities support participation in education and employment. Toilets that are private, safe and usable by people with different physical needs can remove barriers that might otherwise limit attendance or participation in public activities.",
+          "ja": "第二に、利用しやすい設備は教育や就労への参加を支えます。プライバシーと安全が確保され、さまざまな身体的必要に対応するトイレは、出席や公共活動への参加を妨げる障壁を減らせます。"
+        },
+        {
+          "role": "sdgrebuttal",
+          "text": "Some argue that communities with limited budgets should prioritize other urgent infrastructure projects. Yet neglecting sanitation can create recurring costs and difficulties across multiple sectors. Phased investment and locally appropriate technology can help balance immediate financial constraints with long-term public needs.",
+          "ja": "予算が限られる地域では他の緊急の基盤整備を優先すべきだという意見もあります。しかし衛生設備の軽視は複数の分野で継続的な費用や困難を生みます。段階的な投資と地域に適した技術は当面の制約と長期的な公共の必要を両立させます。"
+        },
+        {
+          "role": "essayConclusion",
+          "text": "Ultimately, sanitation is not merely a private convenience. It is a public service whose quality influences the ability of communities to live, learn and work safely.",
+          "ja": "最終的に衛生設備は単なる個人的な便利さではありません。その質が地域社会の安全な生活、学習、就労に影響する公共サービスです。"
+        }
+      ]
     }
   ]
 };
