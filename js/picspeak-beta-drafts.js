@@ -384,11 +384,11 @@ document.addEventListener('DOMContentLoaded', () => {
     activeGrade=a;
     const sb=client();
     // RLS limits both requests to the teacher's own classes.
-    const [{data:members,error:merr},{data:attempts,error:aerr}]=await Promise.all([
+    const [{data:members,error:merr},attempts]=await Promise.all([
       sb.from('class_members').select('student_id').eq('class_id',a.class_id).limit(2000),
-      sb.from('picspeak_attempts').select('student_id,score_percent,completion_percent,word_count,wpm,duration_seconds,recorded_at').eq('assignment_id',a.id).order('recorded_at',{ascending:false}).limit(5000)
+      (async()=>{const rows=[];for(let offset=0;;offset+=500){const {data,error}=await sb.from('picspeak_attempts').select('student_id,score_percent,completion_percent,word_count,wpm,duration_seconds,metrics,recorded_at').eq('assignment_id',a.id).order('recorded_at',{ascending:false}).order('id').range(offset,offset+499);if(error)throw error;rows.push(...(data||[]));if((data||[]).length<500)return rows;}})()
     ]);
-    if(merr)throw merr;if(aerr)throw aerr;
+    if(merr)throw merr;
     const allIds=[...new Set((members||[]).map(x=>x.student_id))];
     const ids=a.audience_type==='class'?allIds:
       allIds.filter(id=>(targetsByAssignment.get(a.id)||[]).includes(id));
@@ -409,9 +409,12 @@ document.addEventListener('DOMContentLoaded', () => {
         words:a.mode==='picflash'||!rows.some(r=>r.word_count!=null)?null:rows.reduce((n,r)=>n+Math.max(0,Number(r.word_count)||0),0),wpm:a.mode==='picflash'?null:(best?.wpm??null),pass};
     });
     const tbody=el('pslGradesBody');tbody.replaceChildren();
+    const header=tbody.closest('table').querySelector('thead tr');
+    header.replaceChildren(...(a.mode==='snapshot'?['生徒','最高達成率 (%)']:['生徒','練習回数','最高達成率 / 最速タイム','累計発話単語数','WPM','合格']).map(label=>{const cell=document.createElement('th');cell.textContent=label;return cell;}));
     const th=val=>{const td=document.createElement('td');td.textContent=String(val??'—');return td;};
     for(const row of currentGradeRows){const tr=document.createElement('tr');
-      tr.append(th(row.name),th(row.attempts+'回'),th(row.best==null?'—':row.best+(a.mode==='picflash'?'秒':'%')),
+      if(a.mode==='snapshot')tr.append(th(row.name),th(row.best==null?'—':row.best+'%'));
+      else tr.append(th(row.name),th(row.attempts+'回'),th(row.best==null?'—':row.best+(a.mode==='picflash'?'秒':'%')),
         th(row.words==null?'—':row.words+'語'),th(row.wpm),th(row.pass?'合格':'未達成'));
       tbody.append(tr);}
     el('pslGradeTitle').textContent=a.title+'（'+currentGradeRows.length+'名）';
@@ -421,7 +424,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const exportCSV=()=>{
     if(!activeGrade)return;
     const headers=['生徒ID','氏名','練習回数','最高達成率 (%) / PIC FLASH最速(秒)','累計発話単語数 (語)','WPM','合格'];
-    const data=[headers,...currentGradeRows.map(x=>[x.student_id,x.name,x.attempts,x.best,x.words,x.wpm,x.pass?'合格':'未達成'])];
+    const data=activeGrade.mode==='snapshot'?[['生徒ID','氏名','最高達成率 (%)'],...currentGradeRows.map(x=>[x.student_id,x.name,x.best])]:[headers,...currentGradeRows.map(x=>[x.student_id,x.name,x.attempts,x.best,x.words,x.wpm,x.pass?'合格':'未達成'])];
     const contents='\ufeff'+data.map(row=>row.map(csvEscape).join(',')).join('\r\n');
     const blob=new Blob([contents],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');
     a.href=url;a.download='picspeak-results-'+activeGrade.id+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
@@ -469,7 +472,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if(!PILOT){
     // Don't expose production LMS's student area until the full acceptance test.
     const note=document.createElement('p');note.className='psl-muted';
-    note.textContent='β準備中：正式導入前に、公開先と成績の動作を一括確認してください。';
+    note.textContent='SNAPSHOTは通常の生徒画面に配信されます。他のモードは試験運用です。';
     section.prepend(note);
   }
 });
