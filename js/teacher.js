@@ -4642,6 +4642,11 @@ function renderAssignmentClassTargets(
 
 
   root.replaceChildren();
+  const bulk = document.createElement('label');
+  bulk.style.cssText='display:flex;align-items:center;gap:9px;padding:10px;border-radius:9px;background:#eff6ff;font-weight:700';
+  const all=document.createElement('input');all.type='checkbox';all.id='assignmentAllClasses';all.disabled=targeted||classes.length<=1;
+  bulk.append(all,document.createTextNode('全クラスを一括選択 / 解除'));root.append(bulk);
+  all.addEventListener('change',()=>{root.querySelectorAll('.assignment-class-target:not(:disabled)').forEach(input=>{input.checked=all.checked;});updateAssignmentClassSummary();});
 
 
   classes.forEach(
@@ -4848,6 +4853,9 @@ function updateAssignmentClassSummary() {
     $('#assignmentAudienceTargeted')
       ?.checked === true;
 
+
+  const all=$('#assignmentAllClasses');
+  if(all){const choices=[...document.querySelectorAll('.assignment-class-target:not(:disabled)')];const checked=choices.filter(x=>x.checked).length;all.checked=choices.length>0&&checked===choices.length;all.indeterminate=checked>0&&checked<choices.length;}
 
   if (targeted) {
 
