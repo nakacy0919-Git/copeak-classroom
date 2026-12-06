@@ -131,7 +131,9 @@
   function renderHealth(){
     let data=null;
     try{const raw=readingList.dataset.csoLearningHealth;if(raw)data=JSON.parse(raw);}catch{}
-    const sig=JSON.stringify(data);
+    const snapshots=main.items.filter(x=>x.type==='picspeak'&&x.mode==='SNAPSHOT');
+    const snapshotDone=snapshots.filter(x=>x.source.dataset.attempted==='true').length;
+    const sig=JSON.stringify([data,snapshots.length,snapshotDone]);
     if(healthPanel.dataset.healthSignature===sig)return;
     healthPanel.dataset.healthSignature=sig;
     healthStatus.replaceChildren();healthPanel.replaceChildren();
@@ -139,15 +141,15 @@
     const level=data.level;
     healthStatus.dataset.level=level;
     const light=make('span','cso-health-light');light.append(icon(level==='normal'?'check':level==='neutral'?'layers':level==='support'?'book':'clock',30));
-    const statusText=make('div','cso-health-signal-text');statusText.append(make('small','','現在の学習状況'),make('strong','',data.title),make('span','',data.message));
+    const statusText=make('div','cso-health-signal-text');statusText.append(make('small','','現在の音読学習状況'),make('strong','',data.title),make('span','',data.message));
     healthStatus.append(light,statusText);
     const left=make('div','cso-health-ringcard');
     const ring=make('div','cso-health-ring');
     const percent=data.percent;
     ring.style.setProperty('--health-pct',(percent??0)+'%');
-    ring.setAttribute('role','img');ring.setAttribute('aria-label',percent===null?'課題の達成率：対象なし':'課題の達成率 '+percent+'パーセント');
+    ring.setAttribute('role','img');ring.setAttribute('aria-label',percent===null?'音読課題の達成率：対象なし':'音読課題の達成率 '+percent+'パーセント');
     const center=make('div','cso-health-ringcenter');
-    center.append(make('span','','課題の達成率'),make('strong','',percent===null?'—':percent+'%'),make('small','',data.complete+' / '+data.total+' 課題'));
+    center.append(make('span','','音読課題の達成率'),make('strong','',percent===null?'—':percent+'%'),make('small','',data.complete+' / '+data.total+' 課題'));
     ring.append(center);left.append(ring,make('span','cso-health-scope','Copeak・公開開始済み'));
     const right=make('div','cso-health-right');
     const counts=make('div','cso-health-counts');
@@ -166,7 +168,7 @@
     right.append(counts);
     const notice=make('div','cso-health-notice');notice.dataset.level=level;
     const desc=make('div','cso-health-notice-copy');
-    const message=data.overdue>0?'締切後の未完了 '+data.overdue+'件（未提出 '+data.overdueUnsubmitted+'件）':data.near>0?'締切が近い課題 '+data.near+'件':data.total-data.complete>0?'残り '+(data.total-data.complete)+'件':'すべて達成！';
+    const message=data.overdue>0?'締切後の未完了 '+data.overdue+'件（未提出 '+data.overdueUnsubmitted+'件）':data.near>0?'締切が近い課題 '+data.near+'件':data.total-data.complete>0?'残り '+(data.total-data.complete)+'件':'音読課題をすべて達成！';
     desc.append(make('strong','',message));
     desc.append(make('small','',data.message));
     notice.append(icon(level==='normal'?'check':level==='neutral'?'layers':level==='support'?'book':'clock',24),desc);
@@ -177,7 +179,9 @@
     }
     right.append(notice);
     const foot=make('p','cso-health-foot','公開前 '+data.future+'件は達成率・学習状況表示の対象外。PicSpeakはこの集計に含みません。');
-    right.append(foot);healthPanel.append(left,right);
+    right.append(foot);
+    if(snapshots.length)right.append(make('p','cso-health-foot','Snapshot 実施状況：'+snapshotDone+' / '+snapshots.length+' 件（'+Math.floor(snapshotDone/snapshots.length*100)+'%）'));
+    healthPanel.append(left,right);
   }
   function chip(name,txt){const c=make('span','cso-chip');c.append(icon(name,15),make('span','',txt));return c;}
   function renderRank(rows){
