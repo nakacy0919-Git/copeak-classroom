@@ -855,9 +855,8 @@ async function createNewClass() {
   }
 
 
-  moveToClass(
-    data
-  );
+  await loadClasses();
+  moveToClass(data);
 }
 
 // ==========================================
@@ -1401,6 +1400,29 @@ function setClassPickerOpen(
   );
 }
 
+// Delete only an empty class owned by the signed-in teacher. The database
+// also rejects dependent records, including those added after confirmation.
+async function deleteOwnedClass() {
+  const item=activeClass;
+  if(!item || item.teacher_id!==ctx.user.id || ctx.demo)return;
+  const sb=getClient('teacher');
+  const button=$('#deleteClassButton');
+  button.disabled=true;
+  try {
+    const checks=await Promise.all(['class_roster','class_members','assignments','assignment_classes','picspeak_assignments'].map(table=>sb.from(table).select('class_id',{count:'exact',head:true}).eq('class_id',item.id)));
+    if(checks.some(x=>x.error||x.count==null))throw Error('名簿・課題の状態を確認できません。');
+    if(checks.some(x=>x.count>0))throw Error('名簿または課題が登録されているため削除できません。');
+    const ok=await showConfirmModal({badge:'削除確認',badgeType:'danger',title:'空のクラスを削除しますか？',message:item.name+'（クラスコード: '+item.class_code+'）\n名簿・課題なし。削除後は元に戻せません。',confirmText:'削除する',cancelText:'キャンセル',confirmVariant:'danger'});
+    if(!ok)return;
+    const {data,error}=await sb.from('classes').delete().eq('id',item.id).eq('teacher_id',ctx.user.id).select('id').single();
+    if(error)throw error;
+    if(data?.id!==item.id)throw Error('削除を確認できませんでした。');
+    localStorage.removeItem('copeak_teacher_class_id');
+    const url=new URL(location.href);url.searchParams.delete('class');location.href=url.toString();
+  }catch(error){await showClassManagerError('クラスを削除できませんでした',error);}
+  finally{button.disabled=false;}
+}
+
 // ==========================================
 // BUILD UI
 // ==========================================
@@ -1489,6 +1511,7 @@ function buildClassManager() {
 
 
       <div class="class-manager-actions">
+        ${isOwner ? `<button type="button" id="deleteClassButton" class="btn btn-light" style="color:#b91c1c">クラスを削除</button>` : ''}
 
         <button
           id="openClassRosterButton"
@@ -1593,6 +1616,7 @@ function buildClassManager() {
 
 
   renderClassPicker();
+  if($('#deleteClassButton'))$('#deleteClassButton').onclick=deleteOwnedClass;
 
 
   $('#teacherClassPickerButton')
