@@ -42,12 +42,12 @@ document.addEventListener('DOMContentLoaded', () => {
   list.closest('.student-roadmap,.section')?.insertAdjacentElement('afterend',section);
   const $=id=>section.querySelector('#'+id);
   const allowedHost='sxcbudhcxiblpdzpgfep.supabase.co';
-  const PICSPEAK_HOME=(dev&&localStorage.getItem('copeak_picspeak_beta_base_url'))||'https://pic-speak-story.com/';
+  const PICSPEAK_HOME=(dev&&localStorage.getItem('copeak_picspeak_beta_base_url'))||'https://www.pic-speak-story.com/';
   const LABELS={snapshot:'SNAPSHOT',mosaic:'MOSAIC',detective:'DETECTIVE',oralquest:'ORAL QUEST',story:'STORY',picflash:'PIC FLASH'};
   let fetching=false,lastRefresh=0;
   const outstanding=new Map();
   window.addEventListener('message',event=>{
-    if(event.data?.type==='copeak-picspeak-saved'&&event.origin===new URL(PICSPEAK_HOME).origin&&outstanding.has(event.source)){void refresh(true);return;}
+    if(event.data?.type==='copeak-picspeak-saved'&&event.origin===outstanding.get(event.source)?.origin&&event.data.assignment_id===outstanding.get(event.source)?.assignmentId&&outstanding.get(event.source)?.acknowledged){void refresh(true);return;}
     if(event.data?.type!=='copeak-picspeak-ready'&&event.data?.type!=='copeak-picspeak-ack')return;
     const launch=outstanding.get(event.source);
     if(!launch||Date.now()>launch.expiresAt||event.origin!==launch.origin||event.data.assignment_id!==launch.assignmentId)return;
@@ -81,13 +81,13 @@ document.addEventListener('DOMContentLoaded', () => {
         const best=bestAttempt(a,rows);
         const pass=passByHistory(a,rows);
         const expired=Date.now()>new Date(a.due_at).getTime();
-        const card=document.createElement('article');card.className='psl-card';
-        const state=document.createElement('span');state.className='psl-chip'+(pass?' ok':'');state.textContent=pass?'合格':expired?'締切済み':rows.length?'練習中':'未完了';
+        const card=document.createElement('article');card.className='psl-card';card.dataset.csoAssignmentId=a.id;card.dataset.attempted=String(rows.length>0);
+        const state=document.createElement('span');state.className='psl-chip'+(pass?' ok':'');state.textContent=pass?'合格':expired?'締切済み':rows.length?'練習中':'未実施';
         const h=document.createElement('h3');h.textContent=a.title;
         const small=document.createElement('p');small.className='psl-muted psl-subtitle';small.textContent=LABELS[a.mode]+' • '+a.level+' • 締切 '+fmt(a.due_at);
         const scores=document.createElement('div');scores.className='psl-scores';
         function addScoreMetric(title,value){const d=document.createElement('div'),strong=document.createElement('strong'),cap=document.createElement('span');strong.textContent=String(value);cap.textContent=title;cap.className='psl-muted';d.append(strong,cap);scores.append(d);}
-        addScoreMetric(a.mode==='picflash'?'最速タイム':a.mode==='detective'?'発見率':a.mode==='oralquest'?'画像描写':a.mode==='story'?'情報伝達率':'最高達成率',best?headline(a,best):'—');
+        addScoreMetric(a.mode==='picflash'?'最速タイム':a.mode==='detective'?'発見率':a.mode==='oralquest'?'画像描写':a.mode==='story'?'情報伝達率':'最高達成率',best?headline(a,best):a.mode==='snapshot'?'未実施':'—');
         if(a.mode!=='snapshot')addScoreMetric('練習回数',rows.length+'回');
         const totalWords=rows.reduce((n,r)=>n+(Number(r.word_count)||0),0);
         const third=a.mode==='picflash'?((best?.metrics?.correct??'—')+'/10問')
@@ -125,7 +125,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if(error)throw error;if(!data?.token)throw Error('起動認証を取得できません。');
       const path=data.mode==='story'?'story.html':data.mode==='picflash'?'picflash.html':'play.html';
       const base=new URL(PICSPEAK_HOME);
-      if(!['https:','http:'].includes(base.protocol) || (!dev&&base.origin!=='https://pic-speak-story.com'))throw Error('PicSpeak接続先を確認してください。');
+      if(!['https:','http:'].includes(base.protocol) || (!dev&&base.origin!=='https://www.pic-speak-story.com'))throw Error('PicSpeak接続先を確認してください。');
       const url=new URL(path,base);
       // No credential in the URL: the opened game requests it by postMessage.
       url.hash=new URLSearchParams({copeak_assignment:data.assignment_id,copeak_origin:location.origin,copeak_mode:data.mode,copeak_content:data.content_id,copeak_level:data.level,copeak_time:String(data.time_limit)}).toString();
