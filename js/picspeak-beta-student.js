@@ -5,8 +5,8 @@ import {bestAttempt,passByHistory,metric,headline,breakdown,condition} from './p
 document.addEventListener('DOMContentLoaded', () => {
   const list=document.getElementById('assignmentList');
   const dev=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
-  // Production rollout is opt-in until end-to-end acceptance: ?picspeak_beta=1
-  if(!list||(!dev&&new URLSearchParams(location.search).get('picspeak_beta')!=='1'))return;
+  const pilot=dev||new URLSearchParams(location.search).get('picspeak_beta')==='1';
+  if(!list)return;
   const section=document.createElement('section');
   section.className='paper section psl-student-section';
   section.innerHTML=`
@@ -47,12 +47,13 @@ document.addEventListener('DOMContentLoaded', () => {
   let fetching=false,lastRefresh=0;
   const outstanding=new Map();
   window.addEventListener('message',event=>{
+    if(event.data?.type==='copeak-picspeak-saved'&&event.origin===new URL(PICSPEAK_HOME).origin&&outstanding.has(event.source)){void refresh(true);return;}
     if(event.data?.type!=='copeak-picspeak-ready'&&event.data?.type!=='copeak-picspeak-ack')return;
     const launch=outstanding.get(event.source);
     if(!launch||Date.now()>launch.expiresAt||event.origin!==launch.origin||event.data.assignment_id!==launch.assignmentId)return;
     if(event.data.type==='copeak-picspeak-ready'){
       event.source.postMessage({type:'copeak-picspeak-launch',assignment_id:launch.assignmentId,token:launch.token},launch.origin);
-    }else{outstanding.delete(event.source);}
+    }else{launch.acknowledged=true;}
   });
   const sb=()=>{
     if(demoRole())return null;
@@ -60,17 +61,19 @@ document.addEventListener('DOMContentLoaded', () => {
     return getClient('student');
   };
   const fmt=val=>new Date(val).toLocaleString('ja-JP',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});
+  async function readPages(makeQuery){
+    const rows=[];for(let offset=0;;offset+=500){const {data,error}=await makeQuery().range(offset,offset+499);if(error)throw error;rows.push(...(data||[]));if((data||[]).length<500)return rows;}
+  }
   async function refresh(force=false){
     if(fetching||(!force&&Date.now()-lastRefresh<5000))return;
     fetching=true;lastRefresh=Date.now();
     try{
       const client=sb();if(!client){$('pslStudentStatus').textContent='デモではPicSpeak課題は表示されません。';return;}
       const {data:auth}=await client.auth.getUser();if(!auth?.user){$('pslStudentStatus').textContent='ログインすると課題が表示されます。';return;}
-      const [{data:assignments,error:e1},{data:attempts,error:e2}]=await Promise.all([
-        client.from('picspeak_assignments').select('id,title,mode,theme_id,level,time_limit,due_at,pass_percent,pass_seconds,pass_correct,pass_reading_percent,pass_picture_percent,pass_qa_rating').eq('is_published',true).order('due_at',{ascending:true}).limit(250),
-        client.from('picspeak_attempts').select('assignment_id,score_raw,score_percent,completion_percent,word_count,wpm,duration_seconds,metrics,recorded_at').order('recorded_at',{ascending:false}).limit(5000)
+      const [assignments,attempts]=await Promise.all([
+        readPages(()=>{const q=client.from('picspeak_assignments').select('id,title,mode,theme_id,level,time_limit,due_at,pass_percent,pass_seconds,pass_correct,pass_reading_percent,pass_picture_percent,pass_qa_rating').eq('is_published',true);return (pilot?q:q.eq('mode','snapshot')).order('due_at',{ascending:true}).order('id');}),
+        readPages(()=>client.from('picspeak_attempts').select('assignment_id,score_raw,score_percent,completion_percent,word_count,wpm,duration_seconds,metrics,recorded_at').eq('student_id',auth.user.id).order('recorded_at',{ascending:false}).order('id'))
       ]);
-      if(e1)throw e1;if(e2)throw e2;
       const byA=new Map();for(const record of attempts||[]){const rows=byA.get(record.assignment_id)||[];rows.push(record);byA.set(record.assignment_id,rows);}
       const host=$('pslStudentList');host.replaceChildren();
       for(const a of assignments||[]){
@@ -85,12 +88,12 @@ document.addEventListener('DOMContentLoaded', () => {
         const scores=document.createElement('div');scores.className='psl-scores';
         function addScoreMetric(title,value){const d=document.createElement('div'),strong=document.createElement('strong'),cap=document.createElement('span');strong.textContent=String(value);cap.textContent=title;cap.className='psl-muted';d.append(strong,cap);scores.append(d);}
         addScoreMetric(a.mode==='picflash'?'最速タイム':a.mode==='detective'?'発見率':a.mode==='oralquest'?'画像描写':a.mode==='story'?'情報伝達率':'最高達成率',best?headline(a,best):'—');
-        addScoreMetric('練習回数',rows.length+'回');
+        if(a.mode!=='snapshot')addScoreMetric('練習回数',rows.length+'回');
         const totalWords=rows.reduce((n,r)=>n+(Number(r.word_count)||0),0);
         const third=a.mode==='picflash'?((best?.metrics?.correct??'—')+'/10問')
           :a.mode==='detective'?((best?.metrics?.found??'—')+'/'+(best?.metrics?.total??'—')+'件')
           :rows.some(r=>r.word_count!=null)?totalWords+'語':'—';
-        addScoreMetric(a.mode==='picflash'?'正答数':a.mode==='detective'?'発見数':'累計発話単語数',third);
+        if(a.mode!=='snapshot')addScoreMetric(a.mode==='picflash'?'正答数':a.mode==='detective'?'発見数':'累計発話単語数',third);
         const btn=document.createElement('button');btn.textContent=expired?'締切済み':'PicSpeakに挑戦！ ↗';btn.className='psl-challenge';btn.disabled=expired;
         btn.addEventListener('click',()=>void launch(a,btn));
         const detailsBtn=document.createElement('button');detailsBtn.className='psl-secondary';detailsBtn.textContent='成果を見る';
@@ -127,13 +130,16 @@ document.addEventListener('DOMContentLoaded', () => {
       // No credential in the URL: the opened game requests it by postMessage.
       url.hash=new URLSearchParams({copeak_assignment:data.assignment_id,copeak_origin:location.origin,copeak_mode:data.mode,copeak_content:data.content_id,copeak_level:data.level,copeak_time:String(data.time_limit)}).toString();
       outstanding.set(tab,{assignmentId:data.assignment_id,token:data.token,origin:url.origin,expiresAt:Date.now()+120000});
-      window.setTimeout(()=>outstanding.delete(tab),120000);
+      window.setTimeout(()=>{if(!outstanding.get(tab)?.acknowledged)outstanding.delete(tab);},120000);
+      window.setTimeout(()=>outstanding.delete(tab),7200000);
       tab.location.href=url.href;
     }catch(err){outstanding.delete(tab);if(tab&&!tab.closed)tab.close();$('pslStudentStatus').textContent='起動できません: '+(err.message||String(err));}
     finally{button.disabled=false;}
   }
   $('pslStudentRefresh').addEventListener('click',()=>void refresh(true));
-  window.addEventListener('focus',()=>void refresh());
+  window.addEventListener('focus',()=>void refresh(true));
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)void refresh(true);});
+  window.setInterval(()=>{if(!document.hidden)void refresh();},15000);
   window.addEventListener('pageshow',()=>void refresh());
   void refresh(true);
 });
