@@ -1,3 +1,4 @@
+import { insertWithFreshNumbers, nextStoredNumber, isNumberConflict } from './assignment-number-save.mjs?v=20261207';
 import { openWritingGallery } from './writing-gallery.mjs?v=20261207-compact';
 import { reviewDeliveryUrl } from './launch-safety.js';
 import { buildTeacherPracticeUrl } from './teacher-reading-practice.mjs?v=20261117-focus';
@@ -7171,6 +7172,7 @@ youtube_loop:
   };
 
 
+  let pendingCreatedId = null;
   try {
     if (thumbnailValue instanceof File) {
       button.textContent = 'Uploading thumbnail...';
@@ -7320,6 +7322,7 @@ if (imageFile) {
     if (
       isEditing
     ) {
+      if (audienceType !== 'targeted' && existingAssignment?.gradebook_no == null) row.gradebook_no = await nextStoredNumber(sb, existingAssignment?.class_id || selectedClass.id, 'gradebook_no');
 
       const result =
         await sb
@@ -7367,21 +7370,9 @@ if (imageFile) {
 
     } else {
 
-      const result =
-        await sb
-          .from(
-            'assignments'
-          )
-          .insert({
-            ...row,
-
-            class_id:
-              selectedClass.id
-          })
-          .select(
-            'id'
-          )
-          .single();
+      const result = await insertWithFreshNumbers(sb, {
+        ...row, class_id: selectedClass.id, is_published: false
+      });
 
 
       error =
@@ -7414,14 +7405,8 @@ if (imageFile) {
 
     if (error) {
 
-      if (
-        error.code ===
-        '23505'
-      ) {
-
-        throw new Error(
-          `No. ${week} はすでに登録されています。`
-        );
+      if (isNumberConflict(error)) {
+        throw new Error('課題番号の保存が競合しました。再度保存してください。');
       }
 
 
@@ -7437,6 +7422,8 @@ if (imageFile) {
 
     }
 
+
+    if (!isEditing) pendingCreatedId = savedAssignmentId;
 
     // ========================================
     // CROSS-POSTING SAVE RPC
@@ -7493,13 +7480,16 @@ if (imageFile) {
 
     }
 
+    if (!isEditing && published) {
+      const {error:publishError}=await sb.from('assignments').update({is_published:true}).eq('id',savedAssignmentId);
+      if(publishError)throw publishError;
+    }
+    pendingCreatedId = null;
     await loadClass(
       selectedClass.id
     );
 
-
     render();
-
 
     window.CopeakAssignmentStudio?.saved();
     closeAssignmentEditor();
@@ -7538,10 +7528,11 @@ if (imageFile) {
     error
   ) {
 
+    if(pendingCreatedId){
+      try { await loadClass(selectedClass.id); editingAssignmentId=pendingCreatedId; } catch {}
+    }
     msg.textContent =
-      error.message ||
-      String(error);
-
+      (pendingCreatedId ? '下書きは保存済みです。配信先を確認し再度保存してください。 ' : '') + (error.message || String(error));
 
     button.textContent =
       isEditing
@@ -7782,13 +7773,7 @@ async function duplicateAssignment(
     data: duplicatedAssignment,
     error
   } =
-    await getClient(
-  'teacher'
-)
-      .from(
-        'assignments'
-      )
-      .insert({
+    await insertWithFreshNumbers(getClient('teacher'), {
 
         class_id:
           selectedClass.id,
@@ -7912,11 +7897,7 @@ release_at:
         youtube_loop:
           assignment.youtube_loop ===
           true
-      })
-      .select(
-        'id'
-      )
-      .single();
+      });
 
 
   if (error) {
