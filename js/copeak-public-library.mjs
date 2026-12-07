@@ -1,0 +1,40 @@
+const levelOrder=['A1','A2','B1','B2','C1','C2'];
+export function normalizeCatalog(raw){
+  const folders=new Map((raw.folders||[]).map(f=>[f.id,String(f.name||f.id)]));
+  const seen=new Set(), retired=new Set(raw.retiredWritingTheaterSourceIds||[]);
+  return (raw.items||[]).filter(i=>i&&typeof i.sourceId==='string'&&!retired.has(i.sourceId)&&!seen.has(i.sourceId)&&typeof i.eng==='string'&&i.eng.trim()&&(!i.type||i.type==='standard'||i.type==='text')&&seen.add(i.sourceId)).map(i=>({
+    id:i.sourceId,title:String(i.title||'無題'),category:folders.get(i.folderId)||'その他',cefr:String(i.cefr||'未設定'),level:String(i.levelLabel||''),school:String(i.schoolLevel||''),lang:String(i.lang||'en-US'),words:i.eng.trim().split(/\s+/).length,text:i.eng.trim(),translation:String(i.jpn||''),tags:Array.isArray(i.tags)?i.tags.map(String):[],exclusions:Array.isArray(i.scoreExclusions)?i.scoreExclusions.map(String):[],targetWpm:Number(i.targetWpm)||null
+  }));
+}
+export function queryCatalog(items,{search='',category='',level='',lang='',sort='title',direction=1}={}){
+  const q=search.trim().toLowerCase();
+  const rank=i=>{const n=levelOrder.indexOf(i.cefr.split('-')[0]);return n<0?99:n;};
+  return items.filter(i=>(!category||i.category===category)&&(!level||i.cefr.split('-').includes(level)||i.cefr===level)&&(!lang||i.lang===lang)&&(!q||[i.title,i.category,i.level,i.school,...i.tags].join(' ').toLowerCase().includes(q))).sort((a,b)=>{
+    if(sort==='level'&&(rank(a)===99||rank(b)===99))return rank(a)-rank(b)||a.title.localeCompare(b.title);
+    const delta=sort==='words'?a.words-b.words:sort==='level'?rank(a)-rank(b)||a.cefr.localeCompare(b.cefr):String(a[sort]||a.title).localeCompare(String(b[sort]||b.title));
+    return direction*delta||a.title.localeCompare(b.title);
+  });
+}
+export function openPublicLibrary(onSelect){
+  const dialog=document.createElement('dialog');dialog.className='cpl-dialog';dialog.setAttribute('aria-labelledby','cpl-title');
+  const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n;};
+  const button=(label,action,cls='cpl-button')=>{const b=el('button',cls,label);b.type='button';b.onclick=action;return b;};
+  const shell=el('div','cpl-shell'),head=el('header','cpl-head'),title=el('h2','','Copeak Library');title.id='cpl-title';
+  const intro=el('div');intro.append(title,el('p','','Copeak本体の公開教材から音読課題を選択'));head.append(intro,button('閉じる ×',()=>dialog.close()));
+  const filters=el('div','cpl-filters'), search=el('input');search.placeholder='タイトル・カテゴリ・キーワード';search.type='search';search.setAttribute('aria-label','教材検索');
+  const select=(label)=>{const s=el('select');s.setAttribute('aria-label',label);return s;};
+  const category=select('カテゴリー'),level=select('CEFRレベル'),lang=select('言語');
+  const sort=select('並び順');for(const [v,t] of [['title:1','タイトル A–Z'],['title:-1','タイトル Z–A'],['category:1','カテゴリー順'],['level:1','レベル 易→難'],['level:-1','レベル 難→易'],['words:1','単語数 少→多'],['words:-1','単語数 多→少']])sort.add(new Option(t,v));
+  filters.append(search,category,level,lang,sort);
+  const count=el('p','cpl-count','教材を読み込み中…');count.setAttribute('role','status');
+  const list=el('div','cpl-list'),preview=el('article','cpl-preview'),body=el('div','cpl-body');body.append(list,preview);
+  const footer=el('footer','cpl-footer'),selection=el('span','','教材を選択してください');const use=button('この教材を使用',()=>{if(chosen){if(onSelect(chosen)!==false)dialog.close();}},'cpl-button cpl-primary');use.disabled=true;footer.append(selection,button('キャンセル',()=>dialog.close()),use);
+  shell.append(head,filters,count,body,footer);dialog.append(shell);document.body.append(dialog);
+  let items=[],chosen=null;
+  function options(s,values,label){s.replaceChildren(new Option(label,''),...values.map(v=>new Option(v,v)));}
+  function drawPreview(){preview.replaceChildren();if(!chosen){preview.append(el('p','','教材を選ぶと本文をプレビューできます。'));return;}preview.append(el('small','',chosen.category+' · '+chosen.cefr+' · '+chosen.words+' words'),el('h3','',chosen.title),el('p','cpl-passage',chosen.text));if(chosen.translation){const tr=el('details');tr.append(el('summary','','日本語訳'),el('p','cpl-passage',chosen.translation));preview.append(tr);}}
+  function draw(){const [key,dir]=sort.value.split(':');const found=queryCatalog(items,{search:search.value,category:category.value,level:level.value,lang:lang.value,sort:key,direction:Number(dir)});if(chosen&&!found.some(x=>x.id===chosen.id))chosen=null;count.textContent=found.length+' / '+items.length+' 教材';const scroll=list.scrollTop;list.replaceChildren();const header=el('div','cpl-row cpl-columns');for(const [key,label] of [['title','教材タイトル'],['category','カテゴリー'],['level','レベル'],['words','単語数']])header.append(button(label,()=>{const value=sort.value===key+':1'&&[...sort.options].some(o=>o.value===key+':-1')?key+':-1':key+':1';sort.value=value;draw();},'cpl-sort'));list.append(header);for(const i of found){const row=button('',()=>{chosen=i;draw();},'cpl-row cpl-item');row.setAttribute('aria-pressed',String(chosen?.id===i.id));row.append(el('strong','',i.title),el('span','',i.category),el('span','',i.cefr+(i.level&&i.level!==i.cefr?' · '+i.level:'')),el('span','',i.words+' words'));list.append(row);}if(!found.length)list.append(el('p','cpl-empty','条件に一致する教材はありません。'));list.scrollTop=scroll;use.disabled=!chosen;selection.textContent=chosen?chosen.title:'教材を選択してください';drawPreview();}
+  for(const control of [search,category,level,lang,sort])control.addEventListener(control===search?'input':'change',draw);
+  async function load(){count.textContent='教材を読み込み中…';try{const response=await fetch('/api/copeak-library');if(!response.ok)throw Error();items=normalizeCatalog(await response.json());options(category,[...new Set(items.map(i=>i.category))].sort(),'全カテゴリー');options(level,levelOrder.filter(l=>items.some(i=>i.cefr.split('-').includes(l))),'全レベル');options(lang,[...new Set(items.map(i=>i.lang))].sort(),'全言語');draw();}catch{count.textContent='ライブラリの読み込みに失敗しました。';list.replaceChildren(button('再読み込み',load));}}
+  dialog.addEventListener('close',()=>dialog.remove(),{once:true});dialog.showModal();load();
+}

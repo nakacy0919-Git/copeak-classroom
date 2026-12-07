@@ -28,6 +28,18 @@
   head.append(top,modes,steps,heading);editor.prepend(head);
   editor.setAttribute('role','dialog');editor.setAttribute('aria-modal','true');editor.setAttribute('aria-labelledby','studioTitle');
   const preview=node('section','studio-preview');layout.append(preview);
+  const publicLibrary=btn('📚 Copeak Library から選ぶ',async()=>{
+    try{const {openPublicLibrary}=await import('./copeak-public-library.mjs?v=20261207');
+      openPublicLibrary(item=>{
+        if(($('assignmentText').value.trim()||$('assignmentTitle').value.trim())&&!confirm('入力済みのタイトルと本文を選択した教材に置き換えますか？'))return false;
+        if(![...$('assignmentLang').options].some(o=>o.value===item.lang))$('assignmentLang').add(new Option(item.lang,item.lang));
+        apply({assignmentTitle:item.title,assignmentLessonType:'text',assignmentText:item.text,assignmentTranslation:item.translation,assignmentLang:item.lang,assignmentScoreExclusions:item.exclusions.join('\n')},['assignmentTitle','assignmentLessonType','assignmentText','assignmentTranslation','assignmentLang','assignmentScoreExclusions']);
+        window.CopeakFocus?.restore('assignmentText',[]);
+        $('assignmentText').dispatchEvent(new Event('input',{bubbles:true}));
+        show(0);storeDraft();return true;
+      });
+    }catch(e){err.textContent='教材ライブラリを開けませんでした。再度お試しください。';}
+  },'btn cpl-launch');
   const libraryBox=node('details','studio-library');libraryBox.append(node('summary','','過去の課題から教材を選択'));
   const search=node('input','input');search.placeholder='教材タイトルを検索';search.setAttribute('aria-label','教材タイトルを検索');
   const results=node('div','studio-library-results');libraryBox.append(search,results);
@@ -84,7 +96,7 @@
     mark(template,2);mark(field('assignmentScoreExclusions'), $('assignmentLessonType').value==='student_input' ? 'unused' : 2);mark($('assignmentPracticeModeCard'),2);mark($('assignmentPassCriteriaCard'),2);
     mark($('assignmentMediaTools'),3);mark(field('assignmentThumbnailInput'),3);
     mark(card('assignmentPublished'),0);mark(card('assignmentLang'),1);mark($('assignmentDeliverySafety'),4);
-    if(!libraryBox.isConnected)main.prepend(libraryBox);mark(libraryBox,0);
+    if(!libraryBox.isConnected)main.prepend(libraryBox);mark(libraryBox,0);if(!publicLibrary.isConnected)main.prepend(publicLibrary);mark(publicLibrary,editing?'unused':0);
     if($('assignmentLessonType').value==='student_input'){mark(main.querySelector('.wt-teacher-library'),'unused');mark(field('assignmentTranslation'),'unused');}
     mark(preview,4);
   }
