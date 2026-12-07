@@ -384,11 +384,13 @@ document.addEventListener('DOMContentLoaded', () => {
     activeGrade=a;
     const sb=client();
     // RLS limits both requests to the teacher's own classes.
-    const [{data:members,error:merr},attempts]=await Promise.all([
+    const [{data:members,error:merr},attempts,rosterResult]=await Promise.all([
       sb.from('class_members').select('student_id').eq('class_id',a.class_id).limit(2000),
-      (async()=>{const rows=[];for(let offset=0;;offset+=500){const {data,error}=await sb.from('picspeak_attempts').select('student_id,score_percent,completion_percent,word_count,wpm,duration_seconds,metrics,recorded_at').eq('assignment_id',a.id).order('recorded_at',{ascending:false}).order('id').range(offset,offset+499);if(error)throw error;rows.push(...(data||[]));if((data||[]).length<500)return rows;}})()
+      (async()=>{const rows=[];for(let offset=0;;offset+=500){const {data,error}=await sb.from('picspeak_attempts').select('student_id,score_percent,completion_percent,word_count,wpm,duration_seconds,metrics,recorded_at').eq('assignment_id',a.id).order('recorded_at',{ascending:false}).order('id').range(offset,offset+499);if(error)throw error;rows.push(...(data||[]));if((data||[]).length<500)return rows;}})(),
+      sb.from('class_roster').select('linked_student_id,display_name,student_number').eq('class_id',a.class_id).limit(2000)
     ]);
-    if(merr)throw merr;
+    if(merr)throw merr;if(rosterResult.error)throw rosterResult.error;
+    const rosterById=new Map((rosterResult.data||[]).filter(r=>r.linked_student_id).map(r=>[r.linked_student_id,r]));
     const allIds=[...new Set((members||[]).map(x=>x.student_id))];
     const ids=a.audience_type==='class'?allIds:
       allIds.filter(id=>(targetsByAssignment.get(a.id)||[]).includes(id));
@@ -404,10 +406,14 @@ document.addEventListener('DOMContentLoaded', () => {
         ? rows.filter(r=>r.duration_seconds!=null).sort((x,y)=>x.duration_seconds-y.duration_seconds)[0]
         : rows.filter(r=>completionValue(r)!=null).sort((x,y)=>Number(completionValue(y))-Number(completionValue(x)))[0];
       const pass=rows.some(x=>a.mode==='picflash'?(x.duration_seconds!=null&&x.duration_seconds<=a.pass_seconds):(completionValue(x)!=null&&Number(completionValue(x))>=a.pass_percent));
-      return {student_id:id,name:nameById.get(id)||id,attempts:rows.length,
+      const entry=rosterById.get(id);
+      return {student_id:id,studentNumber:entry?.student_number,name:(entry?.student_number?entry.student_number+' · ':'')+(entry?.display_name||nameById.get(id)||id),attempts:rows.length,
         best:best?(a.mode==='picflash'?Number(best.duration_seconds):Number(completionValue(best))):null,
         words:a.mode==='picflash'||!rows.some(r=>r.word_count!=null)?null:rows.reduce((n,r)=>n+Math.max(0,Number(r.word_count)||0),0),wpm:a.mode==='picflash'?null:(best?.wpm??null),pass};
     });
+const numberOrder=v=>{const s=String(v??'').normalize('NFKC').trim();return /^\d+$/.test(s)&&Number(s)>0?Number(s):Infinity;};
+const compareRoster=(x,y)=>{const a=numberOrder(x.studentNumber),b=numberOrder(y.studentNumber);return (a===b?0:a<b?-1:1)||x.name.localeCompare(y.name,'ja',{numeric:true})||String(x.id??x.student_id).localeCompare(String(y.id??y.student_id));};
+    currentGradeRows.sort(compareRoster);
     const tbody=el('pslGradesBody');tbody.replaceChildren();
     const header=tbody.closest('table').querySelector('thead tr');
     header.replaceChildren(...(a.mode==='snapshot'?['生徒','最高達成率 (%)']:['生徒','練習回数','最高達成率 / 最速タイム','累計発話単語数','WPM','合格']).map(label=>{const cell=document.createElement('th');cell.textContent=label;return cell;}));
