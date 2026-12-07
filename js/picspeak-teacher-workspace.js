@@ -28,6 +28,11 @@ const css = `
 .psw-table th{text-align:left;background:#133b36;color:white;font-size:12px;padding:11px 10px;white-space:nowrap}
 .psw-table td{padding:10px;border-top:1px solid #e6edf2;vertical-align:middle}
 .psw-table tbody tr:nth-child(even){background:#f7fafc}
+.psw-table th,.psw-table td,.psw-table .psw-tag,.psw-table .psw-btn{font-size:var(--psw-font,13px)!important}
+.psw-table.psw-matrix th:not(:first-child){min-width:125px;white-space:normal}
+.psw-table.psw-matrix td:not(:first-child){text-align:center;white-space:nowrap}
+.psw-table.psw-matrix th:first-child,.psw-table.psw-matrix td:first-child{position:sticky;left:0;z-index:1;min-width:180px}
+.psw-table.psw-matrix td:first-child{background:#fff}
 .psw-status{color:#64748b;font-size:12px;min-height:20px;margin-top:10px}
 .psw-tag{display:inline-block;padding:3px 9px;border-radius:20px;background:#e9eef4;color:#4a6074;font-size:11px;font-weight:700}
 .psw-tag.ok{background:#dcfce7;color:#166534}
@@ -126,7 +131,7 @@ function initGradebookTabs(){
     <h2>PicSpeak 成績管理</h2>
     <p class="psw-desc">到達率（%）・練習回数・累計発話単語数を中心に確認します。WPMは最高達成率を出した回の値です。<br>※画像描写の達成率はアプリ算出の未検証値です。Copeak音読の成績とは合算しません。</p>
     <div class="psw-control-row">
-      <label>クラス <select id="pswClass"><option value="">クラスを読み込み中…</option></select></label>
+      <label>表示形式 <select id="pswView"><option value="detail">課題別詳細</option><option value="matrix">複数課題一覧</option></select></label><label style="min-width:130px;flex:0">文字サイズ <select id="pswFont"><option value="11">小</option><option value="13">標準</option><option value="16">大</option><option value="19">特大</option></select></label>
       <label>PicSpeak課題 <select id="pswAssignment"><option value="">クラスを選択してください</option></select></label>
       <button id="pswReload" type="button">↻ 更新</button>
       <button id="pswCsv" type="button" disabled>CSV出力</button>
@@ -148,7 +153,14 @@ function initGradebookTabs(){
   tabs.select('reading');
 
   const $=id=>panel.querySelector('#'+id);
-  const selectClass=$('pswClass');
+  const view=$('pswView'),font=$('pswFont');
+  let classId='',matrixRows=[],matrixAssignments=[];
+  const table=panel.querySelector('.psw-table'),head=table.querySelector('thead tr');
+  const detailHeaders=[...head.children].map(x=>x.textContent);
+  const setHeaders=labels=>head.replaceChildren(...labels.map(label=>{const th=document.createElement('th');th.textContent=label;return th;}));
+  try{font.value=localStorage.getItem('psw_grade_font')||'13';}catch{}
+  if(!font.value)font.value='13';panel.style.setProperty('--psw-font',font.value+'px');
+  font.addEventListener('change',()=>{panel.style.setProperty('--psw-font',font.value+'px');try{localStorage.setItem('psw_grade_font',font.value);}catch{}});
   const selectAssignment=$('pswAssignment');
   const status=$('pswStatus');
   const body=$('pswGradeBody');
@@ -164,27 +176,23 @@ function initGradebookTabs(){
       throw Error('接続先が予期したClassroom Supabaseと異なります。');
     const c=getClient('teacher');if(!c)throw Error('先生としてログインしてください。');return c;
   }
-  function busy(isBusy){loading=isBusy;reload.disabled=isBusy;selectClass.disabled=isBusy;selectAssignment.disabled=isBusy;}
+  function busy(isBusy){loading=isBusy;reload.disabled=isBusy;view.disabled=isBusy;selectAssignment.disabled=isBusy;}
   function problem(e){status.textContent='読込エラー: '+(e?.message||String(e));status.classList.add('psw-error');}
   function note(message){status.textContent=message;status.classList.remove('psw-error');}
   function option(text,value){const x=document.createElement('option');x.textContent=text;x.value=value;return x;}
-  function fallback(text){body.replaceChildren();const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=7;td.textContent=text;tr.append(td);body.append(tr);}
+  function fallback(text){body.replaceChildren();const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=head.children.length;td.textContent=text;tr.append(td);body.append(tr);}
   function kpi(label,value){const block=document.createElement('div');block.className='psw-kpi';const v=document.createElement('strong'),l=document.createElement('small');v.textContent=String(value);l.textContent=label;block.append(v,l);stats.append(block);}
 
   async function loadClasses(){
     if(loading)return;
-    busy(true);note('クラスを読み込んでいます…');
+    busy(true);csv.disabled=true;classId='';note('クラスを読み込んでいます…');
     try{
-      const {data,error}=await client().from('classes').select('id,name,class_code').order('name').limit(250);
-      if(error)throw error;
-      const previously=selectClass.value;
-      selectClass.replaceChildren(option('クラスを選択',''));
-      for(const c of data||[])selectClass.append(option(`${c.name} (${c.class_code})`,c.id));
+      const data=await readAll(()=>client().from('classes').select('id,name,class_code').order('name').order('id'));
+      const requested=new URLSearchParams(location.search).get('class')||localStorage.getItem('copeak_teacher_class_id');
       const activeCode=document.getElementById('classCode')?.textContent?.trim();
-      const active=(data||[]).find(c=>c.id===previously)||(data||[]).find(c=>c.class_code===activeCode);
-      if(active)selectClass.value=active.id;
-      else if((data||[]).length===1)selectClass.value=data[0].id;
-      else selectClass.value='';
+      const active=(data||[]).find(c=>c.id===requested)||(data||[]).find(c=>c.class_code===activeCode)||((data||[]).length===1?data[0]:null);
+      if(!active)throw Error('上部のクラスを選択してください。');
+      classId=active.id;
     }catch(e){problem(e);return;}finally{busy(false);}
     await loadAssignments();
   }
@@ -193,23 +201,22 @@ function initGradebookTabs(){
     busy(true);csv.disabled=true;fallback('課題を読み込んでいます…');
     try{
       assignments=[];
-      const classId=selectClass.value;
+      
       if(classId){
-        const {data,error}=await client().from('picspeak_assignments')
+        assignments=await readAll(()=>client().from('picspeak_assignments')
           .select('id,title,mode,class_id,audience_type,pass_percent,pass_seconds,pass_correct,pass_reading_percent,pass_picture_percent,pass_qa_rating,is_published,created_at')
-          .eq('class_id',classId).order('created_at',{ascending:false}).limit(250);
-        if(error)throw error;
-        assignments=data||[];
+          .eq('class_id',classId).order('created_at',{ascending:false}).order('id'));
       }
       const previous=selectAssignment.value;
       selectAssignment.replaceChildren(option('課題を選択',''));
       for(const a of assignments)selectAssignment.append(option(`${a.title} (${a.mode.toUpperCase()}${a.is_published?'':'・下書き'})`,a.id));
       selectAssignment.value=assignments.some(a=>a.id===previous)?previous:assignments[0]?.id||'';
     }catch(e){problem(e);return;}finally{busy(false);}
-    await loadGradebook();
+    await loadCurrent();
   }
   async function loadGradebook(){
     if(loading)return;
+    table.classList.remove('psw-matrix');setHeaders(detailHeaders);
     const a=assignments.find(a=>a.id===selectAssignment.value);
     selectedAssignment=a||null;
     tableRows=[];csv.disabled=true;stats.replaceChildren();
@@ -292,14 +299,61 @@ const compareRoster=(x,y)=>{const a=numberOrder(x.studentNumber),b=numberOrder(y
       body.append(row,expanded);
     }
   }
+  async function readAll(makeQuery){
+    const rows=[];for(let offset=0;;offset+=500){const {data,error}=await makeQuery().range(offset,offset+499);if(error)throw error;rows.push(...(data||[]));if((data||[]).length<500)return rows;}
+  }
+  function matrixValue(a,person){
+    if(!person)return '対象外';
+    return person.best?headline(a,person.best):'未実施';
+  }
+  async function loadMatrix(){
+    matrixRows=[];matrixAssignments=[];csv.disabled=true;stats.replaceChildren();
+    table.classList.add('psw-matrix');setHeaders(['生徒']);
+    if(!classId||!assignments.length){fallback('PicSpeak課題がありません。');return;}
+    busy(true);fallback('複数課題の成績を読み込んでいます…');
+    try{
+      const sb=client(),columns=assignments.filter(a=>a.is_published);
+      if(!columns.length){fallback('公開済み課題がありません。');note('');return;}
+      const [members,rosterRows]=await Promise.all([
+        readAll(()=>sb.from('class_members').select('student_id').eq('class_id',classId).order('student_id')),
+        readAll(()=>sb.from('class_roster').select('linked_student_id,display_name,student_number').eq('class_id',classId).order('id'))
+      ]);
+      const ids=unique(members.map(x=>x.student_id)),byId=new Map(rosterRows.filter(r=>r.linked_student_id).map(r=>[r.linked_student_id,r]));
+      const names=new Map();const missing=ids.filter(id=>!byId.has(id));
+      for(let i=0;i<missing.length;i+=100){const {data,error}=await sb.from('profiles').select('id,display_name').in('id',missing.slice(i,i+100));if(error)throw error;for(const p of data||[])names.set(p.id,p.display_name);}
+      const rows=ids.map(id=>{const r=byId.get(id);return {id,studentNumber:r?.student_number,name:(r?.student_number?r.student_number+' · ':'')+(r?.display_name||names.get(id)||'登録済み生徒'),cells:new Map()};});
+      const numberOrder=v=>{const s=String(v??'').normalize('NFKC').trim();return /^\d+$/.test(s)&&Number(s)>0?Number(s):Infinity;};
+      rows.sort((x,y)=>{const a=numberOrder(x.studentNumber),b=numberOrder(y.studentNumber);return (a===b?0:a<b?-1:1)||x.name.localeCompare(y.name,'ja',{numeric:true})||x.id.localeCompare(y.id);});
+      for(let i=0;i<columns.length;i+=5){
+        await Promise.all(columns.slice(i,i+5).map(async a=>{
+          const [records,targets]=await Promise.all([
+            readAll(()=>sb.from('picspeak_attempts').select('student_id,completion_percent,score_percent,word_count,wpm,duration_seconds,metrics,recorded_at').eq('assignment_id',a.id).order('recorded_at',{ascending:false}).order('id')),
+            a.audience_type==='class'?Promise.resolve([]):readAll(()=>sb.from('picspeak_assignment_targets').select('student_id').eq('assignment_id',a.id).order('student_id'))
+          ]);
+          const designated=new Set(targets.map(t=>t.student_id)),grouped=new Map();
+          for(const rec of records){if(!grouped.has(rec.student_id))grouped.set(rec.student_id,[]);grouped.get(rec.student_id).push(rec);}
+          for(const row of rows)if(a.audience_type==='class'||designated.has(row.id)){const history=grouped.get(row.id)||[];row.cells.set(a.id,{best:bestAttempt(a,history),passed:passByHistory(a,history)});}
+        }));
+      }
+      matrixRows=rows;matrixAssignments=columns;
+      setHeaders(['生徒',...columns.map(a=>a.title+' ('+(a.mode==='picflash'?'秒':'%')+')')]);
+      body.replaceChildren();
+      for(const person of rows){const tr=document.createElement('tr');for(const value of [person.name,...columns.map(a=>matrixValue(a,person.cells.get(a.id)))]){const td=document.createElement('td');td.textContent=value;tr.append(td);}body.append(tr);}
+      if(!rows.length)fallback('登録済み生徒がいません。');
+      kpi('生徒数',rows.length+'名');kpi('公開済み課題',columns.length+'件');
+      note('最高記録のみ表示。未実施・対象外を区別しています。PIC FLASHは秒数です。');csv.disabled=!rows.length;
+    }catch(e){problem(e);fallback('成績を表示できませんでした。');}finally{busy(false);}
+  }
+  function loadCurrent(){selectAssignment.closest('label').style.display=view.value==='matrix'?'none':'';return view.value==='matrix'?loadMatrix():loadGradebook();}
   function download(){
+    if(view.value==='matrix'){if(!matrixRows.length)return;csvDownload([['生徒ID','氏名',...matrixAssignments.map(a=>a.title+' ('+(a.mode==='picflash'?'秒':'%')+')')],...matrixRows.map(r=>[r.id,r.name,...matrixAssignments.map(a=>matrixValue(a,r.cells.get(a.id)))])],'picspeak-gradebook-all-'+classId+'.csv');return;}
     if(!selectedAssignment||!tableRows.length)return;
     const a=selectedAssignment;
     const rows=[['生徒ID','氏名','練習回数',gradeLabel(a),'累計発話単語数(語)','最高記録時の単語数(語)','WPM','合格','内訳','合格条件'],
       ...tableRows.map(r=>[r.id,r.name,r.attempts,r.achievement??'',r.words??'',r.bestWords??'',r.wpm??'',r.passed?'合格':'未達成',breakdown(a,r.best),condition(a)])];
     csvDownload(rows,'picspeak-gradebook-'+a.id+'.csv');
   }
-  selectClass.addEventListener('change',()=>void loadAssignments());
+  view.addEventListener('change',()=>void loadCurrent());
   selectAssignment.addEventListener('change',()=>void loadGradebook());
   reload.addEventListener('click',()=>void loadClasses());
   csv.addEventListener('click',download);
