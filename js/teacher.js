@@ -1,4 +1,4 @@
-import { openWritingGallery } from './writing-gallery.mjs?v=20261207';
+import { openWritingGallery } from './writing-gallery.mjs?v=20261207-compact';
 import { reviewDeliveryUrl } from './launch-safety.js';
 import { buildTeacherPracticeUrl } from './teacher-reading-practice.mjs?v=20261117-focus';
 import './scoring-exclusions.js';
@@ -985,6 +985,7 @@ function ensureGradebookControls() {
       'beforebegin',
       controls
     );
+    if (galleryButton) controls.querySelector('.gradebook-audience-tabs').append(galleryButton);
 
 
     for (const [id, mode] of [['gradebookClassTab', 'class'], ['gradebookIndividualTab', 'targeted']]) {

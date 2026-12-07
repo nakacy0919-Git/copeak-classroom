@@ -2,11 +2,16 @@ import {renderParagraphs,wordCount,splitParagraphs} from './writing-paragraphs.m
 let activeDialog;
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
 const button=(text,fn,cls='btn btn-light')=>{const b=el('button',cls,text);b.type='button';b.onclick=fn;return b;};
+const glyphs={
+ close:'<path d="m6 6 12 12M18 6 6 18"/>',grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',expand:'<path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/>',check:'<path d="m5 12 4 4L19 6"/>',plus:'<path d="M12 5v14M5 12h14"/>',compare:'<rect x="3" y="4" width="8" height="16" rx="2"/><rect x="13" y="4" width="8" height="16" rx="2"/>',reset:'<path d="M3 12a9 9 0 1 1 3 6m-3-6V5m0 7h7"/>',copy:'<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>',left:'<path d="m15 18-6-6 6-6"/>',right:'<path d="m9 18 6-6-6-6"/>',palette:'<path d="M12 3a9 9 0 1 0 0 18h2a2 2 0 0 0 0-4h-1a2 2 0 0 1 0-4h4a4 4 0 0 0 4-4c-1-4-5-6-9-6Z"/><path d="M7 10h.01M11 7h.01M16 8h.01"/>',eye:'<path d="M3 12s3-6 9-6 9 6 9 6-3 6-9 6-9-6-9-6Z"/><circle cx="12" cy="12" r="2.5"/>'};
+const svg=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+glyphs[k]+'</svg>';
+function iconButton(key,label,fn,extra=''){const b=button('',fn,'wg-icon-button '+extra);b.innerHTML=svg(key);b.setAttribute('aria-label',label);b.dataset.tip=label;return b;}
 export function openWritingGallery({assignments,className,rosterFor,fetchTexts}) {
   if(activeDialog?.open){activeDialog.focus();return;}
   const previousFocus=document.activeElement;
   const d=el('dialog','wg-dialog');activeDialog=d;d.setAttribute('aria-label','Writing Gallery');
-  d.innerHTML='<div class="wg-shell"><header class="wg-header"><div><small>COPEAK CLASSROOM · WRITING</small><h2>Writing Gallery</h2><p data-class></p></div><button type="button" class="btn btn-light" data-close>閉じる ×</button></header><div class="wg-controls"><label>課題 <select data-assignment class="input"></select></label><label>表示 <select data-filter class="input"><option value="all">全員</option><option value="done">登録済み</option><option value="pending">未登録</option></select></label><label>列数 <select data-cols class="input"><option>2</option><option>3</option><option selected>4</option><option>5</option></select></label><label>文字サイズ <input type="range" data-font min="12" max="26" value="15"><span data-size>15px</span></label><label class="wg-check"><input type="checkbox" data-color checked> 段落色分け</label><label class="wg-check"><input type="checkbox" data-anon> 投影用・匿名</label></div><div class="wg-bar"><span data-status role="status"></span><div data-actions></div></div><main class="wg-content" data-content></main></div>';
+  d.innerHTML='<div class="wg-shell"><div class="wg-top"><header class="wg-header"><div class="wg-brand">'+svg('grid')+'<h2>Writing Gallery</h2><span class="wg-class" data-class></span></div><button type="button" class="wg-icon-button" data-close data-tip="閉じる" aria-label="閉じる">'+svg('close')+'</button></header><div class="wg-controls"><label class="wg-field">課題 <select data-assignment class="input"></select></label><label class="wg-field">表示 <select data-filter class="input"><option value="all">全員</option><option value="done">登録済み</option><option value="pending">未登録</option></select></label><label class="wg-field" data-tip="一覧の列数">'+svg('grid')+'<select data-cols class="input" aria-label="列数"><option>2</option><option>3</option><option selected>4</option><option>5</option></select></label><label class="wg-field wg-font" data-tip="英文の文字サイズ"><span>Aa</span><input type="range" data-font min="12" max="26" value="15" aria-label="文字サイズ"><span data-size>15px</span></label><label class="wg-toggle" data-tip="段落の色分け"><input type="checkbox" data-color checked aria-label="段落色分け">'+svg('palette')+'</label><label class="wg-toggle" data-tip="投影用の匿名表示"><input type="checkbox" data-anon aria-label="投影用・匿名">'+svg('eye')+'</label><span class="wg-status" data-status role="status"></span><div class="wg-actions" data-actions></div></div></div><main class="wg-content" data-content></main></div>';
+
   const q=s=>d.querySelector(s),content=q('[data-content]'),select=q('[data-assignment]'),actions=q('[data-actions]'),status=q('[data-status]');
   q('[data-class]').textContent=className;
   const eligible=assignments.filter(a=>a.student_input_enabled);
@@ -22,29 +27,29 @@ export function openWritingGallery({assignments,className,rosterFor,fetchTexts})
     if(!r.text){article.append(el('div','wg-empty','英文はまだ登録されていません'));return article;}
     const body=el('div','wg-passage');renderParagraphs(body,r.text,{color:q('[data-color]').checked,labels:large});article.append(body);
     const foot=el('div','wg-card-actions');
-    if(!large){foot.append(button('拡大',()=>{mode='single';focusId=r.key;draw();}),button(selection.has(r.key)?'✓ 選択中':'比較に追加',()=>toggle(r)));foot.lastChild.disabled=selection.size>=4&&!selection.has(r.key);}
-    else{const copy=button('英文をコピー',async()=>{try{await navigator.clipboard.writeText(r.text);copy.textContent='コピーしました';}catch{copy.textContent='コピーできませんでした';}});foot.append(copy);}
+    if(!large){foot.append(iconButton('expand','英文を拡大',()=>{mode='single';focusId=r.key;draw();}),iconButton(selection.has(r.key)?'check':'plus',selection.has(r.key)?'比較から除外':'比較に追加',()=>toggle(r),selection.has(r.key)?'is-active':''));foot.lastChild.setAttribute('aria-pressed',String(selection.has(r.key)));foot.lastChild.disabled=selection.size>=4&&!selection.has(r.key);}
+    else{const copy=iconButton('copy','英文をコピー',async()=>{try{await navigator.clipboard.writeText(r.text);copy.dataset.tip='コピーしました';}catch{copy.dataset.tip='コピーできませんでした';}});foot.append(copy);}
     article.append(foot);return article;
   }
   function draw(){
     actions.replaceChildren();content.replaceChildren();content.style.setProperty('--wg-font',q('[data-font]').value+'px');q('[data-size]').textContent=q('[data-font]').value+'px';
     status.textContent=entries.filter(r=>r.text).length+' / '+entries.length+' 名登録 · '+selection.size+' 件選択';
     if(mode==='gallery'){
-      const compare=button('選択した英文を比較 ('+selection.size+')',()=>{mode='compare';draw();},'btn btn-primary');compare.disabled=selection.size<2;
-      actions.append(compare,button('選択解除',()=>{selection.clear();draw();}));
+      const compare=iconButton('compare','選択した英文を比較（'+selection.size+'件）',()=>{mode='compare';draw();},'wg-primary');compare.append(el('span','',String(selection.size)));compare.disabled=selection.size<2;
+      actions.append(compare,iconButton('reset','選択解除',()=>{selection.clear();draw();}));
       const grid=el('div','wg-grid');grid.style.setProperty('--wg-cols',q('[data-cols]').value);
       visible().forEach(r=>grid.append(makeCard(r)));
       if(!visible().length)grid.append(el('p','wg-empty','該当する生徒はいません。'));
       content.append(grid);
     }else{
-      actions.append(button('← 全員一覧',returnGallery));
+      actions.append(iconButton('grid','全員一覧に戻る',returnGallery));
       const grid=el('div','wg-grid wg-comparison');
       const rows=mode==='single'?entries.filter(r=>r.key===focusId):entries.filter(r=>selection.has(r.key));
       grid.style.setProperty('--wg-cols',mode==='single'?1:rows.length===4?2:rows.length);
       if(mode==='single'){
         const registered=entries.filter(r=>r.text),current=registered.findIndex(r=>r.key===focusId);
-        const prev=button('← 前の生徒',()=>{focusId=registered[current-1].key;draw();});prev.disabled=current<=0;
-        const next=button('次の生徒 →',()=>{focusId=registered[current+1].key;draw();});next.disabled=current<0||current>=registered.length-1;actions.append(prev,next);
+        const prev=iconButton('left','前の生徒',()=>{focusId=registered[current-1].key;draw();});prev.disabled=current<=0;
+        const next=iconButton('right','次の生徒',()=>{focusId=registered[current+1].key;draw();});next.disabled=current<0||current>=registered.length-1;actions.append(prev,next);
       }
       rows.forEach(r=>grid.append(makeCard(r,true)));content.append(grid);
     }
