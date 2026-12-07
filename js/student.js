@@ -4247,22 +4247,28 @@ function openStudentInputDialog(assignment) {
   const paragraphPreview=document.createElement('div');paragraphPreview.className='wg-student-preview';paragraphPreview.hidden=true;input.after(paragraphPreview);
   const previewToggle=document.createElement('button');previewToggle.type='button';previewToggle.className='btn btn-light';previewToggle.textContent='段落プレビュー';input.before(previewToggle);
   previewToggle.onclick=()=>{paragraphPreview.hidden=!paragraphPreview.hidden;renderParagraphs(paragraphPreview,input.value);};
+  document.body.append(dialog);
+  const palette=window.CopeakFocus.mount('studentOwnText');
+  const key='copeak-student-focus-v1:'+ctx.user?.id+':'+assignment.id;
+  const getMarks=()=>window.CopeakFocus.get('studentOwnText',input.value.trim());
+  function restoreMarks(text){try{const saved=JSON.parse(localStorage.getItem(key)||'null');if(saved?.text===text)window.CopeakFocus.restore('studentOwnText',saved.ranges);else window.CopeakFocus.restore('studentOwnText',[]);}catch{window.CopeakFocus.restore('studentOwnText',[]);}}
   let confirmed=false, ready=false, busy=false;
   const update=()=>{const text=input.value.trim();dialog.querySelector('[data-count]').textContent=wordCount(text)+' words';start.disabled=!ready||busy||!text;if(!paragraphPreview.hidden)renderParagraphs(paragraphPreview,text);};
-  function accept(text){input.value=text;input.readOnly=true;input.hidden=true;paragraphPreview.hidden=false;previewToggle.hidden=true;confirmed=true;start.textContent='音読を始める →';dialog.querySelector('[data-hint]').textContent='登録済みの英文です。同じ文章で繰り返し練習できます。';status.textContent='英文確定済み';update();}
+  function accept(text){input.value=text;input.readOnly=true;input.hidden=true;paragraphPreview.hidden=true;previewToggle.hidden=true;restoreMarks(text);confirmed=true;start.textContent='音読を始める →';dialog.querySelector('[data-hint]').textContent='登録済みの英文です。同じ文章で繰り返し練習できます。';status.textContent='英文確定済み';update();}
   dialog.querySelector('[data-close]').onclick=()=>{if(!busy)dialog.close();};
   dialog.addEventListener('cancel',e=>{if(busy)e.preventDefault();});
   dialog.addEventListener('close',()=>{dialog.remove();personalInputDialog=null;},{once:true});
   input.addEventListener('input',update);
   start.onclick=async()=>{
-    if(confirmed){dialog.close();return openCopeak(assignment,input.value);}
+    if(confirmed){const ranges=getMarks();try{localStorage.setItem(key,JSON.stringify({text:input.value,ranges}));}catch{} dialog.close();return openCopeak(assignment,input.value,ranges);}
     const text=input.value.trim();
     if(!text)return;
-    const url=new URL(window.COPEAK_CONFIG.copeakBaseUrl);url.searchParams.set('eng',text);url.searchParams.set('title',assignment.title||'');
+    const url=new URL(window.COPEAK_CONFIG.copeakBaseUrl);url.searchParams.set('eng',text);url.searchParams.set('title',assignment.title||'');const ranges=getMarks();if(ranges.length)url.searchParams.set('focus',JSON.stringify(ranges));
     if(reviewDeliveryUrl(url,1200).tooLong){status.textContent='英文が長すぎます。先生に相談して短くしてください。';return;}
     if(!confirm('この英文を確定しますか？ 確定後は変更できません。'))return;
     try{
       busy=true;update();status.textContent='保存中…';
+      try{localStorage.setItem(key,JSON.stringify({text,ranges}));}catch{}
       if(ctx.demo){demoPersonalTexts.set(assignment.id,text);accept(text);}
       else{
         const sb=getClient('student');
@@ -4275,7 +4281,7 @@ function openStudentInputDialog(assignment) {
     }catch(error){status.textContent='保存できませんでした。再度お試しください。';console.warn('Personal text registration failed',error?.code);}
     finally{busy=false;update();}
   };
-  document.body.append(dialog);dialog.showModal();status.textContent='確認中…';
+  dialog.showModal();status.textContent='確認中…';
   (async()=>{try{
     let saved;
     if(ctx.demo)saved=demoPersonalTexts.get(assignment.id);
@@ -4285,7 +4291,7 @@ function openStudentInputDialog(assignment) {
 }
 
 async function openCopeak(
-  assignment, personalText = null
+  assignment, personalText = null, personalFocus = []
 ) {
 
   if (
@@ -4539,6 +4545,7 @@ async function openCopeak(
     lessonText
   );
 
+  if (assignment.student_input_enabled && personalFocus.length) url.searchParams.set('focus', JSON.stringify(window.CopeakFocus.clean(personalFocus,lessonText)));
   const scoreExclusions = assignment.student_input_enabled ? [] : globalThis.CopeakScoreExclusions.safeList(assignment.score_exclusions);
   if (scoreExclusions.length) {
     url.searchParams.set('score_exclusions', JSON.stringify(scoreExclusions));

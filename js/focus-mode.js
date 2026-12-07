@@ -107,11 +107,12 @@
       pos=b;
     }
     state.preview.append(document.createTextNode(state.text.slice(pos)));
-    state.preview.hidden = !state.ranges.length;
+    state.preview.hidden = state.input.id==='studentOwnText' ? !state.text : !state.ranges.length;
     state.status.textContent = state.ranges.length ? state.ranges.length + ' 箇所を強調中' : '英文の一部を選択して文字色・ハイライト・太字・下線を指定してください。';
   }
   function mount(id) {
-    if (editors.has(id)) return editors.get(id);
+    if (editors.has(id) && editors.get(id).input.isConnected) return editors.get(id);
+    editors.delete(id);
     const input = document.getElementById(id);
     if (!input) return null;
     const panel = document.createElement('details');
@@ -138,7 +139,7 @@
     const status = document.createElement('div');
     status.setAttribute('aria-live','polite');
     status.style.cssText = 'margin:5px 0;font-size:12px';
-    const state = {input,preview,status,text:input.value.trim(),ranges:[],selection:null};
+    const state = {input,preview,status,panel,text:input.value.trim(),ranges:[],selection:null};
     editors.set(id,state);
     function remember() {
       if (input.selectionEnd > input.selectionStart) state.selection = [input.selectionStart,input.selectionEnd,input.value];
@@ -147,10 +148,18 @@
     input.addEventListener('keyup',remember);
     input.addEventListener('pointerup',remember);
     input.addEventListener('input',()=>{ state.selection=null; sync(state); paintPreview(state); });
+    function rememberPreview() {
+      const sel=window.getSelection(); if(!sel || sel.isCollapsed || !preview.contains(sel.anchorNode) || !preview.contains(sel.focusNode))return;
+      const r=sel.getRangeAt(0), prefix=document.createRange();prefix.selectNodeContents(preview);prefix.setEnd(r.startContainer,r.startOffset);
+      const a=prefix.toString().length, leading=input.value.length-input.value.trimStart().length;
+      state.selection=[a+leading,a+leading+r.toString().length,input.value];
+    }
+    preview.addEventListener("pointerup",rememberPreview);
+    preview.addEventListener("keyup",rememberPreview);
     function choose(kind,value) {
       sync(state);
       const raw=input.value, leading=raw.length-raw.trimStart().length;
-      let selection = input.selectionEnd > input.selectionStart ? [input.selectionStart,input.selectionEnd,raw] : state.selection;
+      let selection = state.selection || (input.selectionEnd > input.selectionStart ? [input.selectionStart,input.selectionEnd,raw] : null);
       if (!selection || selection[2] !== raw) { status.textContent='先に英文の強調したい部分を選択してください。'; return; }
       let a=Math.max(0,selection[0]-leading), b=Math.min(state.text.length,selection[1]-leading);
       while (a<b && /\s/u.test(state.text[a])) a++;
@@ -172,7 +181,7 @@
       const el=document.createElement('button');
       el.type='button'; el.textContent=label;
       el.style.cssText='border:1px solid #cbd5e1;border-radius:6px;background:'+background+';color:'+(color||'#334155')+';padding:6px 10px;font-weight:700;cursor:pointer;min-height:44px';
-      el.addEventListener('pointerdown',()=>{if(document.activeElement===input)remember();});
+      el.addEventListener('pointerdown',()=>{if(document.activeElement===input)remember();else rememberPreview();});
       el.addEventListener('mousedown',event=>event.preventDefault());
       el.addEventListener('click',action); row.append(el);
     }
@@ -192,7 +201,8 @@
     panel.append(heading,content);
     panel.open = restorePanelOpen(id);
     panel.addEventListener('toggle', () => savePanelOpen(id, panel.open));
-    input.insertAdjacentElement('afterend',panel);
+    input.insertAdjacentElement(id==='studentOwnText'?'beforebegin':'afterend',panel);
+    if(id==='studentOwnText'){panel.open=true;label.textContent='My Reading Palette｜英文を彩る';preview.tabIndex=0;}
     paintPreview(state); return state;
   }
   function restore(id,value) {
@@ -253,7 +263,7 @@
 @media(forced-colors:active){.copeak-focus-highlight{outline:1px solid CanvasText}.copeak-focus-word{text-decoration:underline}.karaoke-active .pace-word.copeak-focus-highlight{-webkit-text-fill-color:CanvasText!important}}
 `;
   document.head.append(style);
-  window.CopeakFocus={clean,restore,get,fromUrl,withUrl,apply};
+  window.CopeakFocus={clean,restore,get,fromUrl,withUrl,apply,mount};
   function init(){mount('customEng');mount('assignmentText');}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
