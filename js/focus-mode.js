@@ -139,6 +139,7 @@
     const status = document.createElement('div');
     status.setAttribute('aria-live','polite');
     status.style.cssText = 'margin:5px 0;font-size:12px';
+    preview.className='copeak-focus-preview';status.className='copeak-focus-status';controls.className='copeak-focus-controls';
     const state = {input,preview,status,panel,text:input.value.trim(),ranges:[],selection:null};
     editors.set(id,state);
     function remember() {
@@ -171,15 +172,17 @@
       const next = replaceRange(state.ranges,a,b,kind,value);
       if (next.length>MAX) { status.textContent='強調は最大60箇所です。'; return; }
       state.ranges=next; paintPreview(state);
+      if(id==='studentOwnText')input.dispatchEvent(new CustomEvent('student-palette-applied'));
     }
     function group(label) {
       const row=document.createElement('div');row.style.cssText='display:flex;flex-wrap:wrap;align-items:center;gap:6px;width:100%';
-      row.setAttribute('role','group');row.setAttribute('aria-label',label);
+      row.className='copeak-focus-group';row.setAttribute('role','group');row.setAttribute('aria-label',label);
       const caption=document.createElement('span');caption.textContent=label;caption.style.cssText='font-weight:800;min-width:84px';row.append(caption);controls.append(row);return row;
     }
     function button(row,label,color,action,background='white') {
       const el=document.createElement('button');
       el.type='button'; el.textContent=label;
+      if(id==='studentOwnText'){el.title=label;el.setAttribute('aria-label',row.getAttribute('aria-label')+' '+label);const short=label.startsWith('● ')?'A':({'文字色解除':'×','背景色解除':'×','B 太字':'B','U 下線':'U','選択解除':'⌫','全解除':'全消去'}[label]||'');el.dataset.compact=short;}
       el.style.cssText='border:1px solid #cbd5e1;border-radius:6px;background:'+background+';color:'+(color||'#334155')+';padding:6px 10px;font-weight:700;cursor:pointer;min-height:44px';
       el.addEventListener('pointerdown',()=>{if(document.activeElement===input)remember();else rememberPreview();});
       el.addEventListener('mousedown',event=>event.preventDefault());
@@ -196,7 +199,7 @@
     button(formatRow,'U 下線',null,()=>choose('underline'));
     button(formatRow,'選択解除',null,()=>choose('clear'));
     button(formatRow,'全解除',null,()=>{state.ranges=[];state.selection=null;state.text=input.value.trim();paintPreview(state);});
-    const tip=document.createElement('p');tip.textContent='色だけではなく、太字・下線も組み合わせられます。太字・下線は同じ範囲を再選択して押すと解除できます。';tip.style.cssText='margin:3px 0;color:#475569;font-size:12px';controls.append(tip);
+    const tip=document.createElement('p');tip.textContent='色だけではなく、太字・下線も組み合わせられます。太字・下線は同じ範囲を再選択して押すと解除できます。';tip.className='copeak-focus-tip';tip.style.cssText='margin:3px 0;color:#475569;font-size:12px';controls.append(tip);
     content.append(controls,status,preview);
     panel.append(heading,content);
     panel.open = restorePanelOpen(id);

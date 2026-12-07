@@ -6,3 +6,46 @@
 .student-input-shell label{font-weight:700}.student-input-shell textarea{width:100%;min-height:200px;padding:14px;font:inherit;font-size:18px;line-height:1.7;border:1px solid #99bfb0;border-radius:10px;resize:vertical;color:#213830;background:#f6fbf8;box-sizing:border-box}
 .student-input-shell p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}.student-input-meta{font-size:13px;color:#08735a;flex-wrap:wrap}.student-input-shell footer .btn{width:100%;min-height:48px}
 @media(max-width:600px){.student-input-shell{padding:16px}.student-input-shell header h2{font-size:20px}.student-input-shell textarea{min-height:170px}}
+/* One passage surface and a compact toolbar on portrait phones. */
+.student-input-dialog [hidden]{display:none!important}
+.student-input-workspace{display:grid;gap:8px;min-width:0}
+.student-input-tabs{display:flex;gap:4px;background:#eef5f1;padding:3px;border-radius:9px}
+.student-input-tab{flex:1;min-width:0;border:0;border-radius:7px;background:transparent;color:#48665a;font:600 13px/1.2 system-ui;padding:9px 4px;cursor:pointer}
+.student-input-tab[aria-pressed=true]{background:#fff;color:#006b52;box-shadow:0 1px 4px #19392b18}
+.student-input-workspace[data-view=paragraph] textarea,.student-input-workspace[data-view=paragraph] .copeak-focus-preview{display:none}
+.student-input-workspace[data-view=color] textarea{display:none}
+.student-input-workspace .copeak-focus-preview{border:1px solid #cfe2d9;border-radius:10px!important;user-select:text;-webkit-user-select:text}
+@media(max-width:600px) and (orientation:portrait){
+ .student-input-dialog{width:calc(100% - 12px);height:min(690px,calc(100dvh - 12px));max-height:calc(100dvh - 12px);max-width:none;border-radius:14px;overflow:hidden}
+ .student-input-shell{height:100%;box-sizing:border-box;padding:10px 12px;display:flex;flex-direction:column;gap:6px;overflow:hidden}
+ .student-input-shell header{flex:none;gap:6px}.student-input-shell header small{font-size:11px}.student-input-shell header h2{font-size:17px;line-height:1.15;margin:2px 0}.student-input-shell header [data-close]{font-size:12px;padding:7px 10px;min-height:36px;white-space:nowrap;border-radius:8px}
+ .student-input-shell [data-instructions]{font-size:12px;line-height:1.35;max-height:3.8em;overflow:auto;flex:none}
+ .student-input-shell>label{font-size:12px;line-height:1.2}
+ .student-input-shell .copeak-focus-editor{margin:0!important;padding:5px 7px!important;border-radius:9px!important;flex:none}
+ .student-input-shell .copeak-focus-toggle{min-height:26px;font-size:12px;gap:5px}.student-input-shell .copeak-focus-toggle-symbol{width:20px;height:20px;font-size:14px}.student-input-shell .copeak-focus-toggle-hint{display:none}
+ .student-input-shell .copeak-focus-content{padding:0}
+ .student-input-shell .copeak-focus-controls{margin:3px 0!important;gap:3px!important}
+ .student-input-shell .copeak-focus-group{display:grid!important;grid-template-columns:42px repeat(6,minmax(0,1fr));gap:3px!important;align-items:center}
+ .student-input-shell .copeak-focus-group>span{min-width:0!important;font-size:10px;line-height:1.2}
+ .student-input-shell .copeak-focus-group button{min-width:0;min-height:34px!important;height:34px;padding:0!important;font-size:0!important;line-height:1!important;border-radius:7px!important;white-space:nowrap}
+ .student-input-shell .copeak-focus-group button:after{content:attr(data-compact);font-size:15px;font-weight:800}
+ .student-input-shell .copeak-focus-group button[data-compact="全消去"]:after{font-size:10px}
+ .student-input-shell .copeak-focus-group:nth-child(3){grid-template-columns:42px repeat(4,minmax(0,1fr))}
+ .student-input-shell .copeak-focus-group:nth-child(3) button:nth-child(3):after{text-decoration:underline}
+ .student-input-shell .copeak-focus-tip{display:none}
+ .student-input-shell .copeak-focus-status{margin:2px 0!important;font-size:10px!important;line-height:1.2;min-height:12px}
+ .student-input-workspace{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+ .student-input-workspace textarea,.student-input-workspace .copeak-focus-preview,.student-input-workspace .wg-student-preview{flex:1;min-height:0!important;height:100%;max-height:none!important;overflow:auto;resize:none;margin:0;padding:9px!important;font-size:16px!important;line-height:1.5!important;box-sizing:border-box}
+ .student-input-workspace[data-view=edit] .copeak-focus-preview,.student-input-workspace[data-view=color] .wg-student-preview{display:none}
+ .student-input-shell .student-input-meta{font-size:11px;line-height:1.2;gap:5px;flex:none}
+ .student-input-shell [data-hint]{font-size:10px;line-height:1.25;flex:none}
+ .student-input-shell footer{flex:none;margin:0;padding:0}.student-input-shell footer .btn{min-height:42px;font-size:15px;padding:8px;border-radius:9px}
+}
+@media(max-width:350px) and (orientation:portrait){.student-input-shell{padding:8px;gap:4px}.student-input-shell .copeak-focus-group{grid-template-columns:34px repeat(6,minmax(0,1fr))}.student-input-shell .copeak-focus-group:nth-child(3){grid-template-columns:34px repeat(4,minmax(0,1fr))}}
+.student-input-tab:disabled{opacity:.45;cursor:default}
+@media(max-width:600px) and (orientation:portrait) and (max-height:520px){
+ .student-input-shell{gap:4px;padding:7px 10px}
+ .student-input-shell [data-instructions]{max-height:1.4em}
+ .student-input-shell .copeak-focus-group button{min-height:28px!important;height:28px}
+ .student-input-shell [data-hint]{display:none}
+}

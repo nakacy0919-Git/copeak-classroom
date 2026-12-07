@@ -4249,12 +4249,32 @@ function openStudentInputDialog(assignment) {
   previewToggle.onclick=()=>{paragraphPreview.hidden=!paragraphPreview.hidden;renderParagraphs(paragraphPreview,input.value);};
   document.body.append(dialog);
   const palette=window.CopeakFocus.mount('studentOwnText');
+  const workspace=document.createElement('div');workspace.className='student-input-workspace';
+  input.before(workspace);workspace.append(input,palette.preview,paragraphPreview);
+  const tabs=document.createElement('div');tabs.className='student-input-tabs';
+  const editTab=document.createElement('button'), colorTab=document.createElement('button');
+  for(const [button,label] of [[editTab,'英文入力'],[colorTab,'装飾プレビュー'],[previewToggle,'段落']]){
+    button.type='button';button.textContent=label;button.className='student-input-tab';tabs.append(button);
+  }
+  palette.panel.before(tabs);
+  const compact=()=>matchMedia('(max-width:600px) and (orientation:portrait)').matches;
+  function setView(view){
+    workspace.dataset.view=view;
+    for(const [button,value] of [[editTab,'edit'],[colorTab,'color'],[previewToggle,'paragraph']])button.setAttribute('aria-pressed',String(view===value));
+    paragraphPreview.hidden=view!=='paragraph';
+    if(view==='paragraph')renderParagraphs(paragraphPreview,input.value);
+  }
+  editTab.onclick=()=>{if(!confirmed)setView('edit');};
+  colorTab.onclick=()=>setView('color');
+  previewToggle.onclick=()=>setView(workspace.dataset.view==='paragraph'?(confirmed?'color':'edit'):'paragraph');
+  input.addEventListener('student-palette-applied',()=>{if(compact())setView('color');});
+  setView('edit');
   const key='copeak-student-focus-v1:'+ctx.user?.id+':'+assignment.id;
   const getMarks=()=>window.CopeakFocus.get('studentOwnText',input.value.trim());
   function restoreMarks(text){try{const saved=JSON.parse(localStorage.getItem(key)||'null');if(saved?.text===text)window.CopeakFocus.restore('studentOwnText',saved.ranges);else window.CopeakFocus.restore('studentOwnText',[]);}catch{window.CopeakFocus.restore('studentOwnText',[]);}}
   let confirmed=false, ready=false, busy=false;
-  const update=()=>{const text=input.value.trim();dialog.querySelector('[data-count]').textContent=wordCount(text)+' words';start.disabled=!ready||busy||!text;if(!paragraphPreview.hidden)renderParagraphs(paragraphPreview,text);};
-  function accept(text){input.value=text;input.readOnly=true;input.hidden=true;paragraphPreview.hidden=true;previewToggle.hidden=true;restoreMarks(text);confirmed=true;start.textContent='音読を始める →';dialog.querySelector('[data-hint]').textContent='登録済みの英文です。同じ文章で繰り返し練習できます。';status.textContent='英文確定済み';update();}
+  const update=()=>{const text=input.value.trim();dialog.querySelector('[data-count]').textContent=wordCount(text)+' words';start.disabled=!ready||busy||!text;colorTab.disabled=!text;previewToggle.disabled=!text;if(!paragraphPreview.hidden)renderParagraphs(paragraphPreview,text);};
+  function accept(text){input.value=text;input.readOnly=true;input.hidden=true;paragraphPreview.hidden=true;previewToggle.hidden=false;restoreMarks(text);confirmed=true;editTab.hidden=true;setView('color');start.textContent='音読を始める →';dialog.querySelector('[data-hint]').textContent='登録済みの英文です。同じ文章で繰り返し練習できます。';status.textContent='英文確定済み';update();}
   dialog.querySelector('[data-close]').onclick=()=>{if(!busy)dialog.close();};
   dialog.addEventListener('cancel',e=>{if(busy)e.preventDefault();});
   dialog.addEventListener('close',()=>{dialog.remove();personalInputDialog=null;},{once:true});
@@ -4286,7 +4306,7 @@ function openStudentInputDialog(assignment) {
     let saved;
     if(ctx.demo)saved=demoPersonalTexts.get(assignment.id);
     else{const result=await getClient('student').from('assignment_student_texts').select('lesson_text').eq('assignment_id',assignment.id).eq('student_id',ctx.user.id).maybeSingle();if(result.error)throw result.error;saved=result.data?.lesson_text;}
-    if(!dialog.open)return;ready=true;status.textContent='';if(saved)accept(saved);else input.focus();update();
+    if(!dialog.open)return;ready=true;status.textContent='';if(saved)accept(saved);else if(!compact())input.focus();update();
   }catch(error){status.textContent='登録状況を確認できません。閉じて再度開いてください。';}})();
 }
 
