@@ -117,6 +117,23 @@ document.addEventListener('DOMContentLoaded', () => {
   const modeEl=el('pslMode');
   MODES.forEach(([value,label])=>modeEl.add(new Option(label,value)));
   let pictureOptions=[];
+  let snapshotEntries=[];
+  const categoryEl=document.createElement('select');
+  categoryEl.id='pslSnapshotCategory';
+  const categoryWrap=document.createElement('label');
+  categoryWrap.append('教材カテゴリー ',categoryEl);
+  modeEl.closest('label').after(categoryWrap);
+  const categoryLabels={school:'学校',daily:'日常',action:'お出かけ・活動',trouble:'ハプニング',science:'科学',chart:'グラフ描写',process:'工程・プロセス',map:'比較図・地図',diagram:'仕組み・構造',other:'過去の教材'};
+  function refreshCategories(){
+    const prev=categoryEl.value;
+    categoryEl.replaceChildren(new Option('すべて（'+snapshotEntries.length+'枚）',''));
+    for(const [id,label] of Object.entries(categoryLabels)){
+      const count=snapshotEntries.filter(x=>x.category===id).length;
+      if(count)categoryEl.add(new Option(label+'（'+count+'枚）',id));
+    }
+    if(Array.from(categoryEl.options).some(o=>o.value===prev))categoryEl.value=prev;
+  }
+  refreshCategories();
   let editing=null, opened=false, busy=false, currentGradeRows=[], activeGrade=null;
   let drafts=[];
   let targetsByAssignment=new Map();
@@ -212,7 +229,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const applyMode=()=>{
     rememberSnapshotOptions();
     const mode=modeEl.value;
-    const options=mode==='snapshot'?pictureOptions
+    categoryWrap.hidden=mode!=='snapshot';
+    categoryEl.disabled=mode!=='snapshot';
+    const allowed=new Set(snapshotEntries.filter(x=>!categoryEl.value||x.category===categoryEl.value).map(x=>String(x.id)));
+    const options=mode==='snapshot'?(categoryEl.value?pictureOptions.filter(([id])=>allowed.has(id)):pictureOptions)
       :mode==='story'?STORIES
       :mode==='picflash'?FLASH
       :MODE_LESSONS[mode];
@@ -238,6 +258,13 @@ document.addEventListener('DOMContentLoaded', () => {
     el('pslPassSeconds').disabled=mode!=='picflash';
   };
   modeEl.addEventListener('change',applyMode);
+  categoryEl.addEventListener('change',applyMode);
+  fields.theme.addEventListener('snapshot-catalog-loaded',event=>{
+    snapshotEntries=event.detail;
+    pictureOptions=snapshotOptionsNow();
+    refreshCategories();
+    applyMode();
+  });
   // Original catalog is filled asynchronously by the existing beta teacher module.
   const observer=new MutationObserver(()=>{
     // Native beta teacher can deliver the image catalog after page load. Keep it
@@ -288,7 +315,7 @@ document.addEventListener('DOMContentLoaded', () => {
     fields.duration.dataset.psmTimerMode='';
     editing={id:item.id,class_id:item.class_id,audience_type:item.audience_type||'targeted',
       student_ids:targetsByAssignment.get(item.id)||[],is_published:item.is_published};
-    modeEl.value=item.mode||'snapshot';applyMode();modeEl.dispatchEvent(new Event('change'));fields.duration.value=String(item.time_limit);
+    categoryEl.value='';modeEl.value=item.mode||'snapshot';applyMode();modeEl.dispatchEvent(new Event('change'));fields.duration.value=String(item.time_limit);
     if(!Array.from(fields.theme.options).some(o=>o.value===item.theme_id)) {status('教材が見つかりません。教材一覧の読込を確認してください。',true);return;}
     fields.title.value=item.title;fields.title.dataset.manuallyEdited='1';
     fields.theme.value=item.theme_id;fields.classId.value=item.class_id;
@@ -311,7 +338,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const clear=()=>{
     editing=null;fields.title.value='';fields.title.dataset.manuallyEdited='0';
     fields.duration.dataset.psmLegacyTime='';fields.duration.dataset.psmTimerMode='';
-    fields.published.checked=false;modeEl.value='snapshot';applyMode();modeEl.dispatchEvent(new Event('change'));
+    fields.published.checked=false;categoryEl.value='';modeEl.value='snapshot';applyMode();modeEl.dispatchEvent(new Event('change'));
     // applyMode dispatches a theme change, which can auto-fill the old title.
     // A fresh assignment must start with an empty title and no selected student.
     fields.title.value='';fields.title.dataset.manuallyEdited='0';

@@ -20,7 +20,7 @@
     #picSpeakBetaPanel.psv4-ready .psl-teacher-section>.psv-legacy-hidden{display:none!important}
     #picSpeakBetaPanel .psv4-shell{--ink:#173d34;--brand:#07836b;--line:#d9e8e2;--muted:#677e77;font:inherit;color:var(--ink);max-width:1180px;margin:auto}
     #picSpeakBetaPanel .psv4-shell *,#picSpeakBetaPanel .psv4-shell *::before,#picSpeakBetaPanel .psv4-shell *::after{box-sizing:border-box}
-    #picSpeakBetaPanel .psv4-shell [hidden]{display:none!important}
+    #picSpeakBetaPanel .psv4-shell [hidden],#picSpeakBetaPanel .psv4-shell .psv4-control[hidden]{display:none!important}
     #picSpeakBetaPanel .psv4-header{display:flex;align-items:center;gap:10px;margin:0 0 13px}
     #picSpeakBetaPanel .psv4-header h2{font-size:21px;line-height:1.3;font-weight:850;margin:0}
     #picSpeakBetaPanel .psv4-header p{font-size:12px;color:var(--muted);margin:3px 0 0}
@@ -82,7 +82,7 @@
     if (!panel || panel.classList.contains('psv4-ready')) return false;
     const section=panel.querySelector('.psl-teacher-section');
     if (!section || section.querySelector('.psv4-shell')) return false;
-    const controls=['picSpeakBetaAssignmentTitle','pslMode','picSpeakBetaTheme','picSpeakBetaLevel','picSpeakBetaDuration','pslPassPercent','pslPassSeconds','picSpeakBetaClass','pslAudience','pslStudentFilter','picSpeakBetaRelease','picSpeakBetaDue'];
+    const controls=['picSpeakBetaAssignmentTitle','pslMode','pslSnapshotCategory','picSpeakBetaTheme','picSpeakBetaLevel','picSpeakBetaDuration','pslPassPercent','pslPassSeconds','picSpeakBetaClass','pslAudience','pslStudentFilter','picSpeakBetaRelease','picSpeakBetaDue'];
     const other=['pslRecipientList','pslRecipientStatus','pslSave','pslNew','pslReload','pslMessage','pslList','pslGradebook'];
     if ([...controls,...other].some(id=>!$(id) || !panel.contains($(id)))) return false;
     // Cache live nodes before moving them into the detached new shell.
@@ -108,7 +108,7 @@
     const heading=node('header','psv4-header');const info=node('div');info.append(node('h2','','PicSpeak 課題の作成・管理'),node('p','','教材・学習条件・配布先・公開期間を設定します。'));heading.append(info);shell.append(heading);
     const name=node('div','psv4-fullfield');form(name,'picSpeakBetaAssignmentTitle');shell.append(name);
     const grid=node('div','psv4-grid');const left=node('div','psv4-column'),right=node('div','psv4-column');grid.append(left,right);shell.append(grid);
-    const lesson=card(left,1,'教材を選ぶ','練習モードと画像教材を指定');const lessonRow=node('div','psv4-controlrow');form(lessonRow,'pslMode');form(lessonRow,'picSpeakBetaTheme');lesson.append(lessonRow);
+    const lesson=card(left,1,'教材を選ぶ','練習モードと画像教材を指定');const lessonRow=node('div','psv4-controlrow');form(lessonRow,'pslMode');form(lessonRow,'pslSnapshotCategory');lesson.append(lessonRow);const themeRow=node('div');themeRow.style.marginTop='10px';form(themeRow,'picSpeakBetaTheme');lesson.append(themeRow);
     const preview=node('figure','psv4-preview');const previewImg=node('img');previewImg.alt='選択中のPicSpeak教材';previewImg.loading='eager';const placeholder=node('div','psv4-image-placeholder','教材を選択すると画像が表示されます');const flashPreview=node('div','psv4-flash-preview');flashPreview.hidden=true;preview.append(previewImg,placeholder,flashPreview);lesson.append(preview);
     const metrics=card(left,2,'学習条件','レベル・時間・合格ライン');const metricsRow=node('div','psv4-statsrow');['picSpeakBetaLevel','picSpeakBetaDuration','pslPassPercent','pslPassSeconds'].forEach(id=>form(metricsRow,id));metrics.append(metricsRow,node('p','psv4-conditions-help','画像描写は達成率（%）で合否を判定します。PIC FLASHはクリアタイム（秒）です。'));
     const delivery=card(right,3,'配布先','クラスと配布範囲を選択');const classWrap=node('div','psv4-class');form(classWrap,'picSpeakBetaClass');delivery.append(classWrap);

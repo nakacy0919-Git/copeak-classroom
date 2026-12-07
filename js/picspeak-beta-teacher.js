@@ -118,16 +118,7 @@
         throw Error('Invalid lesson catalog');
       }
 
-      const groups = [
-        {
-          name: '\u65b0\u6559\u6750',
-          data: entries.filter(x => x.category !== 'other')
-        },
-        {
-          name: '\u65e7\u6559\u6750',
-          data: entries.filter(x => x.category === 'other')
-        }
-      ];
+      const groups = [{name: 'SNAPSHOT', data: entries}];
 
       list.replaceChildren();
       byId = new Map();
@@ -156,6 +147,7 @@
       if (!byId.size) throw Error('No lessons');
 
       list.disabled = false;
+      list.dispatchEvent(new CustomEvent('snapshot-catalog-loaded', {detail: entries}));
       updatePreview();
 
     } catch (error) {
