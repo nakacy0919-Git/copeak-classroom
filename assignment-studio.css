@@ -1,0 +1,41 @@
+#assignmentEditor:not(.hidden){position:fixed;inset:20px max(20px,calc((100vw - 1380px)/2));z-index:900;display:flex;flex-direction:column;margin:0;padding:0;background:#fff;border:1px solid #d6e4df;border-radius:20px;box-shadow:0 0 0 100vmax #112d28a6,0 24px 80px #122c2850;overflow:hidden;color:#16352e}
+body.studio-open{overflow:hidden}
+.studio-head{flex:none;padding:20px 28px 12px;border-bottom:1px solid #dce9e3;background:#fff}
+.studio-top,.studio-modes,.studio-steps{display:flex;align-items:center;gap:10px}
+.studio-top{justify-content:space-between}.studio-top h2{margin:0;font-size:clamp(20px,3vw,28px);color:#075e49}
+.studio-modes{margin:12px 0}.studio-modes button[aria-pressed=true]{background:#e0f5ec;color:#00674b;border-color:#008866}
+.studio-step{flex:1;min-width:0;border:0;border-bottom:4px solid #dfe9e5;background:transparent;padding:10px 3px;font-weight:700;color:#526e65;cursor:pointer}
+.studio-step[aria-current=step]{border-color:#008866;color:#00674b}.studio-step:disabled{opacity:.65;cursor:default}
+.studio-heading{font-size:15px;margin-top:12px;color:#46645b}.studio-error{color:#b91c1c;font-weight:700}
+#assignmentEditor .assignment-editor-layout{flex:1;overflow:auto;min-height:0;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;padding:20px 28px;margin:0;align-items:start}
+#assignmentEditor [data-studio-step]{display:none!important}
+#assignmentEditor[data-studio-current="0"] [data-studio-step="0"]:not(.hidden),#assignmentEditor[data-studio-current="1"] [data-studio-step="1"]:not(.hidden),#assignmentEditor[data-studio-current="2"] [data-studio-step="2"]:not(.hidden),#assignmentEditor[data-studio-current="3"] [data-studio-step="3"]:not(.hidden),#assignmentEditor[data-studio-current="4"] [data-studio-step="4"]:not(.hidden){display:revert!important}
+#assignmentEditor .assignment-editor-main,#assignmentEditor .assignment-editor-sidebar{gap:12px}
+#assignmentEditor #assignmentClassList,#assignmentEditor #assignmentTargetList{max-height:220px;overflow:auto}
+#assignmentEditor .assignment-editor-bottom{flex:none;background:#fff;padding:12px 28px;border-top:1px solid #dce9e3;margin:0}
+#assignmentEditor .editor-actions{margin:0!important;display:flex;gap:10px;flex-wrap:wrap}
+#assignmentEditor .editor-actions button[hidden]{display:none!important}
+#assignmentEditor #publishAssignment,#assignmentEditor .editor-actions button:last-child{margin-left:auto}
+#assignmentEditor #assignmentMsg{overflow-wrap:anywhere}
+#assignmentEditor[data-studio-current="4"] .assignment-editor-layout{display:flex;flex-direction:column}
+#assignmentEditor[data-studio-current="4"] .assignment-editor-main{width:100%}
+#assignmentEditor[data-studio-current="4"] .assignment-editor-sidebar{display:none}
+#assignmentEditor .studio-preview{width:100%;display:grid!important;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px}
+#assignmentEditor:not([data-studio-current="4"]) .studio-preview{display:none!important}
+.studio-passage,.studio-summary{padding:20px;border:1px solid #dce9e3;border-radius:14px;background:#f7fbf9;min-width:0}
+.studio-body{white-space:pre-wrap;overflow-wrap:anywhere;font-size:17px;line-height:1.8}.studio-thumb{width:100px;aspect-ratio:16/9;object-fit:cover;border-radius:7px;float:right;margin:0 0 10px 10px}
+.studio-summary-row{display:grid;grid-template-columns:100px minmax(0,1fr);gap:8px;padding:8px 0;border-bottom:1px solid #dce9e3;overflow-wrap:anywhere;font-size:13px}
+.studio-library{border:1px solid #dce9e3;border-radius:12px;padding:12px}.studio-library summary,.studio-class-settings summary{cursor:pointer;font-weight:700;color:#08735a}
+.studio-library-results{display:grid;gap:6px;max-height:220px;overflow:auto;margin-top:8px}
+.studio-class-settings{margin:10px 0;padding:10px 14px;border:1px solid #dce9e3;border-radius:10px}.studio-class-settings .teacher-learning-notice-settings{margin:10px 0 0}
+@media(max-width:760px){#assignmentEditor:not(.hidden){inset:0;border-radius:0} .studio-head{padding:12px}.studio-step{font-size:11px}.studio-modes{margin:8px 0}#assignmentEditor .assignment-editor-layout{display:block;padding:14px}#assignmentEditor .assignment-editor-bottom{padding:10px 14px}#assignmentEditor .studio-preview{grid-template-columns:1fr}#assignmentEditor .assignment-editor-sidebar{margin-top:12px}}
+.studio-backdrop:not([hidden]){position:fixed;inset:0;background:#112d28a6;z-index:899}
+.studio-class-menu{position:relative;flex:none}.studio-class-menu summary{list-style:none;cursor:pointer}.studio-class-menu .class-manager-actions{position:absolute;right:0;top:calc(100% + 6px);z-index:45;background:white;border:1px solid #d6e4df;border-radius:12px;padding:10px;display:grid;gap:6px;min-width:180px;box-shadow:0 10px 24px #112d2820}
+#assignmentEditor:not(.hidden){box-shadow:0 24px 80px #122c2850;gap:0}
+#assignmentEditor .assignment-editor-main .assignment-textarea{min-height:120px}
+#assignmentEditor #assignmentText{min-height:200px}
+.studio-library-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px;border:1px solid #dce9e3;border-radius:9px;background:#fff}.studio-library-row>div{min-width:0;overflow-wrap:anywhere}.studio-library-row small{display:block;margin-top:3px}.studio-library-row button{flex:none}
+.studio-library>input,.studio-library>select{margin-top:8px}.studio-draft-status{font-size:12px;color:#08735a;min-width:0}.studio-modes{flex-wrap:wrap}.studio-modes button[hidden]{display:none}
+.studio-template{border:1px solid #dce9e3;border-radius:12px;padding:12px;background:#f7fbf9}.studio-template small{display:block;margin:6px 0}.studio-template-actions{display:flex;flex-wrap:wrap;gap:6px}
+#studioClassSettingsHost .studio-class-settings{margin:12px 0 0}
+@media(max-width:760px){.studio-library-row{align-items:flex-start;flex-direction:column}.studio-modes{gap:5px}.studio-modes .btn{font-size:12px;padding:7px}}

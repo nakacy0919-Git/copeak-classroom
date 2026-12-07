@@ -5503,22 +5503,8 @@ $('#assignmentPublished').checked =
     );
 
 
-  $('#assignmentEditor')
-    .scrollIntoView({
-      behavior: 'smooth',
-      block: 'start'
-    });
-
-
-  setTimeout(
-    () => {
-
-      $('#assignmentTitle')
-        .focus();
-
-    },
-    150
-  );
+  window.CopeakAssignmentStudio?.open({isEditing: Boolean(editingAssignmentId), assignments, draftKey: ctx?.user?.id && selectedClass?.id ? `copeak-studio:${ctx.user.id}:${selectedClass.id}` : null, duplicate: a => duplicateAssignment(a, {studio: true})});
+  setTimeout(() => $('#assignmentTitle')?.focus(), 150);
 }
 
 // ==========================================
@@ -7485,6 +7471,7 @@ if (imageFile) {
     render();
 
 
+    window.CopeakAssignmentStudio?.saved();
     closeAssignmentEditor();
 
 
@@ -7719,7 +7706,7 @@ async function toggleAssignmentPublish(
 // ==========================================
 
 async function duplicateAssignment(
-  assignment
+  assignment, {studio = false} = {}
 ) {
 
   const newWeek =
@@ -7741,7 +7728,7 @@ async function duplicateAssignment(
     );
 
 
-  const release =
+  const release = studio ? new Date() :
     addDays(
       new Date(
         assignment.release_at
@@ -7751,7 +7738,7 @@ async function duplicateAssignment(
     );
 
 
-  const due =
+  const due = studio ? addDays(release, 6) :
     addDays(
       new Date(
         assignment.due_at
@@ -7777,13 +7764,13 @@ async function duplicateAssignment(
           selectedClass.id,
 
         title:
-          `${assignment.title} (Copy)`,
+          studio ? assignment.title : `${assignment.title} (Copy)`,
 
         category:
           assignment.category,
 
         week_no: newWeek,
-gradebook_no: assignment.audience_type === 'targeted' ? null : nextClassNumber(assignments, selectedClass.id),
+gradebook_no: !studio && assignment.audience_type === 'targeted' ? null : nextClassNumber(assignments, selectedClass.id),
 release_at:
           release.toISOString(),
 
@@ -7798,11 +7785,18 @@ release_at:
           false,
 
         audience_type:
-          assignment.audience_type ===
+          !studio && assignment.audience_type ===
             'targeted'
             ? 'targeted'
             : 'class',
 
+        practice_mode: assignment.practice_mode || 'free',
+        mode_locked: assignment.mode_locked === true,
+        paced_target_wpm: assignment.paced_target_wpm ?? null,
+        vanish_level: assignment.vanish_level ?? null,
+        pass_enabled: assignment.pass_enabled ?? (assignment.pass_accuracy != null || assignment.pass_wpm != null),
+        pass_accuracy: assignment.pass_accuracy ?? null,
+        pass_wpm: assignment.pass_wpm ?? null,
         lesson_type:
           assignment.lesson_type ||
           'text',
@@ -7910,7 +7904,7 @@ release_at:
 
 
   // Register duplicate in the assignment_classes bridge.
-  const duplicateClassIds = assignment.audience_type === 'targeted'
+  const duplicateClassIds = studio || assignment.audience_type === 'targeted'
     ? [selectedClass.id]
     : [...new Set([selectedClass.id, ...(assignment.class_ids || [])])];
 
@@ -7926,7 +7920,7 @@ release_at:
   if (duplicateClassLinkError) throw duplicateClassLinkError;
 
   const duplicateTargetIds =
-    assignment.audience_type ===
+    !studio && assignment.audience_type ===
       'targeted'
       ? assignment.target_student_ids ||
         []
@@ -7934,7 +7928,7 @@ release_at:
 
 
   if (
-    assignment.audience_type ===
+    !studio && assignment.audience_type ===
       'targeted' &&
     duplicateTargetIds.length === 0
   ) {
@@ -7972,6 +7966,13 @@ release_at:
   );
 
   render();
+
+  if (studio) {
+    const created = assignments.find(item => item.id === duplicatedAssignment.id);
+    if (!created) throw new Error("複製した下書きを読み込めませんでした。課題一覧を確認してください。");
+    openAssignmentEditor(created);
+    return;
+  }
 
   const duplicateDisplayNumber =
     assignmentNumber(assignments.find(item => item.id === duplicatedAssignment.id)) || newWeek;

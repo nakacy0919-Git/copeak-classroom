@@ -1510,7 +1510,7 @@ function buildClassManager() {
       </div>
 
 
-      <div class="class-manager-actions">
+      <details class="studio-class-menu"><summary class="btn btn-light">⚙ クラス管理</summary><div class="class-manager-actions">
         ${isOwner ? `<button type="button" id="deleteClassButton" class="btn btn-light" style="color:#b91c1c">クラスを削除</button>` : ''}
 
         <button
@@ -1525,7 +1525,7 @@ function buildClassManager() {
           id="newClassButton"
           class="btn btn-primary">
 
-          ＋ New Class
+          ＋ 新しいクラス
 
         </button>
 
@@ -1535,15 +1535,16 @@ function buildClassManager() {
           id="teachersButton"
           class="btn btn-light">
 
-          Teachers
+          共同担当者
 
         </button>
 
-      </div>
+      </div></details>
 
     </div>
 
 
+    <div id="studioClassSettingsHost"></div>
     <div
       id="classTeacherPanel"
       class="class-teacher-panel hidden">
@@ -1615,6 +1616,9 @@ function buildClassManager() {
   );
 
 
+  const notice = document.querySelector('.studio-class-settings');
+  if (notice) $('#studioClassSettingsHost')?.append(notice);
+  window.CopeakAssignmentStudio?.mountClassSettings();
   renderClassPicker();
   if($('#deleteClassButton'))$('#deleteClassButton').onclick=deleteOwnedClass;
 
