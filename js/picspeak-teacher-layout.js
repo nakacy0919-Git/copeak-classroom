@@ -260,21 +260,12 @@
       if(!show)placeholder.textContent=path?'プレビュー画像を取得できません':'教材を選択してください';
     }
     previewImg.addEventListener('error',()=>{previewFailed=lastPreviewPath;syncPreview();});
-    // A saved draft may be published only through the ORIGINAL guarded list button.
-    // Saving the draft remains a separate, explicit action; never publish automatically.
-    let savedSnapshot=null;
-    const valueSignature=()=>JSON.stringify([get('picSpeakBetaAssignmentTitle').value,mode.value,theme.value,classSelect.value,audience.value,get('picSpeakBetaLevel').value,get('picSpeakBetaDuration').value,get('pslPassPercent').value,get('pslPassSeconds').value,get('picSpeakBetaRelease').value,get('picSpeakBetaDue').value,Array.from(recipients.querySelectorAll('input[type=checkbox]:checked')).map(el=>el.value).sort()]);
-    function matchingCard(){
-      const title=get('picSpeakBetaAssignmentTitle').value.trim();if(!title)return null;
-      const candidates=Array.from(get('pslList').querySelectorAll('.psl-card')).filter(card=>card.querySelector('strong')?.textContent?.trim()===title && (card.querySelector('.psl-muted')?.textContent||'').includes(theme.value));
-      return candidates.length===1?candidates[0]:null;
-    }
+    // Publish through the same validated save handler, using the exact returned ID.
     function syncPublish(){
-      const card=matchingCard(),pub=Array.from(card?.querySelectorAll('button')||[]).find(b=>b.textContent.trim()==='公開する');
-      const valid=Boolean(savedSnapshot && savedSnapshot===valueSignature() && pub);
-      publish.disabled=!valid;publish.title=valid?'配布先を確認して公開します':'公開前に「下書き保存」を押してください';
+      publish.disabled=get('pslSave').disabled||classSelect.disabled||theme.disabled||!classSelect.value||!theme.value;
+      publish.title=publish.disabled?'教材と配布先の読込をお待ちください':'配布先を確認して公開します';
     }
-    publish.addEventListener('click',()=>{const card=matchingCard();const pub=Array.from(card?.querySelectorAll('button')||[]).find(b=>b.textContent.trim()==='公開する');if(!publish.disabled && savedSnapshot===valueSignature() && pub){pub.click();}else{publish.disabled=true;}});
+    publish.addEventListener('click',()=>{if(!publish.disabled)panel.dispatchEvent(new Event('picspeak-publish-request'));});
     const saveButton=get('pslSave');
     function syncSaveLabel(){
       const text=(saveButton.textContent||'').trim();
@@ -283,21 +274,16 @@
     }
     new MutationObserver(syncSaveLabel).observe(saveButton,{childList:true,characterData:true,subtree:true});
     syncSaveLabel();
-    const msg=get('pslMessage');new MutationObserver(()=>{
-      const v=msg.textContent||'';
-      if(v.includes('課題と配布先を保存しました')){
-        savedSnapshot=valueSignature();
-        msg.textContent='下書きを保存しました。';
-      }else if(v.includes('編集中:') || v.includes('新規課題') || v.includes('エラー:') || v.includes('公開'))savedSnapshot=null;
-      syncPublish();
-    }).observe(msg,{childList:true,characterData:true,subtree:true});
+    new MutationObserver(syncPublish).observe(saveButton,{attributes:true,attributeFilter:['disabled']});
+    new MutationObserver(syncPublish).observe(classSelect,{attributes:true,attributeFilter:['disabled']});
+    new MutationObserver(syncPublish).observe(theme,{attributes:true,attributeFilter:['disabled']});
     const saved=get('pslList');new MutationObserver(syncPublish).observe(saved,{childList:true,subtree:false});
     for(const el of [mode,theme,get('picSpeakBetaLevel'),get('picSpeakBetaDuration'),get('picSpeakBetaAssignmentTitle'),classSelect,audience,get('pslPassPercent'),get('pslPassSeconds'),get('picSpeakBetaRelease'),get('picSpeakBetaDue')])el.addEventListener('change',()=>{syncPreview();syncMetrics();syncAudience();simplifyClasses();syncPublish();});
     get('picSpeakBetaAssignmentTitle').addEventListener('input',syncPublish);
     recipients.addEventListener('change',()=>{sortRecipients();syncPublish();});
     audience.addEventListener('change',syncAudience);
     new MutationObserver(()=>{sortRecipients();syncPublish();}).observe(recipients,{childList:true,subtree:false});
-    new MutationObserver(()=>{simplifyClasses();}).observe(classSelect,{childList:true});
+    new MutationObserver(()=>{simplifyClasses();syncPublish();}).observe(classSelect,{childList:true});
     new MutationObserver(()=>{shortenNewLessonLabels();syncPreview();syncPublish();}).observe(theme,{childList:true});
     const oldImage=get('picSpeakBetaImage');if(oldImage)new MutationObserver(syncPreview).observe(oldImage,{attributes:true,attributeFilter:['src']});
     sortRecipients();syncAudience();syncMetrics();simplifyClasses();syncPreview();syncPublish();
