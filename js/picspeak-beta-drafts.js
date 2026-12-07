@@ -429,7 +429,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const blob=new Blob([contents],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');
     a.href=url;a.download='picspeak-results-'+activeGrade.id+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
   };
-  el('pslSave').addEventListener('click',()=>void runBusy(async()=>{
+  const saveAssignment=async(publishNow=false)=>{
     const value=payload();
     if(editing&&value.class_id!==editing.class_id)throw Error('編集中は配布先クラスを変更できません。');
     if(value.audience_type==='targeted' && recipientClassId!==value.class_id)
@@ -441,10 +441,18 @@ document.addEventListener('DOMContentLoaded', () => {
       (value.audience_type==='targeted'&&sortedIds(selected)!==sortedIds(editing.student_ids||[])));
     if(editing?.is_published && changed)
       throw Error('公開中の配布先は変更できません。先に非公開に戻してください。');
+    if(publishNow){
+      if(new Date(value.due_at)<=new Date())throw Error('締切を未来に変更してください。');
+      if(editing?.is_published)throw Error('この課題はすでに公開されています。変更は保存ボタンを使用してください。');
+      const className=fields.classId.selectedOptions[0]?.textContent||'';
+      if(!confirm('次の課題を公開しますか？\n'+value.title+'\n配布先: '+className+' / '+(value.audience_type==='class'?'クラス全員':selected.length+'名')))return;
+    }
     const query=editing?client().from('picspeak_assignments').update(value).eq('id',editing.id)
       :client().from('picspeak_assignments').insert({...value,is_published:false});
     const {data,error}=await query.select('id').single();if(error)throw error;
-    if(!editing?.is_published){
+    const wasPublished=Boolean(editing?.is_published);
+    editing={id:data.id,class_id:value.class_id,audience_type:value.audience_type,student_ids:selected,is_published:wasPublished};
+    if(!wasPublished){
       const {error:recError}=await client().rpc('picspeak_set_assignment_recipients',{
         p_assignment_id:data.id,p_audience_type:value.audience_type,p_student_ids:selected
       });
@@ -453,8 +461,15 @@ document.addEventListener('DOMContentLoaded', () => {
     editing={id:data.id,class_id:value.class_id,audience_type:value.audience_type,
       student_ids:selected,is_published:Boolean(editing?.is_published)};
     el('pslSave').textContent='💾 変更を保存';
-    status('課題と配布先を保存しました。公開は課題一覧から操作できます。');await refresh();
-  }));
+    if(publishNow){
+      const {data:published,error:publishError}=await client().from('picspeak_assignments').update({is_published:true}).eq('id',data.id).eq('class_id',value.class_id).select('id').single();
+      if(publishError||published?.id!==data.id)throw Error('下書きは保存済みですが公開に失敗しました: '+(publishError?.message||'更新未確認'));
+      editing.is_published=true;clear();status('公開が完了しました。');await refresh();
+    }else{status('課題と配布先を保存しました。公開は課題一覧から操作できます。');await refresh();}
+  };
+  el('pslSave').addEventListener('click',()=>void runBusy(()=>saveAssignment(false)));
+  panel.addEventListener('picspeak-publish-request',()=>void runBusy(()=>saveAssignment(true)));
+
   el('pslNew').addEventListener('click',clear);
   el('pslReload').addEventListener('click',()=>void runBusy(refresh));
   el('pslExport').addEventListener('click',exportCSV);
