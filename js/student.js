@@ -1,3 +1,4 @@
+import { renderParagraphs, wordCount } from './writing-paragraphs.mjs?v=20261207';
 import { reportClassroomDiagnostic, flushClassroomDiagnostics } from './classroom-diagnostics.js';
 import './scoring-exclusions.js';
 import { reviewDeliveryUrl } from './launch-safety.js';
@@ -4243,9 +4244,12 @@ function openStudentInputDialog(assignment) {
   const input=dialog.querySelector('textarea'), start=dialog.querySelector('[data-start]'), status=dialog.querySelector('[data-status]');
   dialog.querySelector('h2').textContent=assignment.title;
   dialog.querySelector('[data-instructions]').textContent=assignment.student_input_instructions||'自分が書いた英文をコピーして、下の欄に貼り付けましょう。';
+  const paragraphPreview=document.createElement('div');paragraphPreview.className='wg-student-preview';paragraphPreview.hidden=true;input.after(paragraphPreview);
+  const previewToggle=document.createElement('button');previewToggle.type='button';previewToggle.className='btn btn-light';previewToggle.textContent='段落プレビュー';input.before(previewToggle);
+  previewToggle.onclick=()=>{paragraphPreview.hidden=!paragraphPreview.hidden;renderParagraphs(paragraphPreview,input.value);};
   let confirmed=false, ready=false, busy=false;
-  const update=()=>{const text=input.value.trim();dialog.querySelector('[data-count]').textContent=(text?text.split(/\s+/).length:0)+' words';start.disabled=!ready||busy||!text;};
-  function accept(text){input.value=text;input.readOnly=true;confirmed=true;start.textContent='音読を始める →';dialog.querySelector('[data-hint]').textContent='登録済みの英文です。同じ文章で繰り返し練習できます。';status.textContent='英文確定済み';update();}
+  const update=()=>{const text=input.value.trim();dialog.querySelector('[data-count]').textContent=wordCount(text)+' words';start.disabled=!ready||busy||!text;if(!paragraphPreview.hidden)renderParagraphs(paragraphPreview,text);};
+  function accept(text){input.value=text;input.readOnly=true;input.hidden=true;paragraphPreview.hidden=false;previewToggle.hidden=true;confirmed=true;start.textContent='音読を始める →';dialog.querySelector('[data-hint]').textContent='登録済みの英文です。同じ文章で繰り返し練習できます。';status.textContent='英文確定済み';update();}
   dialog.querySelector('[data-close]').onclick=()=>{if(!busy)dialog.close();};
   dialog.addEventListener('cancel',e=>{if(busy)e.preventDefault();});
   dialog.addEventListener('close',()=>{dialog.remove();personalInputDialog=null;},{once:true});
