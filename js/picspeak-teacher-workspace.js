@@ -224,11 +224,12 @@ function initGradebookTabs(){
           .eq('assignment_id',a.id).order('recorded_at',{ascending:false}).limit(5000),
         sb.from('class_roster').select('linked_student_id,display_name,student_number').eq('class_id',a.class_id).limit(2000)
       ]);
-      if(m.error)throw m.error;if(t.error)throw t.error;if(ar.error)throw ar.error;
+      if(m.error)throw m.error;if(t.error)throw t.error;if(ar.error)throw ar.error;if(rosterResult.error)throw rosterResult.error;
       attempts=ar.data||[];targets=t.data||[];roster=rosterResult.data||[];
       const membership=unique((m.data||[]).map(item=>item.student_id));
       const designated=new Set(targets.map(t=>t.student_id));
       const ids=a.audience_type==='class'?membership:membership.filter(id=>designated.has(id));
+      const numbers=new Map(roster.filter(r=>r.linked_student_id).map(r=>[r.linked_student_id,r.student_number]));
       const names=new Map(roster.filter(r=>r.linked_student_id).map(r=>[
         r.linked_student_id,(r.student_number?r.student_number+' · ':'')+(r.display_name||'生徒')
       ]));
@@ -244,12 +245,14 @@ function initGradebookTabs(){
         const history=byStudent.get(id)||[];
         const best=bestAttempt(a,history);
         const passed=passByHistory(a,history);
-        return {id,name:names.get(id)||'登録済み生徒',attempts:history.length,
+        return {id,studentNumber:numbers.get(id),name:names.get(id)||'登録済み生徒',attempts:history.length,
           achievement:metric(a,best),
           words:history.some(r=>r.word_count!=null)?history.reduce((total,r)=>total+Math.max(0,Number(r.word_count)||0),0):null,
           bestWords:best?.word_count??null,wpm:best?.wpm??null,passed,history,best};
       });
-      tableRows.sort((x,y)=>x.name.localeCompare(y.name,'ja'));
+      const numberOrder=v=>{const s=String(v??'').normalize('NFKC').trim();return /^\d+$/.test(s)&&Number(s)>0?Number(s):Infinity;};
+const compareRoster=(x,y)=>{const a=numberOrder(x.studentNumber),b=numberOrder(y.studentNumber);return (a===b?0:a<b?-1:1)||x.name.localeCompare(y.name,'ja',{numeric:true})||String(x.id??x.student_id).localeCompare(String(y.id??y.student_id));};
+      tableRows.sort(compareRoster);
       render(a);
       note(`表示：${tableRows.length}名／記録${attempts.length}件。合格条件: ${condition(a)}。スコアはアプリ生成の未検証値です。`+
         (attempts.length===5000?' ※提出データが上限に達しています。':''));
