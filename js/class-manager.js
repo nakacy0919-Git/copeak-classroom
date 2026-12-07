@@ -1037,15 +1037,16 @@ async function addTeacher() {
   const email =
     $('#shareTeacherEmail')
       .value
+      .replace(/[！-～]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xfee0))
       .trim();
 
 
-  if (!email) {
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
 
     await showInfoModal({
       badge: 'Check',
       badgeType: 'danger',
-      title: 'Teacher Emailを入力してください',
+      title: '正しいメールアドレスを入力してください',
       message:
         '追加する先生の登録済みメールアドレスを入力してください。'
     });
@@ -1083,6 +1084,12 @@ async function addTeacher() {
 
 
     if (error) {
+      if (error.message === 'Teacher account not found.') {
+        throw new Error('このメールアドレスの教師アカウントが見つかりません。相手の先生にCopeak Classroomの教師アカウントを作成・承認してもらい、ログイン時と同じメールアドレスを入力してください。生徒アカウントは追加できません。');
+      }
+      if (error.message === 'This teacher is already the class owner.') {
+        throw new Error('この先生はすでにクラスの主担当です。共同担当として追加する必要はありません。');
+      }
       throw error;
     }
 
@@ -1576,7 +1583,7 @@ function buildClassManager() {
                 id="shareTeacherEmail"
                 type="email"
                 class="input"
-                placeholder="teacher@example.com">
+                placeholder="teacher@example.com" autocomplete="email" aria-label="共同担当教員の登録済みメールアドレス">
 
               <button
                 id="addSharedTeacher"
@@ -1587,6 +1594,7 @@ function buildClassManager() {
               </button>
 
             </div>
+            <p class="small muted">追加できるのはCopeak Classroomに登録・承認済みの教師です。相手の先生のログイン用メールアドレスを入力してください。</p>
           `
 
           : `
