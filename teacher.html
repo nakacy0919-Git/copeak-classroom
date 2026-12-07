@@ -1713,9 +1713,10 @@
 
 
 <div class="field">
-  <label id="assignmentLessonTypeLabel" for="assignmentLessonType">Lesson Type</label>
+  <label id="assignmentLessonTypeLabel" for="assignmentLessonType">課題形式 / Lesson Type</label>
   <select id="assignmentLessonType" class="input assignment-lesson-type-select">
     <option value="text">Text / 通常テキスト</option>
+    <option value="student_input">生徒入力型課題</option>
     <option value="dialogue">Dialogue / 会話文</option>
     <option value="self_intro">Self-Introduction</option>
   </select>
@@ -1724,6 +1725,7 @@
   </p>
 </div>
 
+<div id="assignmentStudentInputEditor" class="field hidden"><label for="assignmentStudentInputInstructions">生徒への指示（任意）</label><textarea id="assignmentStudentInputInstructions" class="input" rows="4" placeholder="例：自分が書いたエッセイを貼り付け、音読しましょう。"></textarea><p class="small muted">生徒は自分の英文を貼り付け、初回に確定します。成績は共通課題として集計されます。</p></div>
 <div class="field" id="assignmentOcrImport">
 
   <label>
@@ -3558,10 +3560,10 @@
 
 
 
-<link rel="stylesheet" href="assignment-studio.css?v=20261207-phase23">
-<script defer src="js/assignment-studio.js?v=20261207-phase23"></script>
+<link rel="stylesheet" href="assignment-studio.css?v=20261207-student-input">
+<script defer src="js/assignment-studio.js?v=20261207-student-input"></script>
 <script src="js/config.js"></script>
-<script defer src="js/self-introduction-builder.js?v=20261119-preview-only"></script>
+<script defer src="js/self-introduction-builder.js?v=20261207-student-input"></script>
 <script src="js/focus-mode.js?v=20261119-collapse"></script>
 
 
@@ -3572,7 +3574,7 @@
 
   type="module"
 
-  src="js/teacher.js?v=20261207-phase23">
+  src="js/teacher.js?v=20261207-student-input">
 
 </script>
 
@@ -3594,7 +3596,7 @@
 
   type="module"
 
-  src="js/class-manager.js?v=20261207-phase23">
+  src="js/class-manager.js?v=20261207-student-input">
 
 </script>
 

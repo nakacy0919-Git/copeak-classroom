@@ -3326,7 +3326,7 @@ function renderAssignmentList(
 
                     ${escapeHtml(
                       assignment.title
-                    )}
+                    )} ${assignment.student_input_enabled ? '<span class="student-category-chip">生徒入力型</span>' : ''}
 
                   </div>
 
@@ -4231,8 +4231,57 @@ p {
 // OPEN COPEAK
 // ==========================================
 
+// A single class assignment, with a write-once private passage for each student.
+const demoPersonalTexts = new Map();
+let personalInputDialog = null;
+function openStudentInputDialog(assignment) {
+  if (personalInputDialog?.open) return;
+  const dialog = document.createElement('dialog');
+  personalInputDialog = dialog;
+  dialog.className = 'student-input-dialog';
+  dialog.innerHTML = '<div class="student-input-shell"><header><div><small>生徒入力型課題</small><h2></h2></div><button type="button" class="btn btn-light" data-close>閉じる ×</button></header><p data-instructions></p><label for="studentOwnText">自分の英文を貼り付けてください</label><textarea id="studentOwnText" rows="9" maxlength="4000" placeholder="ここに英文を貼り付けてください。"></textarea><div class="student-input-meta"><span data-count>0 words</span><span data-status role="status"></span></div><p class="small muted" data-hint>確定すると英文は変更できません。内容をよく確認してください。</p><footer><button class="btn btn-primary" data-start type="button" disabled>英文を確定する</button></footer></div>';
+  const input=dialog.querySelector('textarea'), start=dialog.querySelector('[data-start]'), status=dialog.querySelector('[data-status]');
+  dialog.querySelector('h2').textContent=assignment.title;
+  dialog.querySelector('[data-instructions]').textContent=assignment.student_input_instructions||'自分が書いた英文をコピーして、下の欄に貼り付けましょう。';
+  let confirmed=false, ready=false, busy=false;
+  const update=()=>{const text=input.value.trim();dialog.querySelector('[data-count]').textContent=(text?text.split(/\s+/).length:0)+' words';start.disabled=!ready||busy||!text;};
+  function accept(text){input.value=text;input.readOnly=true;confirmed=true;start.textContent='音読を始める →';dialog.querySelector('[data-hint]').textContent='登録済みの英文です。同じ文章で繰り返し練習できます。';status.textContent='英文確定済み';update();}
+  dialog.querySelector('[data-close]').onclick=()=>{if(!busy)dialog.close();};
+  dialog.addEventListener('cancel',e=>{if(busy)e.preventDefault();});
+  dialog.addEventListener('close',()=>{dialog.remove();personalInputDialog=null;},{once:true});
+  input.addEventListener('input',update);
+  start.onclick=async()=>{
+    if(confirmed){dialog.close();return openCopeak(assignment,input.value);}
+    const text=input.value.trim();
+    if(!text)return;
+    const url=new URL(window.COPEAK_CONFIG.copeakBaseUrl);url.searchParams.set('eng',text);url.searchParams.set('title',assignment.title||'');
+    if(reviewDeliveryUrl(url,1200).tooLong){status.textContent='英文が長すぎます。先生に相談して短くしてください。';return;}
+    if(!confirm('この英文を確定しますか？ 確定後は変更できません。'))return;
+    try{
+      busy=true;update();status.textContent='保存中…';
+      if(ctx.demo){demoPersonalTexts.set(assignment.id,text);accept(text);}
+      else{
+        const sb=getClient('student');
+        const {error}=await sb.from('assignment_student_texts').insert({assignment_id:assignment.id,student_id:ctx.user.id,lesson_text:text});
+        if(error&&error.code!=='23505')throw error;
+        const saved=await sb.from('assignment_student_texts').select('lesson_text').eq('assignment_id',assignment.id).eq('student_id',ctx.user.id).single();
+        if(saved.error)throw saved.error;
+        accept(saved.data.lesson_text);
+      }
+    }catch(error){status.textContent='保存できませんでした。再度お試しください。';console.warn('Personal text registration failed',error?.code);}
+    finally{busy=false;update();}
+  };
+  document.body.append(dialog);dialog.showModal();status.textContent='確認中…';
+  (async()=>{try{
+    let saved;
+    if(ctx.demo)saved=demoPersonalTexts.get(assignment.id);
+    else{const result=await getClient('student').from('assignment_student_texts').select('lesson_text').eq('assignment_id',assignment.id).eq('student_id',ctx.user.id).maybeSingle();if(result.error)throw result.error;saved=result.data?.lesson_text;}
+    if(!dialog.open)return;ready=true;status.textContent='';if(saved)accept(saved);else input.focus();update();
+  }catch(error){status.textContent='登録状況を確認できません。閉じて再度開いてください。';}})();
+}
+
 async function openCopeak(
-  assignment
+  assignment, personalText = null
 ) {
 
   if (
@@ -4303,9 +4352,10 @@ async function openCopeak(
   // LESSON TEXT
   // ========================================
 
+  if (assignment.student_input_enabled && personalText === null) return openStudentInputDialog(assignment);
   const lessonText =
     String(
-      assignment.lesson_text ||
+      (assignment.student_input_enabled ? personalText : assignment.lesson_text) ||
       ''
     )
       .trim();
@@ -4331,7 +4381,7 @@ async function openCopeak(
   // ========================================
 
   const base =
-    assignment.copeak_url ||
+    (!assignment.student_input_enabled && assignment.copeak_url) ||
     window.COPEAK_CONFIG
       .copeakBaseUrl;
 
@@ -4485,7 +4535,7 @@ async function openCopeak(
     lessonText
   );
 
-  const scoreExclusions = globalThis.CopeakScoreExclusions.safeList(assignment.score_exclusions);
+  const scoreExclusions = assignment.student_input_enabled ? [] : globalThis.CopeakScoreExclusions.safeList(assignment.score_exclusions);
   if (scoreExclusions.length) {
     url.searchParams.set('score_exclusions', JSON.stringify(scoreExclusions));
   }
@@ -4493,7 +4543,7 @@ async function openCopeak(
 
   url.searchParams.set(
     'jpn',
-    assignment.lesson_translation ||
+    (!assignment.student_input_enabled && assignment.lesson_translation) ||
     ''
   );
 

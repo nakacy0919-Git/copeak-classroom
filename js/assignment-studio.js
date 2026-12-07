@@ -41,7 +41,7 @@
     if(!items.length)results.append(node('p','muted','該当する過去の教材はありません。'));
     items.forEach(a=>{
       const row=node('article','studio-library-row'), info=node('div');
-      info.append(node('strong','',a.title||'無題'),node('small','muted', (a.lesson_type==='dialogue'?'会話文':'音読')+' · '+(a.is_published?'公開済み':'下書き')+' · '+(a.lesson_text||'').trim().split(/\s+/).filter(Boolean).length+' words'));
+      info.append(node('strong','',a.title||'無題'),node('small','muted', (a.student_input_enabled?'生徒入力型':a.lesson_type==='dialogue'?'会話文':'音読')+' · '+(a.is_published?'公開済み':'下書き')+' · '+(a.lesson_text||'').trim().split(/\s+/).filter(Boolean).length+' words'));
       const copy=btn('複製して編集',async()=>{
         if(!duplicate||!confirm('元の教材・音声・画像・練習設定を現在のクラスの非公開下書きとして複製します。配信日時と対象は改めて確認してください。'))return;
         copy.disabled=true;
@@ -56,7 +56,7 @@
   const draftRestore=btn('下書きを復元',()=>restoreDraft());
   const draftDiscard=btn('下書きを削除',()=>{if(confirm('この端末の未配信の入力内容を削除しますか？')){removeDraft();refreshDraft();}});
   modes.append(draftStatus,draftRestore,draftDiscard);
-  const draftFields=['assignmentTitle','assignmentLessonType','assignmentText','assignmentTranslation','assignmentLang','assignmentRelease','assignmentDue','assignmentPublished','assignmentPracticeMode','assignmentModeLocked','assignmentPacedTargetWpm','assignmentVanishLevel','assignmentPassEnabled','assignmentPassAccuracy','assignmentPassWpm','assignmentScoreExclusions','assignmentYoutubeUrl','assignmentYoutubeStart','assignmentYoutubeEnd','assignmentYoutubeLoop'];
+  const draftFields=['assignmentTitle','assignmentLessonType','assignmentStudentInputInstructions','assignmentText','assignmentTranslation','assignmentLang','assignmentRelease','assignmentDue','assignmentPublished','assignmentPracticeMode','assignmentModeLocked','assignmentPacedTargetWpm','assignmentVanishLevel','assignmentPassEnabled','assignmentPassAccuracy','assignmentPassWpm','assignmentScoreExclusions','assignmentYoutubeUrl','assignmentYoutubeStart','assignmentYoutubeEnd','assignmentYoutubeLoop'];
   const templateFields=['assignmentPracticeMode','assignmentModeLocked','assignmentPacedTargetWpm','assignmentVanishLevel','assignmentPassEnabled','assignmentPassAccuracy','assignmentPassWpm','assignmentLang'];
   const snapshot=ids=>Object.fromEntries(ids.map(id=>[id,$(id)?.type==='checkbox'?$(id).checked:$(id)?.value]));
   const read=k=>{try{return k?JSON.parse(localStorage.getItem(k)||'null'):null;}catch{return null;}};
@@ -64,7 +64,7 @@
   function apply(values,ids){for(const id of ids){const el=$(id);if(!el||!Object.hasOwn(values,id))continue;if(el.type==='checkbox')el.checked=Boolean(values[id]);else el.value=values[id]??'';el.dispatchEvent(new Event('change',{bubbles:true}));}}
   function refreshDraft(){const exists=!editing&&Boolean(read(draftKey));draftRestore.hidden=!exists;draftDiscard.hidden=!exists;draftStatus.textContent=exists?'端末に下書きあり':'';}
   function removeDraft(){clearTimeout(draftTimer);try{if(draftKey)localStorage.removeItem(draftKey);}catch{}}
-  function storeDraft(){if(editing||!draftKey||editor.classList.contains('hidden'))return;const data=snapshot(draftFields);if(data.assignmentLessonType!=='text')return;if(!data.assignmentTitle&&!data.assignmentText)return;if(write(draftKey,data)){draftStatus.textContent='端末に自動保存済み';draftRestore.hidden=false;draftDiscard.hidden=false;}}
+  function storeDraft(){if(editing||!draftKey||editor.classList.contains('hidden'))return;const data=snapshot(draftFields);if(!['text','student_input'].includes(data.assignmentLessonType))return;if(!data.assignmentTitle&&!data.assignmentText)return;if(write(draftKey,data)){draftStatus.textContent='端末に自動保存済み';draftRestore.hidden=false;draftDiscard.hidden=false;}}
   function restoreDraft(){const data=read(draftKey);if(!data||editing)return;if(!confirm('端末に保存したテキスト課題を復元しますか？ 添付ファイル・配信先は再確認してください。'))return;apply(data,draftFields);simple=false;show(0);draftStatus.textContent='復元しました。添付ファイル・配信先を再確認してください。';}
   const template=node('section','studio-template');template.append(node('strong','','練習設定テンプレート'),node('small','muted','この端末に現在の練習・評価設定を保存し、次の課題に再利用できます。'));
   const templateRow=node('div','studio-template-actions');
@@ -78,13 +78,14 @@
   const mark=(el,n)=>{if(el)el.dataset.studioStep=n;};
   function classify(){
     [...main.children,...side.children].forEach(el=>mark(el,1));
-    mark(field('assignmentTitle'),0);mark(card('assignmentAudienceClass'),0);mark(card('assignmentClassList'),0);
+    mark(field('assignmentTitle'),0);mark(field('assignmentLessonType'),0);mark(card('assignmentAudienceClass'),0);mark(card('assignmentClassList'),0);
     const schedule=side.querySelector('.assignment-schedule-grid')||main.querySelector('.assignment-schedule-grid');
     if(schedule){main.append(schedule);mark(schedule,0);}
-    mark(template,2);mark(field('assignmentScoreExclusions'),2);mark($('assignmentPracticeModeCard'),2);mark($('assignmentPassCriteriaCard'),2);
+    mark(template,2);mark(field('assignmentScoreExclusions'), $('assignmentLessonType').value==='student_input' ? 'unused' : 2);mark($('assignmentPracticeModeCard'),2);mark($('assignmentPassCriteriaCard'),2);
     mark($('assignmentMediaTools'),3);mark(field('assignmentThumbnailInput'),3);
     mark(card('assignmentPublished'),0);mark(card('assignmentLang'),1);mark($('assignmentDeliverySafety'),4);
     if(!libraryBox.isConnected)main.prepend(libraryBox);mark(libraryBox,0);
+    if($('assignmentLessonType').value==='student_input'){mark(main.querySelector('.wt-teacher-library'),'unused');mark(field('assignmentTranslation'),'unused');}
     mark(preview,4);
   }
   const back=btn('← 戻る',()=>go(-1));
@@ -104,7 +105,7 @@
         const lines=[...editor.querySelectorAll('.assignment-dialogue-line')];
         if(lines.filter(l=>l.querySelector('.assignment-dialogue-speaker').value.trim()&&l.querySelector('.assignment-dialogue-text').value.trim()).length<2)return '話者とセリフを2行以上入力してください。';
       }else if(type==='self_intro')return '自己紹介教材は現在、画面内の下書き保存をご利用ください。';
-      else if(!$('assignmentText').value.trim())return '音読する本文を入力してください。';
+      else if(type!=='student_input'&&!$('assignmentText').value.trim())return '音読する本文を入力してください。';
     }
     return '';
   }
@@ -117,7 +118,7 @@
     const passage=node('article','studio-passage');
     passage.append(node('small','muted','生徒向け教材プレビュー'),node('h3','',$('assignmentTitle').value));
     const dialogue=$('assignmentLessonType').value==='dialogue';
-    const text=dialogue?[...editor.querySelectorAll('.assignment-dialogue-line')].map(l=>l.querySelector('.assignment-dialogue-speaker').value+': '+l.querySelector('.assignment-dialogue-text').value).join('\n'):$('assignmentText').value;
+    const text=$('assignmentLessonType').value==='student_input'?($('assignmentStudentInputInstructions').value||'生徒が自分の英文を貼り付けて音読します。'):dialogue?[...editor.querySelectorAll('.assignment-dialogue-line')].map(l=>l.querySelector('.assignment-dialogue-speaker').value+': '+l.querySelector('.assignment-dialogue-text').value).join('\n'):$('assignmentText').value;
     passage.append(node('p','studio-body',text));
     if($('assignmentTranslation').value)passage.append(node('p','studio-body muted',$('assignmentTranslation').value));
     const thumb=$('assignmentThumbnailPreview');if(thumb?.src){const image=node('img','studio-thumb');image.src=thumb.src;image.alt='教材サムネイル';passage.prepend(image);}
@@ -138,7 +139,7 @@
     layout.scrollTop=0;
   }
   window.CopeakAssignmentStudio={
-    open({isEditing=false,assignments=[],draftKey: key=null,duplicate: copy=null}={}){clearTimeout(draftTimer);editing=isEditing;draftKey=key;duplicate=copy;library=assignments.filter(a=>a.lesson_text);search.value='';libraryFilter.value='all';renderLibrary();libraryBox.open=false;simple=!editing;previousFocus=document.activeElement;backdrop.hidden=false;document.body.classList.add('studio-open');refreshDraft();show(0);},
+    open({isEditing=false,assignments=[],draftKey: key=null,duplicate: copy=null}={}){clearTimeout(draftTimer);editing=isEditing;draftKey=key;duplicate=copy;library=assignments.filter(a=>a.lesson_text||a.student_input_enabled);search.value='';libraryFilter.value='all';renderLibrary();libraryBox.open=false;simple=!editing;previousFocus=document.activeElement;backdrop.hidden=false;document.body.classList.add('studio-open');refreshDraft();show(0);},
     saved(){if(!editing)removeDraft();},
     mountClassSettings(){const host=$('studioClassSettingsHost');const notice=document.querySelector('.studio-class-settings');if(host&&notice)host.append(notice);},
     close(){clearTimeout(draftTimer);backdrop.hidden=true;document.body.classList.remove('studio-open');previousFocus?.focus();previousFocus=null;},

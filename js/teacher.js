@@ -510,6 +510,7 @@ function openSubmissionStatus(assignment) {
       <div class="tss-result-count" aria-live="polite"></div>
       <div class="tss-student-grid"></div>
     </div>`;
+  let personalTexts = new Map();
   let filter = 'all';
   function refresh() {
     const query = dialog.querySelector('.tss-search').value.normalize('NFKC').trim().toLocaleLowerCase();
@@ -524,6 +525,7 @@ function openSubmissionStatus(assignment) {
         <div class="tss-student-heading"><span>No. ${esc(row.student.student_number || '—')}</span><strong>${esc(row.student.display_name || '名前未登録')}</strong></div>
         <div class="tss-student-status">${esc(row.label)}${row.legacyPassed ? '（旧基準）' : ''}</div>
         <div class="tss-metrics"><span>挑戦 <b>${row.attempts}回</b></span><span>Accuracy <b>${row.accuracy == null ? '—' : esc(row.accuracy)+'%'}</b></span><span>WPM <b>${row.wpm == null ? '—' : esc(row.wpm)}</b></span></div>
+        ${assignment.student_input_enabled ? '<details><summary>生徒の英文</summary><p style="white-space:pre-wrap;overflow-wrap:anywhere">'+esc(personalTexts.get(row.student.id || row.student.student_id) || '未登録')+'</p></details>' : ''}
         <div class="tss-last">最終提出：${row.last ? esc(new Date(row.last).toLocaleString('ja-JP')) : '—'}${row.manualOnly ? ' · 手入力記録あり' : ''}</div>
       </article>`).join('') : '<p class="tss-empty">該当する生徒はいません。</p>';
   }
@@ -542,6 +544,7 @@ function openSubmissionStatus(assignment) {
   document.body.append(dialog);
   refresh();
   dialog.showModal();
+  if (assignment.student_input_enabled && !ctx?.demo) getClient('teacher').from('assignment_student_texts').select('student_id,lesson_text').eq('assignment_id',assignment.id).then(({data,error})=>{if(error){dialog.querySelector('.tss-hint').append(' · 英文の取得に失敗しました。');return;}personalTexts=new Map((data||[]).map(row=>[row.student_id,row.lesson_text]));if(dialog.isConnected)refresh();});
 }
 
 function renderAssignmentManager() {
@@ -5237,7 +5240,7 @@ function openAssignmentEditor(
 
   updateAssignmentPracticeModeState();
 
-  const editorLessonType =
+  const editorLessonType = assignment?.student_input_enabled ? 'student_input' :
     assignment?.lesson_type ===
       'dialogue'
       ? 'dialogue'
@@ -5245,6 +5248,9 @@ function openAssignmentEditor(
 
   $('#assignmentLessonType').value =
     editorLessonType;
+  $('#assignmentStudentInputInstructions').value = assignment?.student_input_instructions || '';
+  $('#assignmentLessonType').disabled = Boolean(assignment?.student_input_enabled);
+  $('#assignmentLessonType').querySelector('option[value=student_input]').disabled = Boolean(assignment?.id && !assignment.student_input_enabled);
 
   window.CopeakSelfIntro?.restore(selectedClass?.id, null);
 
@@ -5261,7 +5267,7 @@ function openAssignmentEditor(
     .classList
     .toggle(
       'hidden',
-      editorIsDialogue
+      editorIsDialogue || editorLessonType === 'student_input'
     );
 
   $('#assignmentDialogueEditor')
@@ -5485,6 +5491,8 @@ $('#assignmentPublished').checked =
       ? 'Save Changes'
       : 'Publish Assignment';
 
+  $('#assignmentStudentInputEditor').classList.toggle('hidden', editorLessonType !== 'student_input');
+  $('#assignmentOcrImport').classList.toggle('hidden', editorLessonType === 'student_input');
   window.CopeakSelfIntro?.syncLessonType();
 
   $('#assignmentEditor')
@@ -6461,6 +6469,8 @@ const week =
       .trim();
 
 
+  const studentInput = $('#assignmentLessonType').value === 'student_input';
+  if (existingAssignment && Boolean(existingAssignment.student_input_enabled) !== studentInput) { $('#assignmentMsg').textContent = '保存済み課題の生徒入力型設定は変更できません。新しい課題を作成してください。'; return; }
   const lessonType =
     $('#assignmentLessonType').value ===
       'dialogue'
@@ -6474,7 +6484,7 @@ const week =
       : [];
 
 
-  const lessonText =
+  const lessonText = studentInput ? '' :
     lessonType === 'dialogue'
 
       ? lessonDialogue
@@ -6628,6 +6638,7 @@ let youtubeClip =
     );
 
 
+  if (studentInput && practiceMode === 'shadowing') { $('#assignmentMsg').textContent = '生徒入力型課題では共通音声を使用するShadowing固定モードは指定できません。自由練習などを選択してください。'; return; }
   if (
     practiceMode === 'shadowing' &&
     !audioFile &&
@@ -6903,14 +6914,14 @@ try {
     }
   }
 
-  if (!lessonText) {
+  if (!studentInput && !lessonText) {
 
     msg.textContent =
       '音読するEnglish Textを入力してください。';
 
     return;
   }
-  if (published && previewAssignmentDelivery().tooLong) {
+  if (!studentInput && published && previewAssignmentDelivery().tooLong) {
     msg.textContent = '文章量が多すぎるため公開できません。英文を分割するか、Publish nowをOFFにして下書き保存してください。';
     return;
   }
@@ -7081,6 +7092,8 @@ release_at:
     audience_type:
       audienceType,
 
+    student_input_enabled: studentInput,
+    student_input_instructions: studentInput ? $('#assignmentStudentInputInstructions').value.trim() : null,
     lesson_type:
       lessonType,
 
@@ -7797,6 +7810,8 @@ release_at:
         pass_enabled: assignment.pass_enabled ?? (assignment.pass_accuracy != null || assignment.pass_wpm != null),
         pass_accuracy: assignment.pass_accuracy ?? null,
         pass_wpm: assignment.pass_wpm ?? null,
+        student_input_enabled: assignment.student_input_enabled === true,
+        student_input_instructions: assignment.student_input_instructions || null,
         lesson_type:
           assignment.lesson_type ||
           'text',
@@ -10717,6 +10732,9 @@ $('#assignmentLessonType').onchange = () => {
   const mode = $('#assignmentLessonType').value;
   $('#assignmentTextEditor').classList.toggle('hidden', mode !== 'text');
   $('#assignmentDialogueEditor').classList.toggle('hidden', mode !== 'dialogue');
+  $('#assignmentStudentInputEditor').classList.toggle('hidden', mode !== 'student_input');
+  $('#assignmentOcrImport').classList.toggle('hidden', mode === 'student_input');
+  if (mode === 'student_input' && $('#assignmentPracticeMode').value === 'shadowing') { $('#assignmentPracticeMode').value = 'free'; updateAssignmentPracticeModeState(); }
   window.CopeakSelfIntro?.syncLessonType();
   updateAssignmentDeliveryStatus();
 };

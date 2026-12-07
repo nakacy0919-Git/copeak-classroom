@@ -256,7 +256,7 @@
     });
     const intro = value === 'self_intro';
     $('assignmentSelfIntroEditor')?.classList.toggle('hidden', !intro);
-    $('assignmentOcrImport')?.classList.toggle('hidden', intro);
+    $('assignmentOcrImport')?.classList.toggle('hidden', intro || value === 'student_input');
     $('assignmentTextEditor')?.classList.toggle('hidden', value !== 'text');
     $('assignmentDialogueEditor')?.classList.toggle('hidden', value !== 'dialogue');
     // Preview-only mode: do not allow a database write until the explicit
@@ -274,7 +274,7 @@
       ? '入力項目と表現を設定すると、生徒ごとに異なる自己紹介英文を作成できます。'
       : value === 'dialogue'
         ? '話者名は表示されますが、Copeakで読む対象はセリフのみです。'
-        : '通常の英文を入力して音読教材を作成します。';
+        : value === 'student_input' ? '生徒自身の英文を登録し、共通の課題として音読します。' : '通常の英文を入力して音読教材を作成します。';
   }
 
   function mount() {
@@ -284,7 +284,7 @@
     document.querySelectorAll('[data-lesson-type]').forEach(button => {
       button.addEventListener('click', () => {
         const select = $('assignmentLessonType');
-        if (!select || !['text', 'dialogue', 'self_intro'].includes(button.dataset.lessonType)) return;
+        if (!select || select.disabled || !['text', 'dialogue', 'self_intro', 'student_input'].includes(button.dataset.lessonType)) return;
         select.value = button.dataset.lessonType;
         select.dispatchEvent(new Event('change', { bubbles: true }));
       });

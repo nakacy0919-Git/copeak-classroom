@@ -1,0 +1,8 @@
+.student-input-dialog{width:min(850px,calc(100% - 24px));max-height:calc(100% - 24px);margin:auto;padding:0;border:1px solid #cfe2d9;border-radius:18px;color:#173a30;background:white;box-shadow:0 24px 80px #142f2850}
+.student-input-dialog::backdrop{background:#102b25a0}
+.student-input-shell{padding:24px;display:grid;gap:14px}
+.student-input-shell header,.student-input-meta,.student-input-shell footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.student-input-shell header h2{font-size:24px;margin:4px 0 0;overflow-wrap:anywhere}.student-input-shell header small{font-weight:700;color:#08735a}
+.student-input-shell label{font-weight:700}.student-input-shell textarea{width:100%;min-height:200px;padding:14px;font:inherit;font-size:18px;line-height:1.7;border:1px solid #99bfb0;border-radius:10px;resize:vertical;color:#213830;background:#f6fbf8;box-sizing:border-box}
+.student-input-shell p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}.student-input-meta{font-size:13px;color:#08735a;flex-wrap:wrap}.student-input-shell footer .btn{width:100%;min-height:48px}
+@media(max-width:600px){.student-input-shell{padding:16px}.student-input-shell header h2{font-size:20px}.student-input-shell textarea{min-height:170px}}
