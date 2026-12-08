@@ -90,7 +90,7 @@ document.addEventListener('DOMContentLoaded', () => {
     </div>
     <p class="psl-muted" id="pslModeHint"></p>
     <div class="psl-grid" style="grid-template-columns:minmax(170px,1fr) minmax(250px,2fr)">
-      <label>配布対象 <select id="pslAudience"><option value="targeted">生徒を指定（推奨）</option><option value="class">クラス全員</option></select></label>
+      <label>配布対象 <select id="pslAudience"><option value="class">クラス全員</option><option value="targeted">生徒を指定</option></select></label>
       <div id="pslRecipientsWrap">
         <label>生徒を検索 <input id="pslStudentFilter" type="search" placeholder="例：Test" autocomplete="off"></label>
         <div id="pslRecipientList" class="psl-student-checks" aria-label="配布する生徒を選択">クラスを選択してください。</div>
@@ -315,7 +315,7 @@ document.addEventListener('DOMContentLoaded', () => {
     fields.duration.dataset.psmTimerMode='';
     editing={id:item.id,class_id:item.class_id,audience_type:item.audience_type||'targeted',
       student_ids:targetsByAssignment.get(item.id)||[],is_published:item.is_published};
-    categoryEl.value='';modeEl.value=item.mode||'snapshot';applyMode();modeEl.dispatchEvent(new Event('change'));fields.duration.value=String(item.time_limit);
+    panel.dataset.pslEditing='true';panel.dataset.pslPublished=String(Boolean(item.is_published));panel.dispatchEvent(new Event('picspeak-edit-state'));categoryEl.value='';modeEl.value=item.mode||'snapshot';applyMode();modeEl.dispatchEvent(new Event('change'));fields.duration.value=String(item.time_limit);
     if(!Array.from(fields.theme.options).some(o=>o.value===item.theme_id)) {status('教材が見つかりません。教材一覧の読込を確認してください。',true);return;}
     fields.title.value=item.title;fields.title.dataset.manuallyEdited='1';
     fields.theme.value=item.theme_id;fields.classId.value=item.class_id;
@@ -336,13 +336,13 @@ document.addEventListener('DOMContentLoaded', () => {
     panel.scrollIntoView({behavior:'smooth'});
   };
   const clear=()=>{
-    editing=null;fields.title.value='';fields.title.dataset.manuallyEdited='0';
+    editing=null;panel.dataset.pslEditing='false';panel.dataset.pslPublished='false';panel.dispatchEvent(new Event('picspeak-edit-state'));fields.title.value='';fields.title.dataset.manuallyEdited='0';
     fields.duration.dataset.psmLegacyTime='';fields.duration.dataset.psmTimerMode='';
     fields.published.checked=false;categoryEl.value='';modeEl.value='snapshot';applyMode();modeEl.dispatchEvent(new Event('change'));
     // applyMode dispatches a theme change, which can auto-fill the old title.
     // A fresh assignment must start with an empty title and no selected student.
     fields.title.value='';fields.title.dataset.manuallyEdited='0';
-    audienceEl.value='targeted';audienceEl.dispatchEvent(new Event('change',{bubbles:true}));
+    audienceEl.value='class';audienceEl.dispatchEvent(new Event('change',{bubbles:true}));
     recipientFilter.value='';
     for(const cb of recipientBox.querySelectorAll('input[type="checkbox"]'))cb.checked=false;
     // Set a fresh 7-day period, instead of inheriting the previous assignment dates.
@@ -373,7 +373,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const card=document.createElement('div');card.className='psl-card';
       const strong=document.createElement('strong');strong.textContent=a.title;
       const details=document.createElement('p');details.className='psl-muted';
-      details.textContent=[a.mode||'snapshot',a.theme_id,a.level,a.mode==='picflash'?'1問'+(({30:3,45:5,60:10})[a.time_limit]||a.time_limit)+'秒':a.time_limit+'秒',
+      details.textContent=[Array.from(fields.classId.options).find(o=>o.value===a.class_id)?.textContent||a.class_id,a.mode||'snapshot',a.theme_id,a.level,a.mode==='picflash'?'1問'+(({30:3,45:5,60:10})[a.time_limit]||a.time_limit)+'秒':a.time_limit+'秒',
         a.audience_type==='class'?'クラス全員':'個別：'+(targetsByAssignment.get(a.id)||[]).length+'名',
         a.is_published?'公開':'下書き','締切: '+new Date(a.due_at).toLocaleString('ja-JP')].join(' / ');
       const actions=document.createElement('div');actions.className='psl-actions';
@@ -389,6 +389,7 @@ document.addEventListener('DOMContentLoaded', () => {
           && !confirm('【再確認】クラス全員に表示されます。個別テストでは使わないでください。全員に公開しますか？'))return;
         const {data,error}=await client().from('picspeak_assignments').update({is_published:!a.is_published}).eq('id',a.id).select('id').single();
         if(error)throw error;if(!data)throw Error('更新を確認できません。');
+        if(editing?.id===a.id){editing.is_published=!a.is_published;panel.dataset.pslPublished=String(editing.is_published);panel.dispatchEvent(new Event('picspeak-edit-state'));}
         status(a.is_published?'非公開に戻しました。':'生徒への公開を設定しました。');await refresh();
         // After confirmed publication, leave edit mode so the next assignment can
         // be created without reloading. Do not clear an unrelated draft being edited.
@@ -464,6 +465,17 @@ const compareRoster=(x,y)=>{const a=numberOrder(x.studentNumber),b=numberOrder(y
   };
   const saveAssignment=async(publishNow=false)=>{
     const value=payload();
+    const classIds=[...new Set([value.class_id,...(!editing&&value.audience_type==='class'?Array.from(document.querySelectorAll('#psv4ExtraClasses input:checked'),x=>x.value):[])])];
+    if(classIds.some(id=>!permittedUUID(id)||!Array.from(fields.classId.options).some(o=>o.value===id)))throw Error('配布先クラスを確認してください。');
+    if(classIds.length>1){
+      if(publishNow&&new Date(value.due_at)<=new Date())throw Error('締切を未来に変更してください。');
+      const names=classIds.map(id=>Array.from(fields.classId.options).find(o=>o.value===id).textContent);
+      if(!confirm((publishNow?'公開':'下書き保存')+'しますか？\n'+value.title+'\n配布先: '+names.join('、')+'（全員）'))return;
+      const {data,error}=await client().rpc('picspeak_create_class_batch',{p_class_ids:classIds,p_assignment:value,p_publish:publishNow});
+      if(error)throw error;
+      if(data?.length!==classIds.length)throw Error('作成件数を確認できませんでした。');
+      clear();status(classIds.length+'クラスに'+(publishNow?'公開':'下書き保存')+'しました。');await refresh();return;
+    }
     if(editing&&value.class_id!==editing.class_id)throw Error('編集中は配布先クラスを変更できません。');
     if(value.audience_type==='targeted' && recipientClassId!==value.class_id)
       throw Error('対象クラスの生徒一覧を読み込んでください。');
@@ -480,7 +492,8 @@ const compareRoster=(x,y)=>{const a=numberOrder(x.studentNumber),b=numberOrder(y
       const className=fields.classId.selectedOptions[0]?.textContent||'';
       if(!confirm('次の課題を公開しますか？\n'+value.title+'\n配布先: '+className+' / '+(value.audience_type==='class'?'クラス全員':selected.length+'名')))return;
     }
-    const query=editing?client().from('picspeak_assignments').update(value).eq('id',editing.id)
+    const {class_id:immutableClass,...editableValue}=value;
+    const query=editing?client().from('picspeak_assignments').update(editableValue).eq('id',editing.id)
       :client().from('picspeak_assignments').insert({...value,is_published:false});
     const {data,error}=await query.select('id').single();if(error)throw error;
     const wasPublished=Boolean(editing?.is_published);
@@ -493,12 +506,12 @@ const compareRoster=(x,y)=>{const a=numberOrder(x.studentNumber),b=numberOrder(y
     }
     editing={id:data.id,class_id:value.class_id,audience_type:value.audience_type,
       student_ids:selected,is_published:Boolean(editing?.is_published)};
-    el('pslSave').textContent='💾 変更を保存';
+    el('pslSave').textContent='💾 変更を保存';panel.dataset.pslEditing='true';panel.dataset.pslPublished=String(wasPublished);panel.dispatchEvent(new Event('picspeak-edit-state'));
     if(publishNow){
       const {data:published,error:publishError}=await client().from('picspeak_assignments').update({is_published:true}).eq('id',data.id).eq('class_id',value.class_id).select('id').single();
       if(publishError||published?.id!==data.id)throw Error('下書きは保存済みですが公開に失敗しました: '+(publishError?.message||'更新未確認'));
       editing.is_published=true;clear();status('公開が完了しました。');await refresh();
-    }else{status('課題と配布先を保存しました。公開は課題一覧から操作できます。');await refresh();}
+    }else{status(wasPublished?'公開済み課題の変更を保存しました。':'課題と配布先を保存しました。公開は課題一覧から操作できます。');await refresh();}
   };
   el('pslSave').addEventListener('click',()=>void runBusy(()=>saveAssignment(false)));
   panel.addEventListener('picspeak-publish-request',()=>void runBusy(()=>saveAssignment(true)));

@@ -112,6 +112,17 @@
     const preview=node('figure','psv4-preview');const previewImg=node('img');previewImg.alt='選択中のPicSpeak教材';previewImg.loading='eager';const placeholder=node('div','psv4-image-placeholder','教材を選択すると画像が表示されます');const flashPreview=node('div','psv4-flash-preview');flashPreview.hidden=true;preview.append(previewImg,placeholder,flashPreview);lesson.append(preview);
     const metrics=card(left,2,'学習条件','レベル・時間・合格ライン');const metricsRow=node('div','psv4-statsrow');['picSpeakBetaLevel','picSpeakBetaDuration','pslPassPercent','pslPassSeconds'].forEach(id=>form(metricsRow,id));metrics.append(metricsRow,node('p','psv4-conditions-help','画像描写は達成率（%）で合否を判定します。PIC FLASHはクリアタイム（秒）です。'));
     const delivery=card(right,3,'配布先','クラスと配布範囲を選択');const classWrap=node('div','psv4-class');form(classWrap,'picSpeakBetaClass');delivery.append(classWrap);
+    const extra=node('details');extra.style.cssText='margin:10px 0;border:1px solid #d9e8e2;border-radius:10px;padding:10px';
+    const extraSummary=node('summary','','他のクラスにも同時配信');extraSummary.style.cursor='pointer';extra.append(extraSummary);
+    const extraList=node('div');extraList.id='psv4ExtraClasses';extraList.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:7px;margin-top:9px;max-height:240px;overflow:auto';extra.append(extraList);delivery.append(extra);
+    const rebuildExtra=(reset=false)=>{
+      const selected=new Set(reset?[]:Array.from(extraList.querySelectorAll('input:checked'),x=>x.value));
+      extraList.replaceChildren();
+      for(const o of get('picSpeakBetaClass').options){if(!o.value||o.value===get('picSpeakBetaClass').value||o.disabled)continue;
+        const label=node('label');label.style.cssText='display:flex;align-items:center;gap:6px;font-size:12px';const cb=node('input');cb.type='checkbox';cb.value=o.value;cb.checked=selected.has(o.value);label.append(cb,document.createTextNode(o.textContent));extraList.append(label);}
+      extraSummary.textContent='他のクラスにも同時配信（'+extraList.querySelectorAll('input:checked').length+'追加）';
+    };
+    extraList.addEventListener('change',()=>{extraSummary.textContent='他のクラスにも同時配信（'+extraList.querySelectorAll('input:checked').length+'追加）';});
     const hiddenHolder=node('div','psv4-hidden-holder');form(hiddenHolder,'pslAudience');form(hiddenHolder,'pslStudentFilter');hiddenHolder.append(get('pslNew'),get('pslReload'));delivery.append(hiddenHolder);
     const audience=get('pslAudience'),tabs=node('div','psv4-tabs');tabs.setAttribute('role','group');tabs.setAttribute('aria-label','配布範囲');
     const classBtn=node('button','psv4-audience-button','クラス全員'),targetBtn=node('button','psv4-audience-button','個別配布');
@@ -177,7 +188,7 @@
       if(sorted.some((n,i)=>n!==labels[i])){sorting=true;recipients.append(...sorted);sorting=false;}
       counter.textContent=recipients.querySelectorAll('input[type=checkbox]:checked').length+'名選択';
     }
-    function syncAudience(){const isTarget=audience.value!=='class';recipientBox.hidden=!isTarget;warning.hidden=isTarget;targetBtn.setAttribute('aria-pressed',String(isTarget));classBtn.setAttribute('aria-pressed',String(!isTarget));}
+    function syncAudience(){const isTarget=audience.value!=='class';extra.hidden=isTarget||panel.dataset.pslEditing==='true';recipientBox.hidden=!isTarget;warning.hidden=isTarget;targetBtn.setAttribute('aria-pressed',String(isTarget));classBtn.setAttribute('aria-pressed',String(!isTarget));}
     function syncMetrics(){const flash=mode.value==='picflash';percent.hidden=flash;seconds.hidden=!flash;}
     // Teacher-only image previews. Original mode and theme IDs remain unchanged.
     const imageRoot='https://www.pic-speak-story.com/assets/images/';
@@ -262,7 +273,7 @@
     previewImg.addEventListener('error',()=>{previewFailed=lastPreviewPath;syncPreview();});
     // Publish through the same validated save handler, using the exact returned ID.
     function syncPublish(){
-      publish.disabled=get('pslSave').disabled||classSelect.disabled||theme.disabled||!classSelect.value||!theme.value;
+      publish.disabled=panel.dataset.pslPublished==='true'||get('pslSave').disabled||classSelect.disabled||theme.disabled||!classSelect.value||!theme.value;
       publish.title=publish.disabled?'教材と配布先の読込をお待ちください':'配布先を確認して公開します';
     }
     publish.addEventListener('click',()=>{if(!publish.disabled)panel.dispatchEvent(new Event('picspeak-publish-request'));});
@@ -283,7 +294,10 @@
     recipients.addEventListener('change',()=>{sortRecipients();syncPublish();});
     audience.addEventListener('change',syncAudience);
     new MutationObserver(()=>{sortRecipients();syncPublish();}).observe(recipients,{childList:true,subtree:false});
-    new MutationObserver(()=>{simplifyClasses();syncPublish();}).observe(classSelect,{childList:true});
+    new MutationObserver(()=>{simplifyClasses();rebuildExtra();syncPublish();}).observe(classSelect,{childList:true});
+    classSelect.addEventListener('change',()=>rebuildExtra());
+    panel.addEventListener('picspeak-edit-state',()=>{rebuildExtra(true);extra.open=false;syncAudience();syncPublish();});
+    rebuildExtra();
     new MutationObserver(()=>{shortenNewLessonLabels();syncPreview();syncPublish();}).observe(theme,{childList:true});
     const oldImage=get('picSpeakBetaImage');if(oldImage)new MutationObserver(syncPreview).observe(oldImage,{attributes:true,attributeFilter:['src']});
     sortRecipients();syncAudience();syncMetrics();simplifyClasses();syncPreview();syncPublish();
