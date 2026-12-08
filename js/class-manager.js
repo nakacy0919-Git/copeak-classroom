@@ -1118,6 +1118,26 @@ async function addTeacher() {
 }
 
 
+async function bulkAddTeachers() {
+  const button=$('#bulkAddTeachers');
+  if(button.disabled)return;
+  const ids=Array.from(document.querySelectorAll('#bulkTeacherClasses input:checked'),x=>x.value);
+  const emails=[...new Set($('#bulkTeacherEmails').value.replace(/[！-～]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xfee0)).split(/[\s,;、]+/).map(x=>x.trim().toLowerCase()).filter(Boolean))];
+  if(!ids.length||!emails.length||emails.some(x=>!/^\S+@[^\s@]+\.[^\s@]+$/.test(x)))throw Error('対象クラスと正しいメールアドレスを入力してください。');
+  const selected=classes.filter(c=>ids.includes(c.id)&&c.teacher_id===ctx.user.id);
+  if(selected.length!==ids.length)throw Error('主担当のクラスのみ選択できます。');
+  button.disabled=true;
+  try {
+    const ok=await showConfirmModal({title:'共同担当者を一括登録しますか？',message:selected.map(c=>classPickerLabel(c)+'（'+c.class_code+'）').join('、')+'\n'+emails.join('、')+'\n対象の先生は名簿・課題・成績を閲覧・管理できます。',confirmText:'一括登録',cancelText:'キャンセル'});
+    if(!ok)return;
+    const {data,error}=await getClient('teacher').rpc('add_class_teachers_bulk',{p_class_ids:ids,p_emails:emails});
+    if(error)throw error;
+    $('#bulkTeacherEmails').value='';
+    await loadClassTeachers();
+    await showInfoModal({title:'共同担当者の一括登録が完了しました',message:'新規登録 '+data+'件。既に登録済みの組み合わせは重複登録しません。'});
+  } finally {button.disabled=false;}
+}
+
 // ==========================================
 // REMOVE TEACHER
 // ==========================================
@@ -1418,8 +1438,8 @@ async function deleteOwnedClass() {
   try {
     const checks=await Promise.all(['class_roster','class_members','assignments','assignment_classes','picspeak_assignments'].map(table=>sb.from(table).select('class_id',{count:'exact',head:true}).eq('class_id',item.id)));
     if(checks.some(x=>x.error||x.count==null))throw Error('名簿・課題の状態を確認できません。');
-    if(checks.some(x=>x.count>0))throw Error('名簿または課題が登録されているため削除できません。');
-    const ok=await showConfirmModal({badge:'削除確認',badgeType:'danger',title:'空のクラスを削除しますか？',message:item.name+'（クラスコード: '+item.class_code+'）\n名簿・課題なし。削除後は元に戻せません。',confirmText:'削除する',cancelText:'キャンセル',confirmVariant:'danger'});
+    if(checks.some((x,i)=>i!==3&&x.count>0))throw Error('名簿・所属生徒・このクラスで作成した課題があるため削除できません。');
+    const ok=await showConfirmModal({badge:'削除確認',badgeType:'danger',title:'空のクラスを削除しますか？',message:item.name+'（クラスコード: '+item.class_code+'）\n名簿・所属生徒・作成課題なし。共有課題の紐づけ '+checks[3].count+'件のみ解除します。他クラスの課題は残ります。削除後は元に戻せません。',confirmText:'削除する',cancelText:'キャンセル',confirmVariant:'danger'});
     if(!ok)return;
     const {data,error}=await sb.from('classes').delete().eq('id',item.id).eq('teacher_id',ctx.user.id).select('id').single();
     if(error)throw error;
@@ -1595,6 +1615,17 @@ function buildClassManager() {
 
             </div>
             <p class="small muted">追加できるのはCopeak Classroomに登録・承認済みの教師です。相手の先生のログイン用メールアドレスを入力してください。</p>
+            <details style="margin:16px 0;padding:14px;border:1px solid #d6e5de;border-radius:12px">
+              <summary style="cursor:pointer;font-weight:700">複数クラスに共同担当者を一括登録</summary>
+              <p class="small muted">主担当のクラスのみ選択できます。登録済みの教師メールアドレスを1行ずつ入力してください。</p>
+              <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn btn-light" id="bulkTeacherAll">全選択</button><button type="button" class="btn btn-light" id="bulkTeacherNone">全解除</button></div>
+              <div id="bulkTeacherClasses" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:8px;max-height:260px;overflow:auto;margin:12px 0">
+                ${classes.filter(c=>c.teacher_id===ctx.user.id).map(c=>`<label style="display:flex;align-items:center;gap:7px"><input type="checkbox" value="${esc(c.id)}" ${c.id===activeClass.id?'checked':''}> ${esc(classPickerLabel(c))} <small>${esc(c.class_code)}</small></label>`).join('')}
+              </div>
+              <label for="bulkTeacherEmails">教師メールアドレス（複数可）</label>
+              <textarea class="input" id="bulkTeacherEmails" rows="5" style="display:block;width:100%;min-height:110px;margin:8px 0" placeholder="teacher@example.com"></textarea>
+              <button type="button" id="bulkAddTeachers" class="btn btn-primary">選択したクラスに一括登録</button>
+            </details>
           `
 
           : `
@@ -1629,6 +1660,11 @@ function buildClassManager() {
   window.CopeakAssignmentStudio?.mountClassSettings();
   renderClassPicker();
   if($('#deleteClassButton'))$('#deleteClassButton').onclick=deleteOwnedClass;
+  if($('#bulkAddTeachers')){
+    $('#bulkTeacherAll').onclick=()=>document.querySelectorAll('#bulkTeacherClasses input').forEach(x=>x.checked=true);
+    $('#bulkTeacherNone').onclick=()=>document.querySelectorAll('#bulkTeacherClasses input').forEach(x=>x.checked=false);
+    $('#bulkAddTeachers').onclick=()=>bulkAddTeachers().catch(e=>showClassManagerError('一括登録できませんでした',e));
+  }
 
 
   $('#teacherClassPickerButton')
