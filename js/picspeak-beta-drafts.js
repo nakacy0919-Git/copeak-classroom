@@ -136,6 +136,7 @@ document.addEventListener('DOMContentLoaded', () => {
   refreshCategories();
   let editing=null, opened=false, busy=false, currentGradeRows=[], activeGrade=null;
   let drafts=[];
+  let listGeneration=0;
   let targetsByAssignment=new Map();
   let recipientClassId=null;
   let recipientGeneration=0;
@@ -211,6 +212,8 @@ document.addEventListener('DOMContentLoaded', () => {
   fields.classId.addEventListener('change',()=>{
     recipientFilter.value='';
     void loadRecipients(fields.classId.value).catch(e=>status('生徒名簿の読込に失敗: '+e.message,true));
+    el('pslGradebook').hidden=true;activeGrade=null;
+    void refresh().catch(e=>status('課題一覧の読込に失敗: '+e.message,true));
   });
   const fmtLocal=s=>{
     const d=new Date(s),offset=d.getTimezoneOffset()*60000;
@@ -357,25 +360,52 @@ document.addEventListener('DOMContentLoaded', () => {
   };
   const refresh=async()=>{
     if(!opened)return;
-    const box=el('pslList');box.replaceChildren(document.createTextNode('読込中…'));
-    const {data,error}=await client().from('picspeak_assignments').select('id,class_id,title,theme_id,mode,level,time_limit,pass_percent,pass_seconds,pass_correct,pass_reading_percent,pass_picture_percent,pass_qa_rating,release_at,due_at,is_published,created_at,audience_type').order('created_at',{ascending:false}).limit(250);
-    if(error)throw error;drafts=data||[];box.replaceChildren();
-    targetsByAssignment=new Map();
-    if(drafts.length){
+    const box=el('pslList'),classId=fields.classId.value,generation=++listGeneration;
+    drafts=[];targetsByAssignment=new Map();
+    box.replaceChildren(document.createTextNode('読込中…'));
+    const label=document.getElementById('pslListClass');
+    if(label)label.textContent=permittedUUID(classId)?fields.classId.selectedOptions[0]?.textContent||'':'クラス未選択';
+    if(!permittedUUID(classId)){box.textContent='配布先クラスを選択すると、そのクラスの課題を表示します。';return;}
+    const isCurrent=()=>generation===listGeneration&&fields.classId.value===classId;
+    const {data,error}=await client().from('picspeak_assignments').select('id,class_id,class_assignment_no,title,theme_id,mode,level,time_limit,pass_percent,pass_seconds,pass_correct,pass_reading_percent,pass_picture_percent,pass_qa_rating,release_at,due_at,is_published,created_at,audience_type').eq('class_id',classId).order('class_assignment_no',{ascending:false}).limit(1000);
+    if(!isCurrent())return;
+    if(error){box.textContent='課題一覧を読み込めませんでした。';throw error;}
+    const rows=data||[],targetMap=new Map();
+    if(rows.length){
       const {data:targets,error:te}=await client().from('picspeak_assignment_targets')
-        .select('assignment_id,student_id').in('assignment_id',drafts.map(a=>a.id)).limit(5000);
+        .select('assignment_id,student_id').in('assignment_id',rows.map(a=>a.id)).limit(5000);
+      if(!isCurrent())return;
       if(te)throw te;
-      for(const t of targets||[]){const ids=targetsByAssignment.get(t.assignment_id)||[];
-        ids.push(t.student_id);targetsByAssignment.set(t.assignment_id,ids);}
+      for(const t of targets||[]){const ids=targetMap.get(t.assignment_id)||[];
+        ids.push(t.student_id);targetMap.set(t.assignment_id,ids);}
     }
-    if(!drafts.length){box.textContent='PicSpeakの課題はまだありません。';return;}
+    if(!isCurrent())return;
+    drafts=rows;targetsByAssignment=targetMap;box.replaceChildren();
+    if(label)label.textContent=(fields.classId.selectedOptions[0]?.textContent||'')+' · '+drafts.length+'件';
+    if(!drafts.length){box.textContent='このクラスにはPicSpeakの課題がまだありません。';return;}
     drafts.forEach(a=>{
-      const card=document.createElement('div');card.className='psl-card';
+      const card=document.createElement('article');card.className='psl-card psl-assignment-card';
+      const number=document.createElement('div');number.className='psl-assignment-number';
+      const no=document.createElement('span');no.textContent='No.';
+      const value=document.createElement('strong');value.textContent=String(a.class_assignment_no);number.append(no,value);
+      const main=document.createElement('div');main.className='psl-assignment-main';
+      const heading=document.createElement('div');heading.className='psl-assignment-heading';
+      const brand=document.createElement('span');brand.className='psl-assignment-brand';brand.textContent='PicSpeak';
       const strong=document.createElement('strong');strong.textContent=a.title;
-      const details=document.createElement('p');details.className='psl-muted';
-      details.textContent=[Array.from(fields.classId.options).find(o=>o.value===a.class_id)?.textContent||a.class_id,a.mode||'snapshot',a.theme_id,a.level,a.mode==='picflash'?'1問'+(({30:3,45:5,60:10})[a.time_limit]||a.time_limit)+'秒':a.time_limit+'秒',
+      heading.append(brand,strong);
+      const details=document.createElement('div');details.className='psl-assignment-meta';
+      const levelLabel={elementary:'小学生',junior_high:'中学生',high_school:'高校生'};
+      const modeLabel={snapshot:'SNAPSHOT',mosaic:'MOSAIC',detective:'DETECTIVE',oralquest:'ORAL QUEST',story:'STORY',picflash:'PIC FLASH'};
+      const period=d=>new Date(d).toLocaleString('ja-JP',{year:'numeric',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});
+      for(const text of [modeLabel[a.mode]||'SNAPSHOT',levelLabel[a.level]||a.level,a.mode==='picflash'?'1問 '+(({30:3,45:5,60:10})[a.time_limit]||a.time_limit)+'秒':a.time_limit+'秒',
         a.audience_type==='class'?'クラス全員':'個別：'+(targetsByAssignment.get(a.id)||[]).length+'名',
-        a.is_published?'公開':'下書き','締切: '+new Date(a.due_at).toLocaleString('ja-JP')].join(' / ');
+        period(a.release_at)+' ～ '+period(a.due_at)]){
+        const span=document.createElement('span');span.textContent=text;details.append(span);
+      }
+      const badge=document.createElement('span');badge.className='psl-assignment-status';
+      const state=!a.is_published?'下書き':new Date(a.due_at)<=new Date()?'終了':new Date(a.release_at)>new Date()?'公開予定':'受付中';
+      badge.textContent=state;badge.dataset.state=state;details.append(badge);
+      main.append(heading,details);
       const actions=document.createElement('div');actions.className='psl-actions';
       function btn(label,cb,kind=''){const b=document.createElement('button');b.type='button';b.textContent=label;b.className=kind;b.addEventListener('click',()=>void runBusy(cb));actions.append(b);}
       btn('編集',async()=>{await openEdit(a);});
@@ -405,7 +435,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if(error)throw error;if(data?.length!==1)throw Error('削除を確認できません。');
         if(editing?.id===a.id)clear();status('課題を削除しました。');await refresh();
       },'danger');
-      card.append(strong,details,actions);box.append(card);
+      card.append(number,main,actions);box.append(card);
     });
   };
   const showGrades=async a=>{
@@ -428,6 +458,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const grouped=new Map();
     for(const id of ids)grouped.set(id,[]);
     for(const attempt of attempts||[]) if(grouped.has(attempt.student_id))grouped.get(attempt.student_id).push(attempt);
+    if(fields.classId.value!==a.class_id||activeGrade?.id!==a.id)return;
     currentGradeRows=ids.map(id=>{
       const rows=grouped.get(id),completionValue=r=>r.completion_percent??r.score_percent;
        const best=a.mode==='picflash'

@@ -197,6 +197,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       classSelect.disabled = false;
       loaded = true;
+      classSelect.dispatchEvent(new Event('change',{bubbles:true}));
 
     } catch (error) {
       classSelect.replaceChildren(

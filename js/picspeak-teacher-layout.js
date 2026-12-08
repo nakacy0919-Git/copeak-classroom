@@ -73,6 +73,24 @@
     #picSpeakBetaPanel .psv4-saved-header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
     #picSpeakBetaPanel .psv4-saved-header h3{font-size:16px;margin:0;font-weight:850}
     #picSpeakBetaPanel .psv4-saved #pslList .psl-card{border:1px solid #e0eae5!important;background:#f9fbfa!important;border-radius:11px!important;padding:12px!important;margin:8px 0!important}
+    #picSpeakBetaPanel .psv4-saved{border-color:#ead5df}
+    #picSpeakBetaPanel .psl-list-class{background:#f8e8ef;color:#833b5d;padding:6px 12px;border-radius:20px;font-weight:750;font-size:12px}
+    #picSpeakBetaPanel .psv4-saved #pslList .psl-assignment-card{display:grid;grid-template-columns:138px minmax(0,1fr) auto;align-items:center;gap:14px;background:#fff!important;border-color:#eadce4!important;padding:10px 12px!important}
+    #picSpeakBetaPanel .psl-assignment-number{display:flex;gap:8px;align-items:center;justify-content:center;align-self:stretch;min-height:76px;border-radius:11px;background:#f5e0e9;color:#873b60;font-weight:800}
+    #picSpeakBetaPanel .psl-assignment-number span{font-size:16px}
+    #picSpeakBetaPanel .psl-assignment-number strong{font-size:34px;line-height:1;color:#873b60}
+    #picSpeakBetaPanel .psl-assignment-main{min-width:0}
+    #picSpeakBetaPanel .psl-assignment-heading{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    #picSpeakBetaPanel .psl-assignment-heading strong{font-size:16px;color:#432d3b;overflow-wrap:anywhere}
+    #picSpeakBetaPanel .psl-assignment-brand{border-radius:7px;background:#fae7ee;color:#994365;padding:7px 10px;font-weight:850;font-size:12px}
+    #picSpeakBetaPanel .psl-assignment-meta{display:flex;align-items:center;flex-wrap:wrap;gap:5px 12px;margin-top:8px;font-size:12px;color:#75636d}
+    #picSpeakBetaPanel .psl-assignment-status{border-radius:20px;padding:3px 8px;background:#f4ecf0;font-weight:750;color:#76576b}
+    #picSpeakBetaPanel .psl-assignment-status[data-state="受付中"]{background:#e1f3e9;color:#216b46}
+    #picSpeakBetaPanel .psl-assignment-card .psl-actions{justify-content:flex-end;margin:0}
+    #picSpeakBetaPanel .psl-assignment-card .psl-actions button{font-size:12px;background:#f8e9f0;color:#823d5f;border:1px solid #efd5e1;padding:8px 10px}
+    #picSpeakBetaPanel .psl-assignment-card .psl-actions button.danger{background:#fff;color:#ad234b;border-color:#e9c8d4}
+    @media(max-width:900px){#picSpeakBetaPanel .psv4-saved #pslList .psl-assignment-card{grid-template-columns:100px minmax(0,1fr)}#picSpeakBetaPanel .psl-assignment-card .psl-actions{grid-column:2;justify-content:flex-start}}
+    @media(max-width:520px){#picSpeakBetaPanel .psv4-saved #pslList .psl-assignment-card{grid-template-columns:65px minmax(0,1fr);gap:8px;padding:8px!important}#picSpeakBetaPanel .psl-assignment-number{flex-direction:column;gap:2px;min-height:62px}#picSpeakBetaPanel .psl-assignment-number strong{font-size:26px}#picSpeakBetaPanel .psl-assignment-card .psl-actions{grid-column:1/-1}#picSpeakBetaPanel .psv4-saved{padding:12px}}
     #picSpeakBetaPanel .psv4-grades{overflow:auto}
     @media(max-width:850px){#picSpeakBetaPanel .psv4-grid{grid-template-columns:1fr}#picSpeakBetaPanel .psv4-controlrow{grid-template-columns:minmax(0,145px) minmax(0,1fr)}}
     @media(max-width:520px){#picSpeakBetaPanel .psv4-card{padding:13px}#picSpeakBetaPanel .psv4-statsrow{grid-template-columns:1fr 1fr}#picSpeakBetaPanel .psv4-dates{grid-template-columns:1fr}#picSpeakBetaPanel .psv4-controlrow{grid-template-columns:1fr}}
@@ -132,7 +150,7 @@
     const schedule=card(right,4,'公開日・締切','公開期間を設定');const dates=node('div','psv4-dates');form(dates,'picSpeakBetaRelease');form(dates,'picSpeakBetaDue');schedule.append(dates);
     const actions=node('div','psv4-actions');actions.append(get('pslSave'));
     const publish=node('button');publish.type='button';publish.id='psv4Publish';publish.textContent='Publish Assignment';publish.disabled=true;publish.title='まず下書きを保存してください';actions.append(publish,get('pslMessage'));shell.append(actions);
-    const list=node('section','psv4-saved');const lh=node('div','psv4-saved-header');lh.append(node('h3','','保存済みのPicSpeak課題'));list.append(lh,get('pslList'));const grades=node('div','psv4-grades');grades.append(get('pslGradebook'));list.append(grades);shell.append(list);
+    const list=node('section','psv4-saved');const lh=node('div','psv4-saved-header');const listClass=node('span','psl-list-class','クラス未選択');listClass.id='pslListClass';listClass.setAttribute('aria-live','polite');lh.append(node('h3','','保存済みのPicSpeak課題'),listClass);list.append(lh,get('pslList'));const grades=node('div','psv4-grades');grades.append(get('pslGradebook'));list.append(grades);shell.append(list);
     section.append(shell);
     // Hide only obsolete beta presentation after relocating the original live nodes.
     // A single final shell is built; no intermediate versioned shells are created.
