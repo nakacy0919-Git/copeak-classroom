@@ -198,7 +198,7 @@
     button(formatRow,'B 太字',null,()=>choose('bold'));
     button(formatRow,'U 下線',null,()=>choose('underline'));
     button(formatRow,'選択解除',null,()=>choose('clear'));
-    button(formatRow,'全解除',null,()=>{state.ranges=[];state.selection=null;state.text=input.value.trim();paintPreview(state);});
+    button(formatRow,'全解除',null,()=>{state.ranges=[];state.selection=null;state.text=input.value.trim();paintPreview(state);if(id==='studentOwnText')input.dispatchEvent(new CustomEvent('student-palette-applied'));});
     const tip=document.createElement('p');tip.textContent='色だけではなく、太字・下線も組み合わせられます。太字・下線は同じ範囲を再選択して押すと解除できます。';tip.className='copeak-focus-tip';tip.style.cssText='margin:3px 0;color:#475569;font-size:12px';controls.append(tip);
     content.append(controls,status,preview);
     panel.append(heading,content);
@@ -266,7 +266,7 @@
 @media(forced-colors:active){.copeak-focus-highlight{outline:1px solid CanvasText}.copeak-focus-word{text-decoration:underline}.karaoke-active .pace-word.copeak-focus-highlight{-webkit-text-fill-color:CanvasText!important}}
 `;
   document.head.append(style);
-  window.CopeakFocus={clean,restore,get,fromUrl,withUrl,apply,mount};
+  window.CopeakFocus={clean,decorate,restore,get,fromUrl,withUrl,apply,mount};
   function init(){mount('customEng');mount('assignmentText');}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();

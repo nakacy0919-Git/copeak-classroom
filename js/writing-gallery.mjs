@@ -1,4 +1,4 @@
-import {renderParagraphs,wordCount,splitParagraphs} from './writing-paragraphs.mjs';
+import {renderParagraphs,wordCount,splitParagraphs} from './writing-paragraphs.mjs?v=20261209-marks';
 let activeDialog;
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
 const button=(text,fn,cls='btn btn-light')=>{const b=el('button',cls,text);b.type='button';b.onclick=fn;return b;};
@@ -42,7 +42,7 @@ export function openWritingGallery({assignments,className,rosterFor,fetchTexts})
     const article=el('article','wg-card'+(large?' wg-large':'')+(selection.has(r.key)?' wg-selected':''));
     const head=el('div','wg-card-head');head.append(el('strong','',name(r)),el('span','wg-words',r.text?wordCount(r.text)+' words':'未登録'));article.append(head);
     if(!r.text){article.append(el('div','wg-empty','英文はまだ登録されていません'));if(q('[data-metrics]').checked){const foot=el('div','wg-card-actions');foot.append(makeMetrics(r));article.append(foot);}return article;}
-    const body=el('div','wg-passage');renderParagraphs(body,r.text,{color:q('[data-color]').checked,labels:large});article.append(body);
+    const body=el('div','wg-passage');renderParagraphs(body,r.text,{color:q('[data-color]').checked,labels:large,ranges:r.ranges});article.append(body);
     const foot=el('div','wg-card-actions');
     if(q('[data-metrics]').checked)foot.append(makeMetrics(r));
     if(!large){foot.append(iconButton('expand','英文を拡大',()=>{mode='single';focusId=r.key;draw();}),iconButton(selection.has(r.key)?'check':'plus',selection.has(r.key)?'比較から除外':'比較に追加',()=>toggle(r),selection.has(r.key)?'is-active':''));foot.lastChild.setAttribute('aria-pressed',String(selection.has(r.key)));foot.lastChild.disabled=selection.size>=4&&!selection.has(r.key);}
@@ -80,8 +80,8 @@ export function openWritingGallery({assignments,className,rosterFor,fetchTexts})
       const roster=rosterFor(a),ids=roster.filter(r=>r.student.id).map(r=>r.student.id);
       if(!cache.has(a.id))cache.set(a.id,ids.length?await fetchTexts(a.id,ids):[]);
       if(token!==request||!d.open)return;
-      const texts=new Map(cache.get(a.id).map(t=>[t.student_id,t.lesson_text]));
-      entries=roster.map((metrics,i)=>{const r=metrics.student;return {key:r.id||'unlinked-'+i,ordinal:i+1,number:r.student_number,name:r.display_name||'名前未登録',text:texts.get(r.id)||'',metrics};});draw();
+      const texts=new Map(cache.get(a.id).map(t=>[t.student_id,t]));
+      entries=roster.map((metrics,i)=>{const r=metrics.student;return {key:r.id||'unlinked-'+i,ordinal:i+1,number:r.student_number,name:r.display_name||'名前未登録',text:texts.get(r.id)?.lesson_text||'',ranges:texts.get(r.id)?.focus_ranges||[],metrics};});draw();
     }catch{if(token===request&&d.open){status.textContent='英文を取得できませんでした。';actions.append(button('再試行',load));}}
   }
   select.onchange=load;

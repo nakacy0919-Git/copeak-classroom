@@ -1,5 +1,5 @@
 import { recognizePrintedEnglish } from './student-printed-ocr.mjs?v=20261209';
-import { renderParagraphs, wordCount } from './writing-paragraphs.mjs?v=20261207';
+import { renderParagraphs, wordCount } from './writing-paragraphs.mjs?v=20261209-marks';
 import { reportClassroomDiagnostic, flushClassroomDiagnostics } from './classroom-diagnostics.js';
 import './scoring-exclusions.js';
 import { reviewDeliveryUrl } from './launch-safety.js';
@@ -4253,7 +4253,7 @@ function openStudentInputDialog(assignment) {
   cameraButton.onclick=()=>cameraInput.click();
   const paragraphPreview=document.createElement('div');paragraphPreview.className='wg-student-preview';paragraphPreview.hidden=true;input.after(paragraphPreview);
   const previewToggle=document.createElement('button');previewToggle.type='button';previewToggle.className='btn btn-light';previewToggle.textContent='段落プレビュー';input.before(previewToggle);
-  previewToggle.onclick=()=>{paragraphPreview.hidden=!paragraphPreview.hidden;renderParagraphs(paragraphPreview,input.value);};
+  previewToggle.onclick=()=>{paragraphPreview.hidden=!paragraphPreview.hidden;renderParagraphs(paragraphPreview,input.value,{ranges:window.CopeakFocus.get('studentOwnText',input.value.trim())});};
   document.body.append(dialog);
   const palette=window.CopeakFocus.mount('studentOwnText');
   const workspace=document.createElement('div');workspace.className='student-input-workspace';
@@ -4269,7 +4269,7 @@ function openStudentInputDialog(assignment) {
     workspace.dataset.view=view;
     for(const [button,value] of [[editTab,'edit'],[colorTab,'color'],[previewToggle,'paragraph']])button.setAttribute('aria-pressed',String(view===value));
     paragraphPreview.hidden=view!=='paragraph';
-    if(view==='paragraph')renderParagraphs(paragraphPreview,input.value);
+    if(view==='paragraph')renderParagraphs(paragraphPreview,input.value,{ranges:window.CopeakFocus.get('studentOwnText',input.value.trim())});
   }
   editTab.onclick=()=>{if(!confirmed)setView('edit');};
   colorTab.onclick=()=>setView('color');
@@ -4278,12 +4278,23 @@ function openStudentInputDialog(assignment) {
   setView('edit');
   const key='copeak-student-focus-v1:'+ctx.user?.id+':'+assignment.id;
   const getMarks=()=>window.CopeakFocus.get('studentOwnText',input.value.trim());
-  function restoreMarks(text){try{const saved=JSON.parse(localStorage.getItem(key)||'null');if(saved?.text===text)window.CopeakFocus.restore('studentOwnText',saved.ranges);else window.CopeakFocus.restore('studentOwnText',[]);}catch{window.CopeakFocus.restore('studentOwnText',[]);}}
+  function restoreMarks(text,serverRanges){let local=null;try{const saved=JSON.parse(localStorage.getItem(key)||'null');if(saved?.text===text)local=saved.ranges;}catch{}window.CopeakFocus.restore('studentOwnText',serverRanges??local??[]);return serverRanges==null&&Array.isArray(local)&&local.length>0;}
+  let savedMarks=null,markQueue=Promise.resolve();
+  function syncMarks(ranges){const task=markQueue.catch(()=>{}).then(()=>writeMarks(ranges));markQueue=task;return task;}
+  async function writeMarks(ranges){
+    if(ctx.demo)return;
+    const serialized=JSON.stringify(ranges);
+    if(savedMarks===serialized)return;
+    const result=await getClient('student').from('assignment_student_texts').update({focus_ranges:ranges}).eq('assignment_id',assignment.id).eq('student_id',ctx.user.id).select('focus_ranges').single();
+    if(result.error)throw result.error;
+    savedMarks=serialized;
+  }
   let confirmed=false, ready=false, busy=false, recognizing=false;
-  const update=()=>{const text=input.value.trim();dialog.querySelector('[data-count]').textContent=wordCount(text)+' words';start.disabled=!ready||busy||recognizing||!text;cameraButton.disabled=!ready||busy||recognizing||confirmed;colorTab.disabled=!text;previewToggle.disabled=!text;if(!paragraphPreview.hidden)renderParagraphs(paragraphPreview,text);};
-  function accept(text){ocrBar.hidden=true;input.value=text;input.readOnly=true;input.hidden=true;paragraphPreview.hidden=true;previewToggle.hidden=false;restoreMarks(text);confirmed=true;editTab.hidden=true;setView('color');start.textContent='音読を始める →';dialog.querySelector('[data-hint]').textContent='登録済みの英文です。同じ文章で繰り返し練習できます。';status.textContent='英文確定済み';update();}
-  dialog.querySelector('[data-close]').onclick=()=>{if(!busy)dialog.close();};
-  dialog.addEventListener('cancel',e=>{if(busy)e.preventDefault();});
+  const update=()=>{const text=input.value.trim();dialog.querySelector('[data-count]').textContent=wordCount(text)+' words';start.disabled=!ready||busy||recognizing||!text;cameraButton.disabled=!ready||busy||recognizing||confirmed;colorTab.disabled=!text;previewToggle.disabled=!text;if(!paragraphPreview.hidden)renderParagraphs(paragraphPreview,text,{ranges:getMarks()});};
+  function accept(text,serverRanges=null){ocrBar.hidden=true;input.value=text;input.readOnly=true;input.hidden=true;paragraphPreview.hidden=true;previewToggle.hidden=false;const legacy=restoreMarks(text,serverRanges);savedMarks=serverRanges==null?(legacy?null:'[]'):JSON.stringify(serverRanges);confirmed=true;editTab.hidden=true;setView('color');start.textContent='音読を始める →';dialog.querySelector('[data-hint]').textContent='登録済みの英文です。同じ文章で繰り返し練習できます。';status.textContent='英文確定済み';update();if(legacy)syncMarks(getMarks()).catch(()=>{if(dialog.open)status.textContent='装飾の同期に失敗しました。音読開始時に再試行します。';});}
+  async function closeWithMarks(){if(busy)return;if(!confirmed){dialog.close();return;}busy=true;update();try{const ranges=getMarks();try{localStorage.setItem(key,JSON.stringify({text:input.value,ranges}));}catch{}await syncMarks(ranges);dialog.close();}catch{status.textContent='装飾を同期できませんでした。もう一度お試しください。';}finally{busy=false;update();}}
+  dialog.querySelector('[data-close]').onclick=closeWithMarks;
+  dialog.addEventListener('cancel',e=>{e.preventDefault();closeWithMarks();});
   dialog.addEventListener('close',()=>{dialog.remove();personalInputDialog=null;},{once:true});
   input.addEventListener('input',update);
   cameraInput.onchange=async()=>{
@@ -4305,7 +4316,7 @@ function openStudentInputDialog(assignment) {
   };
 
   start.onclick=async()=>{
-    if(confirmed){const ranges=getMarks();try{localStorage.setItem(key,JSON.stringify({text:input.value,ranges}));}catch{} dialog.close();return openCopeak(assignment,input.value,ranges);}
+    if(confirmed){const ranges=getMarks();try{localStorage.setItem(key,JSON.stringify({text:input.value,ranges}));}catch{} busy=true;update();try{await syncMarks(ranges);busy=false;dialog.close();return openCopeak(assignment,input.value,ranges);}catch{status.textContent='装飾を同期できませんでした。もう一度お試しください。';}finally{busy=false;update();}return;}
     const text=input.value.trim();
     if(!text)return;
     const url=new URL(window.COPEAK_CONFIG.copeakBaseUrl);url.searchParams.set('eng',text);url.searchParams.set('title',assignment.title||'');const ranges=getMarks();if(ranges.length)url.searchParams.set('focus',JSON.stringify(ranges));
@@ -4317,21 +4328,21 @@ function openStudentInputDialog(assignment) {
       if(ctx.demo){demoPersonalTexts.set(assignment.id,text);accept(text);}
       else{
         const sb=getClient('student');
-        const {error}=await sb.from('assignment_student_texts').insert({assignment_id:assignment.id,student_id:ctx.user.id,lesson_text:text});
+        const {error}=await sb.from('assignment_student_texts').insert({assignment_id:assignment.id,student_id:ctx.user.id,lesson_text:text,focus_ranges:ranges});
         if(error&&error.code!=='23505')throw error;
-        const saved=await sb.from('assignment_student_texts').select('lesson_text').eq('assignment_id',assignment.id).eq('student_id',ctx.user.id).single();
+        const saved=await sb.from('assignment_student_texts').select('lesson_text,focus_ranges').eq('assignment_id',assignment.id).eq('student_id',ctx.user.id).single();
         if(saved.error)throw saved.error;
-        accept(saved.data.lesson_text);
+        accept(saved.data.lesson_text,saved.data.focus_ranges);
       }
     }catch(error){status.textContent='保存できませんでした。再度お試しください。';console.warn('Personal text registration failed',error?.code);}
     finally{busy=false;update();}
   };
   dialog.showModal();status.textContent='確認中…';
   (async()=>{try{
-    let saved;
+    let saved,serverRanges;
     if(ctx.demo)saved=demoPersonalTexts.get(assignment.id);
-    else{const result=await getClient('student').from('assignment_student_texts').select('lesson_text').eq('assignment_id',assignment.id).eq('student_id',ctx.user.id).maybeSingle();if(result.error)throw result.error;saved=result.data?.lesson_text;}
-    if(!dialog.open)return;ready=true;status.textContent='';if(saved)accept(saved);else if(!compact())input.focus();update();
+    else{const result=await getClient('student').from('assignment_student_texts').select('lesson_text,focus_ranges').eq('assignment_id',assignment.id).eq('student_id',ctx.user.id).maybeSingle();if(result.error)throw result.error;saved=result.data?.lesson_text;serverRanges=result.data?.focus_ranges;}
+    if(!dialog.open)return;ready=true;status.textContent='';if(saved)accept(saved,serverRanges);else if(!compact())input.focus();update();
   }catch(error){status.textContent='登録状況を確認できません。閉じて再度開いてください。';}})();
 }
 

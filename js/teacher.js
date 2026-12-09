@@ -1,5 +1,5 @@
 import { insertWithFreshNumbers, nextStoredNumber, isNumberConflict } from './assignment-number-save.mjs?v=20261207';
-import { openWritingGallery } from './writing-gallery.mjs?v=20261209-metrics';
+import { openWritingGallery } from './writing-gallery.mjs?v=20261209-marks';
 import { reviewDeliveryUrl } from './launch-safety.js';
 import { buildTeacherPracticeUrl } from './teacher-reading-practice.mjs?v=20261117-focus';
 import './scoring-exclusions.js';
@@ -881,7 +881,7 @@ function ensureGradebookControls() {
       rosterFor: a => sortSubmissionStatus(buildSubmissionStatus(a,students,submissions,[],preservedPasses,submissionRoster),'number'),
       fetchTexts: async (id,ids) => {
         if(ctx?.demo)return [];
-        const {data,error}=await getClient('teacher').from('assignment_student_texts').select('student_id,lesson_text').eq('assignment_id',id).in('student_id',ids);
+        const {data,error}=await getClient('teacher').from('assignment_student_texts').select('student_id,lesson_text,focus_ranges').eq('assignment_id',id).in('student_id',ids);
         if(error)throw error;
         return data||[];
       }
