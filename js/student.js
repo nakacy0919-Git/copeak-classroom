@@ -1,3 +1,4 @@
+import { recognizePrintedEnglish } from './student-printed-ocr.mjs?v=20261209';
 import { renderParagraphs, wordCount } from './writing-paragraphs.mjs?v=20261207';
 import { reportClassroomDiagnostic, flushClassroomDiagnostics } from './classroom-diagnostics.js';
 import './scoring-exclusions.js';
@@ -4243,7 +4244,13 @@ function openStudentInputDialog(assignment) {
   dialog.innerHTML = '<div class="student-input-shell"><header><div><small>生徒入力型課題</small><h2></h2></div><button type="button" class="btn btn-light" data-close>閉じる ×</button></header><p data-instructions></p><label for="studentOwnText">自分の英文を貼り付けてください</label><textarea id="studentOwnText" rows="9" maxlength="4000" placeholder="ここに英文を貼り付けてください。"></textarea><div class="student-input-meta"><span data-count>0 words</span><span data-status role="status"></span></div><p class="small muted" data-hint>確定すると英文は変更できません。内容をよく確認してください。</p><footer><button class="btn btn-primary" data-start type="button" disabled>英文を確定する</button></footer></div>';
   const input=dialog.querySelector('textarea'), start=dialog.querySelector('[data-start]'), status=dialog.querySelector('[data-status]');
   dialog.querySelector('h2').textContent=assignment.title;
-  dialog.querySelector('[data-instructions]').textContent=assignment.student_input_instructions||'自分が書いた英文をコピーして、下の欄に貼り付けましょう。';
+  dialog.querySelector('[data-instructions]').textContent=assignment.student_input_instructions||'自分の英文を貼り付けるか、印刷された英文を撮影して読み込みましょう。';
+  const ocrBar=document.createElement('div');
+  ocrBar.className='student-ocr-bar';
+  ocrBar.innerHTML='<button type="button" class="student-ocr-button" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg>撮影して英文を読み込む</button><input type="file" accept="image/*" capture="environment" hidden><span class="student-ocr-note">印刷された紙の英文専用。画面に映った文字は認識しにくく、手書き文字には対応していません。</span>';
+  dialog.querySelector('label[for="studentOwnText"]').after(ocrBar);
+  const cameraButton=ocrBar.querySelector('button'), cameraInput=ocrBar.querySelector('input');
+  cameraButton.onclick=()=>cameraInput.click();
   const paragraphPreview=document.createElement('div');paragraphPreview.className='wg-student-preview';paragraphPreview.hidden=true;input.after(paragraphPreview);
   const previewToggle=document.createElement('button');previewToggle.type='button';previewToggle.className='btn btn-light';previewToggle.textContent='段落プレビュー';input.before(previewToggle);
   previewToggle.onclick=()=>{paragraphPreview.hidden=!paragraphPreview.hidden;renderParagraphs(paragraphPreview,input.value);};
@@ -4272,13 +4279,31 @@ function openStudentInputDialog(assignment) {
   const key='copeak-student-focus-v1:'+ctx.user?.id+':'+assignment.id;
   const getMarks=()=>window.CopeakFocus.get('studentOwnText',input.value.trim());
   function restoreMarks(text){try{const saved=JSON.parse(localStorage.getItem(key)||'null');if(saved?.text===text)window.CopeakFocus.restore('studentOwnText',saved.ranges);else window.CopeakFocus.restore('studentOwnText',[]);}catch{window.CopeakFocus.restore('studentOwnText',[]);}}
-  let confirmed=false, ready=false, busy=false;
-  const update=()=>{const text=input.value.trim();dialog.querySelector('[data-count]').textContent=wordCount(text)+' words';start.disabled=!ready||busy||!text;colorTab.disabled=!text;previewToggle.disabled=!text;if(!paragraphPreview.hidden)renderParagraphs(paragraphPreview,text);};
-  function accept(text){input.value=text;input.readOnly=true;input.hidden=true;paragraphPreview.hidden=true;previewToggle.hidden=false;restoreMarks(text);confirmed=true;editTab.hidden=true;setView('color');start.textContent='音読を始める →';dialog.querySelector('[data-hint]').textContent='登録済みの英文です。同じ文章で繰り返し練習できます。';status.textContent='英文確定済み';update();}
+  let confirmed=false, ready=false, busy=false, recognizing=false;
+  const update=()=>{const text=input.value.trim();dialog.querySelector('[data-count]').textContent=wordCount(text)+' words';start.disabled=!ready||busy||recognizing||!text;cameraButton.disabled=!ready||busy||recognizing||confirmed;colorTab.disabled=!text;previewToggle.disabled=!text;if(!paragraphPreview.hidden)renderParagraphs(paragraphPreview,text);};
+  function accept(text){ocrBar.hidden=true;input.value=text;input.readOnly=true;input.hidden=true;paragraphPreview.hidden=true;previewToggle.hidden=false;restoreMarks(text);confirmed=true;editTab.hidden=true;setView('color');start.textContent='音読を始める →';dialog.querySelector('[data-hint]').textContent='登録済みの英文です。同じ文章で繰り返し練習できます。';status.textContent='英文確定済み';update();}
   dialog.querySelector('[data-close]').onclick=()=>{if(!busy)dialog.close();};
   dialog.addEventListener('cancel',e=>{if(busy)e.preventDefault();});
   dialog.addEventListener('close',()=>{dialog.remove();personalInputDialog=null;},{once:true});
   input.addEventListener('input',update);
+  cameraInput.onchange=async()=>{
+    const file=cameraInput.files?.[0];cameraInput.value='';
+    if(!file||confirmed||busy||recognizing||!ready)return;
+    if(input.value.trim()&&!confirm('現在の英文を撮影した英文に置き換えますか？'))return;
+    const original=input.value;recognizing=true;input.readOnly=true;update();
+    status.textContent='文字認識を準備中…';
+    try{
+      const text=await recognizePrintedEnglish(file,message=>{if(dialog.open)status.textContent=message;});
+      if(!dialog.open||confirmed)return;
+      if(!text||!/[a-zA-Z]{2,}/.test(text)){status.textContent='英文を読み取れませんでした。紙を明るい場所で撮り直してください。';return;}
+      if(text.length>input.maxLength){status.textContent='英文が長すぎます。範囲を絞って撮影してください。';return;}
+      if(input.value!==original){status.textContent='入力済み英文を保持しました。もう一度撮影してください。';return;}
+      input.value=text;window.CopeakFocus.restore('studentOwnText',[]);input.dispatchEvent(new Event('input',{bubbles:true}));setView('edit');
+      status.textContent='読み込み完了。誤認識がないか確認・修正してください。';
+    }catch(error){if(dialog.open)status.textContent='読み込みに失敗しました。通信状況や写真を確認して再度お試しください。';}
+    finally{recognizing=false;if(dialog.open){input.readOnly=confirmed;update();}}
+  };
+
   start.onclick=async()=>{
     if(confirmed){const ranges=getMarks();try{localStorage.setItem(key,JSON.stringify({text:input.value,ranges}));}catch{} dialog.close();return openCopeak(assignment,input.value,ranges);}
     const text=input.value.trim();

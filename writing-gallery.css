@@ -14,3 +14,21 @@
 #writingGalleryButton{margin-left:10px;border-radius:10px;min-height:40px;padding:8px 16px;font-weight:800;white-space:nowrap}
 @media(max-width:850px){.wg-header,.wg-controls{padding:6px 10px}.wg-status{margin-left:0}.wg-field select.input{max-width:140px}.wg-brand h2{font-size:17px}.wg-content{padding:10px}.wg-controls{gap:6px}}
 @media(max-width:550px){.wg-brand{gap:6px}.wg-brand>svg{width:20px;height:20px}.wg-class{font-size:10px}.wg-header{min-height:35px}.wg-controls{gap:5px}.wg-font input{width:55px}.wg-status{font-size:11px}#writingGalleryButton{margin-left:0}}
+/* Compact reading results, sharing Gradebook's actual attempt/pass policy. */
+.wg-card{container-type:inline-size}
+.wg-card-actions{align-items:center;flex-wrap:nowrap;gap:5px;min-height:31px}
+.wg-metrics{display:flex;align-items:center;flex:1;min-width:0;gap:0;margin-right:auto;font-family:system-ui,sans-serif;color:#173d32;font-variant-numeric:tabular-nums}
+.wg-accuracy{display:flex;align-items:center;gap:6px;flex:1;min-width:0}
+.wg-accuracy-ring{--ring-color:#d8a019;position:relative;isolation:isolate;display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;background:conic-gradient(var(--ring-color) var(--wg-percent),#e4eae6 0);font-size:12px;font-weight:800;letter-spacing:-.4px}
+.wg-accuracy-ring::before{content:"";position:absolute;inset:5px;background:white;border-radius:50%;z-index:-1}
+.wg-accuracy-ring.pass{--ring-color:#008866}.wg-accuracy-ring.empty{--ring-color:#d9dfdc;color:#88978e}
+.wg-accuracy-caption{display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+.wg-metric-label{font-size:10px;font-weight:600;line-height:1.15;white-space:nowrap}
+.wg-pass{background:#d9f5e5;color:#087849;font-size:9px;font-weight:800;white-space:nowrap;border-radius:20px;padding:2px 5px}
+.wg-metric{display:flex;flex-direction:column;align-items:center;justify-content:center;border-left:1px solid #e0ebe5;padding:0 8px;min-width:35px;gap:3px}
+.wg-metric strong{font-size:17px;line-height:1;font-weight:800}
+.wg-card-actions>.wg-icon-button{flex:none}
+.wg-grid:has(.wg-metrics){align-items:stretch}
+.wg-grid:has(.wg-metrics) .wg-card-actions{margin-top:auto}
+@container (max-width:290px){.wg-accuracy-ring{width:36px;height:36px;font-size:10px}.wg-accuracy-ring::before{inset:4px}.wg-accuracy{gap:3px}.wg-metric{padding:0 4px;min-width:28px}.wg-metric strong{font-size:14px}.wg-metric-label{font-size:9px}.wg-pass{font-size:8px;padding:2px 3px}.wg-card-actions>.wg-icon-button{min-width:26px;width:26px;padding:3px}}
+@container (max-width:220px){.wg-card-actions:has(.wg-metrics){flex-wrap:wrap}.wg-metrics{flex-basis:100%}}

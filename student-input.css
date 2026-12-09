@@ -49,3 +49,7 @@
  .student-input-shell .copeak-focus-group button{min-height:28px!important;height:28px}
  .student-input-shell [data-hint]{display:none}
 }
+.student-ocr-bar{display:flex;align-items:center;gap:10px;padding:7px 9px;border:1px solid #dbe8e1;border-radius:10px;background:#f5faf7}
+.student-ocr-button{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;border:1px solid #b4d8c7;background:#fff;border-radius:8px;color:#087454;font:700 13px system-ui;padding:9px 11px;cursor:pointer}
+.student-ocr-button svg{width:19px;height:19px;flex:none}.student-ocr-button:disabled{opacity:.45;cursor:default}.student-ocr-note{font-size:11px;line-height:1.4;color:#547166}
+@media(max-width:600px){.student-ocr-bar{flex-direction:column;align-items:stretch;gap:4px;padding:5px 7px}.student-ocr-button{padding:6px;min-height:35px;font-size:12px}.student-ocr-note{font-size:10px;line-height:1.25}}
