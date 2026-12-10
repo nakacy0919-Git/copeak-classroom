@@ -10238,93 +10238,25 @@ async function recognizeAssignmentOcrFiles(
   }
 }
 
-function setAssignmentMediaPanelOpen(
-  type,
-  isOpen
-) {
+const assignmentMediaTypes = ['Youtube', 'Audio', 'Image'];
 
-  const isYoutube =
-    type === 'youtube';
+function toggleAssignmentMediaPanel(type) {
+  const target = $('#assignment' + type + 'Panel');
+  if (!target || !assignmentMediaTypes.includes(type)) return;
+  const willOpen = target.classList.contains('hidden');
 
-
-  const panel =
-    isYoutube
-      ? $('#assignmentYoutubePanel')
-      : $('#assignmentAudioPanel');
-
-
-  const button =
-    isYoutube
-      ? $('#toggleAssignmentYoutube')
-      : $('#toggleAssignmentAudio');
-
-
-  if (
-    !panel ||
-    !button
-  ) {
-    return;
+  // Keep only the selected panel visible, without clearing file inputs.
+  for (const name of assignmentMediaTypes) {
+    const panel = $('#assignment' + name + 'Panel');
+    const button = $('#toggleAssignment' + name);
+    const isOpen = name === type && willOpen;
+    panel?.classList.toggle('hidden', !isOpen);
+    if (!button) continue;
+    button.classList.toggle('is-open', isOpen);
+    button.setAttribute('aria-expanded', String(isOpen));
+    button.style.borderColor = isOpen ? '#2563eb' : '';
+    button.style.background = isOpen ? '#eff6ff' : '';
   }
-
-
-  panel.classList.toggle(
-    'hidden',
-    !isOpen
-  );
-
-
-  button.classList.toggle(
-    'is-open',
-    isOpen
-  );
-
-
-  button.setAttribute(
-    'aria-expanded',
-    isOpen
-      ? 'true'
-      : 'false'
-  );
-
-
-  button.style.borderColor =
-    isOpen
-      ? '#2563eb'
-      : '';
-
-
-  button.style.background =
-    isOpen
-      ? '#eff6ff'
-      : '';
-}
-
-
-function toggleAssignmentMediaPanel(
-  type
-) {
-
-  const panel =
-    type === 'youtube'
-      ? $('#assignmentYoutubePanel')
-      : $('#assignmentAudioPanel');
-
-
-  if (!panel) {
-    return;
-  }
-
-
-  const isOpen =
-    !panel.classList.contains(
-      'hidden'
-    );
-
-
-  setAssignmentMediaPanelOpen(
-    type,
-    !isOpen
-  );
 }
 
 // EVENTS
@@ -10418,86 +10350,12 @@ function previewYoutubeClipIfReady() {
 );
 
 
-$('#toggleAssignmentYoutube').onclick =
-  () => {
-
-    toggleAssignmentMediaPanel(
-      'youtube'
-    );
-
-  };
-
-
-$('#toggleAssignmentAudio').onclick =
-  () => {
-
-    toggleAssignmentMediaPanel(
-      'audio'
-    );
-
-  };
-
-$('#toggleAssignmentImage').onclick =
-  () => {
-
-    const panel =
-      $('#assignmentImagePanel');
-
-    const button =
-      $('#toggleAssignmentImage');
-
-
-    const willOpen =
-      panel
-        ?.classList
-        .contains(
-          'hidden'
-        );
-
-
-    $('#assignmentYoutubePanel')
-      ?.classList
-      .add(
-        'hidden'
-      );
-
-    $('#assignmentAudioPanel')
-      ?.classList
-      .add(
-        'hidden'
-      );
-
-
-    $('#toggleAssignmentYoutube')
-      ?.setAttribute(
-        'aria-expanded',
-        'false'
-      );
-
-    $('#toggleAssignmentAudio')
-      ?.setAttribute(
-        'aria-expanded',
-        'false'
-      );
-
-
-    panel
-      ?.classList
-      .toggle(
-        'hidden',
-        !willOpen
-      );
-
-
-    button
-      ?.setAttribute(
-        'aria-expanded',
-        willOpen
-          ? 'true'
-          : 'false'
-      );
-  };
-
+for (const type of assignmentMediaTypes) {
+  const button = $('#toggleAssignment' + type);
+  if (!button) continue;
+  button.setAttribute('aria-controls', 'assignment' + type + 'Panel');
+  button.onclick = () => toggleAssignmentMediaPanel(type);
+}
 
 $('#assignmentImage')
   ?.addEventListener(
