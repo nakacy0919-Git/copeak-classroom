@@ -4,7 +4,7 @@
  * No writes to the database are performed by this module.
  */
 import { getClient, demoRole } from './supabase.js';
-import {createVocaDashGradebook} from './vocadash-gradebook.js?v=20261210-mixed';
+import {createVocaDashGradebook} from './vocadash-gradebook.js?v=20261210-dashboard';
 import {bestAttempt,passByHistory,metric,headline,breakdown,condition,gradeLabel} from './picspeak-assessment.js';
 
 const css = `

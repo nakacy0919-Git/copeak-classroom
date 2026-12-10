@@ -6,7 +6,7 @@ export function gradeMetrics(wordCount,row){
  const rounds=Math.max(0,Math.min(4,Math.floor(Number(row?.completed_rounds)||0)));
  const percentage=n=>total?Math.floor(n*100/total):0;
  const passed=total>0&&meaning===total&&reading===total&&rounds===4;
- return {total,meaning,reading,rounds,meaningPct:percentage(meaning),readingPct:percentage(reading),progressPct:percentage(reading),passed,status:passed?'合格':meaning||reading?'学習中':'未着手',updatedAt:row?.updated_at||null};
+ return {accuracy:averageAccuracy([row]),total,meaning,reading,rounds,meaningPct:percentage(meaning),readingPct:percentage(reading),progressPct:percentage(reading),passed,status:passed?'合格':meaning||reading?'学習中':'未着手',updatedAt:row?.updated_at||null};
 }
 export function rosterRows(members,roster,progress,wordCount){
  const names=new Map(roster.filter(r=>r.linked_student_id).map(r=>[r.linked_student_id,r]));
@@ -18,3 +18,7 @@ export const csvCell=value=>{let s=String(value??'');if(/^[\s]*[=+@\-]/.test(s))
 
 // Null targets preserve the original whole-class assignment behavior.
 export function targetMembers(members,targets){if(targets==null)return members;const ids=new Set(Array.isArray(targets)?targets:[]);return members.filter(m=>ids.has(m.student_id));}
+
+export function accuracyTotals(row){let count=0,sum=0;for(const x of Object.values(row?.reading_sessions||{})){if(Number.isInteger(x?.count)&&x.count>0&&Number.isInteger(x.sum)&&x.sum>=0&&x.sum<=x.count*100){count+=x.count;sum+=x.sum;}}return {count,sum};}
+export function averageAccuracy(rows){const t=rows.reduce((a,r)=>{const x=accuracyTotals(r);return {count:a.count+x.count,sum:a.sum+x.sum}}, {count:0,sum:0});return t.count?Math.round(t.sum/t.count*10)/10:null;}
+export const accuracyLabel=n=>n==null?'—':n+'%';
