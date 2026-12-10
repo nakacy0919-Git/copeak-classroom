@@ -45,8 +45,8 @@
   const num=(t)=>{const n=Number(t);return t!==''&&t!=null&&Number.isFinite(n)?n:null;};
   const clean=(s)=>String(s||'').replace(/\s+/g,' ').trim();
   const standardStatus=(row)=>row.done?'完了':row.upcoming?'公開前':row.overdue?'締切終了':/練習中|あと少し/.test(row.status)?'練習中':clean(row.status)||'未完了';
-  const label=(row)=>row.type==='copeak'?'Copeak · 音読':'PicSpeak · '+(NAMES[row.mode?.replace(/\s/g,'')]||row.mode||'画像描写');
-  const glyph=(row)=>row.type==='copeak'?'book':({SNAPSHOT:'photo',MOSAIC:'tiles',DETECTIVE:'search',ORALQUEST:'microphone',STORY:'film',PICFLASH:'bolt'})[row.mode?.replace(/\s/g,'')]||'photo';
+  const label=(row)=>row.type==='vocadash'?'VocaDash · 語彙':row.type==='copeak'?'Copeak · 音読':'PicSpeak · '+(NAMES[row.mode?.replace(/\s/g,'')]||row.mode||'画像描写');
+  const glyph=(row)=>row.type==='vocadash'?'layers':row.type==='copeak'?'book':({SNAPSHOT:'photo',MOSAIC:'tiles',DETECTIVE:'search',ORALQUEST:'microphone',STORY:'film',PICFLASH:'bolt'})[row.mode?.replace(/\s/g,'')]||'photo';
   const main={status:'todo',source:'all',page:0,selected:null,items:[],modal:false,activeTrigger:null,prevOverflow:'',focusKey:null};
   let root,grid,nav,mini,stats,healthPanel,healthStatus,footer,dialog,dialogContent,dialogTitle,dialogType,dialogClose,dialogCTA,dialogNote,rankingTarget,readingList,picList,rankObserver;
   let observer,pending=false;
@@ -72,6 +72,7 @@
         done:/合格/.test(status),upcoming:/公開前/.test(status),overdue:/締切済み|締切終了/.test(status),source:card,
         headline:clean(card.querySelector('.psl-scores strong')?.textContent)});
     });
+    document.getElementById('vdStudentList')?.querySelectorAll('.vd-student-card').forEach(card=>{const total=Number(card.dataset.total)||0,complete=Number(card.dataset.complete)||0,meaning=Number(card.dataset.meaning)||0,dueMs=num(card.dataset.dueMs),done=card.dataset.status==='done',overdue=!done&&Number.isFinite(dueMs)&&dueMs<=Date.now();rows.push({key:'v:'+card.dataset.vdId,type:'vocadash',title:clean(card.querySelector('h3')?.textContent),status:done?'合格':overdue?'締切済み':meaning?'練習中':'未実施',done,overdue,upcoming:false,source:card,dueMs,deadline:clean(card.querySelector('small')?.textContent),deadlineDate:Number.isFinite(dueMs)?new Date(dueMs).toLocaleString('ja-JP',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}):'',headline:card.dataset.progress+'%',total,meaning,complete,rounds:Number(card.dataset.rounds)||0,wordCount:Number(card.dataset.wordCount)||0});});
     return rows;
   }
   function liftRank(){
@@ -92,7 +93,7 @@
     mini=make('div','cso-rankmini');root.append(mini);
     const taskTop=make('div','cso-task-head');const title=make('div');title.append(make('span','cso-overline','YOUR ASSIGNMENTS'),make('h2','','課題一覧'));const controls=make('div','cso-controls');nav=make('div','cso-tabs');nav.setAttribute('role','group');nav.setAttribute('aria-label','課題の絞り込み');
     for(const [id,text] of [['todo','未完了'],['done','完了'],['all','すべて']]){const b=make('button','cso-tab',text);b.type='button';b.dataset.status=id;b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>{main.status=id;main.page=0;render();});nav.append(b);}
-    const source=make('select','cso-source-select');source.setAttribute('aria-label','課題の種類');for(const [id,text] of [['all','すべての種類'],['copeak','Copeak 音読'],['picspeak','PicSpeak 画像描写']]){const o=make('option','',text);o.value=id;source.append(o);}source.addEventListener('change',()=>{main.source=source.value;main.page=0;render();});source.id='csoSourceSelect';
+    const source=make('select','cso-source-select');source.setAttribute('aria-label','課題の種類');for(const [id,text] of [['all','すべての種類'],['copeak','Copeak 音読'],['picspeak','PicSpeak 画像描写'],['vocadash','VocaDash 語彙']]){const o=make('option','',text);o.value=id;source.append(o);}source.addEventListener('change',()=>{main.source=source.value;main.page=0;render();});source.id='csoSourceSelect';
     controls.append(nav,source);taskTop.append(title,controls);root.append(taskTop);
     const statusline=make('div','cso-statusline');statusline.id='csoStatusLine';statusline.setAttribute('role','status');root.append(statusline);
     grid=make('div','cso-grid');root.append(grid);
@@ -105,7 +106,7 @@
     dialogContent=make('div','cso-modalcontent');dialog.append(dialogContent);
     const actions=make('div','cso-modalactions');dialogNote=make('span','cso-launch-note','課題へ進みます');dialogCTA=make('button','cso-primary');dialogCTA.type='button';dialogCTA.append(icon('arrow',22),make('span','','学習を始める'));actions.append(dialogNote,dialogCTA);dialog.append(actions);
     dialogCTA.addEventListener('click',()=>{
-      const item=main.items.find(v=>v.key===main.selected);const start=item?.source?.querySelector('.start-btn,.psl-challenge');
+      const item=main.items.find(v=>v.key===main.selected);const start=item?.source?.querySelector('.start-btn,.psl-challenge,.vd-challenge');
       if(!start||start.disabled)return;
       start.click();closeModal();
     });
@@ -217,7 +218,7 @@
   // Classify against the original timestamp, not translated display text.
   // Only open, unfinished work pulses; closing a lesson immediately stops it.
   function deadlineState(item, now=Date.now()){
-    if(item.type!=='copeak'||!Number.isFinite(item.dueMs))return {kind:'normal',remaining:''};
+    if(!['copeak','vocadash'].includes(item.type)||!Number.isFinite(item.dueMs))return {kind:'normal',remaining:''};
     const left=item.dueMs-now;
     if(item.done)return {kind:'complete',remaining:''};
     if(left<=0)return {kind:'expired',remaining:''};
@@ -255,7 +256,7 @@
   }
   function tile(item){
     const reading=item.type==='copeak', d=deadlineState(item);
-    const b=make('button','cso-tile '+(reading?'cso-green cso-reading-card':'cso-pink')+(item.done?' cso-complete':'')+(item.overdue||d.kind==='expired'?' cso-expired':'')+(d.kind==='urgent'?' cso-deadline-urgent':''));
+    const b=make('button','cso-tile '+(reading?'cso-green cso-reading-card':item.type==='vocadash'?'cso-voca':'cso-pink')+(item.done?' cso-complete':'')+(item.overdue||d.kind==='expired'?' cso-expired':'')+(d.kind==='urgent'?' cso-deadline-urgent':''));
     b.type='button';const tag=assignmentTag(item);b.title=[tag,item.title].filter(Boolean).join(' | ');
     const currentStatus=d.kind==='urgent'?'締切間近':standardStatus(item);
     b.setAttribute('aria-label',[tag,item.title,standardStatus(item),reading&&item.deadlineDate?'締切 '+item.deadlineDate:'',d.remaining,'詳細を開く'].filter(Boolean).join('、'));
@@ -286,7 +287,7 @@
       if(d.remaining){const remaining=make('span','cso-deadline-remaining');remaining.append(icon('clock',13),make('span','',d.remaining));deadline.append(remaining);}
       foot.append(deadline);
     }else{
-      const detail=item.headline&&item.headline!=='—'?'最高 '+item.headline:item.deadline||'';
+      const detail=item.type==='vocadash'?item.wordCount+'語 · 進捗 '+item.headline+' · '+item.deadline:item.headline&&item.headline!=='—'?'最高 '+item.headline:item.deadline||'';
       foot.append(make('span','cso-tile-data',detail||'タップして詳細を確認'));
     }
     foot.append(make('span','cso-tile-link',item.done?'成果を見る →':'課題を見る →'));b.append(foot);
@@ -311,12 +312,12 @@
     const ordered=filtered;
     const limit=12,max=Math.max(0,Math.ceil(ordered.length/limit)-1);main.page=Math.min(Math.max(main.page,0),max);
     const statusLabel=main.status==='done'?'完了した課題':main.status==='todo'?'未完了の課題':'すべての課題';
-    const sourceLabel=main.source==='copeak'?' · Copeak':main.source==='picspeak'?' · PicSpeak':'';
+    const sourceLabel=main.source==='copeak'?' · Copeak':main.source==='picspeak'?' · PicSpeak':main.source==='vocadash'?' · VocaDash':'';
     root.querySelector('#csoStatusLine').textContent=`${statusLabel}${sourceLabel} ${ordered.length} 件 · 全 ${all.length} 件`;
     // Keep unchanged cards in place across the one-second countdown render.
     // This also preserves keyboard focus and the deadline pulse animation.
     const pageItems=ordered.slice(main.page*limit,(main.page+1)*limit);
-    const signature=JSON.stringify([main.status,main.source,main.page,pageItems.map(item=>[item.key,item.title,item.assignmentNo,item.assignmentLabel,item.status,item.done,item.upcoming,item.overdue,item.deadlineDate,item.deadline,item.headline,item.mode,passRule(item),deadlineState(item)])]);
+    const signature=JSON.stringify([main.status,main.source,main.page,pageItems.map(item=>[item.key,item.title,item.assignmentNo,item.assignmentLabel,item.status,item.done,item.upcoming,item.overdue,item.deadlineDate,item.deadline,item.headline,item.mode,item.meaning,item.complete,item.rounds,passRule(item),deadlineState(item)])]);
     if(grid.dataset.cardSignature!==signature){
       grid.dataset.cardSignature=signature;
       grid.replaceChildren();for(const item of pageItems)grid.append(tile(item));
@@ -334,10 +335,10 @@
     return box;
   }
   function fillModal(item){
-    const pink=item.type==='picspeak';dialog.classList.toggle('cso-modal-pink',pink);
+    const pink=item.type==='picspeak',voca=item.type==='vocadash';dialog.classList.toggle('cso-modal-pink',pink);dialog.classList.toggle('cso-modal-voca',voca);
     dialogType.textContent=[assignmentTag(item),item.type==='copeak'?'':label(item),standardStatus(item)].filter(Boolean).join('  /  ');dialogTitle.textContent=item.title;
-    const start=item.source.querySelector('.start-btn,.psl-challenge');dialogCTA.disabled=!start||start.disabled;
-    dialogCTA.querySelector('span:last-child').textContent=dialogCTA.disabled?'現在は開始できません':pink?'PicSpeakに挑戦する':'Copeakで音読を始める';
+    const start=item.source.querySelector('.start-btn,.psl-challenge,.vd-challenge');dialogCTA.disabled=!start||start.disabled;
+    dialogCTA.querySelector('span:last-child').textContent=dialogCTA.disabled?'現在は開始できません':pink?'PicSpeakに挑戦する':voca?'VocaDashで学習する':'Copeakで音読を始める';
     dialogNote.textContent=dialogCTA.disabled?'公開日時または締切をご確認ください':'タップして教材を開きます';
     dialogContent.replaceChildren();
     const summary=make('div','cso-modal-grid');const left=make('div','cso-details-left');const right=make('div','cso-details-right');
@@ -345,12 +346,12 @@
     if(item.type==='copeak'){
       const rule=ruleNotice(item);if(rule)description.append(rule);
       const panel=item.source.querySelector('.student-pass-panel');if(panel){const note=make('div','cso-criteria');const ja=passRule(item)?.ja!==false;note.append(make('h4','',ja?'項目別最高記録（参考・合格判定とは別）':'Separate personal bests — reference only'));const copy=panel.cloneNode(true);const title=copy.querySelector('.student-pass-title');if(title)title.textContent=ja?'項目別の目標と最高記録':'Individual targets and bests';copy.querySelectorAll('.student-gauge-goal-text,.student-gauge-goal-line span').forEach(el=>{el.textContent=el.textContent.replace(/合格/g,'目標');});note.append(copy);description.append(note);}
-    }else{
+    }else if(voca){description.append(make('p','',item.wordCount+'語 × 4回の学習チャレンジ'),make('p','','語彙選択と例文音読100%を両方クリアします。未合格の単語は再出題されます。'));}else{
       const details=item.source.querySelector('.psl-detail');if(details){const breakdown=details.cloneNode(true);breakdown.hidden=false;description.append(breakdown);}
     }
     left.append(description);
     const perf=make('section','cso-perf');perf.append(make('h3','','あなたの学習成果'));const quick=make('div','cso-kpis');
-    if(pink){const scores=[...item.source.querySelectorAll('.psl-scores>div')];for(let i=0;i<Math.min(3,scores.length);i++){
+    if(voca){quick.append(kpi('語彙選択',item.meaning+'/'+item.total,'累計合格数','layers'),kpi('音読100%',item.complete+'/'+item.total,'累計合格数','microphone'),kpi('全語到達回数',item.rounds+'/4','回','check'),kpi('コース進捗',item.headline,'','target'));}else if(pink){const scores=[...item.source.querySelectorAll('.psl-scores>div')];for(let i=0;i<Math.min(3,scores.length);i++){
       const value=clean(scores[i].querySelector('strong')?.textContent)||'—';const cap=clean(scores[i].querySelector('span')?.textContent)||['最高達成率','練習回数','累計単語'][i];quick.append(kpi(cap,value,'',i===0?'target':i===1?'layers':'microphone'));}
     }else{
       const acc=num(item.acc),wpm=num(item.wpm),performance=num(item.performance),reads=num(item.reads);
@@ -359,7 +360,7 @@
       if(latestA!==null||latestW!==null){const last=make('p','cso-kpi-note','最新の音読（参考）：Accuracy '+(latestA===null?'—':latestA+'%')+' / WPM '+(latestW===null?'—':latestW));last.style.margin='10px 0 0';perf.append(last);}
     }
     if(!quick.children.length)quick.append(kpi('成績','—','課題に取り組むと表示されます','target'));
-    perf.append(quick);right.append(perf,getRankContent(item));
+    perf.append(quick);right.append(perf);if(!voca)right.append(getRankContent(item));
     const about=make('div','cso-coach');about.append(icon('sparkles',21),make('div','',item.done?'取り組みの成果を確認できます。':'少しずつの練習が、次の成長につながります。'));right.append(about);
     summary.append(left,right);dialogContent.append(summary);
   }
@@ -378,6 +379,7 @@
     observer.observe(readingList,{childList:true,attributes:true,attributeFilter:['data-cso-learning-health']});if(picList)observer.observe(picList,{childList:true});
     if(!picList){const waiting=new MutationObserver(()=>{const el=document.getElementById('pslStudentList');if(el){picList=el;observer.observe(picList,{childList:true});waiting.disconnect();update();}});waiting.observe(document.body,{childList:true,subtree:true});window.setTimeout(()=>waiting.disconnect(),30000);}
     for(const id of ['avgAccuracy','bestWpm','progressPct']){const el=document.getElementById(id);if(el)observer.observe(el,{childList:true,characterData:true,subtree:true});}
+    const attachVoca=()=>{const list=document.getElementById('vdStudentList');if(!list)return false;observer.observe(list,{childList:true,subtree:true,attributes:true,attributeFilter:['data-progress','data-status','data-meaning','data-complete','data-rounds']});update();return true;};if(!attachVoca()){const waitingVoca=new MutationObserver(()=>{if(attachVoca())waitingVoca.disconnect();});waitingVoca.observe(document.body,{childList:true,subtree:true});window.setTimeout(()=>waitingVoca.disconnect(),30000);}
     render();
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();

@@ -23,7 +23,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  const header=$('h2','VocaDash · 語彙課題'),status=$('p','',{role:'status'}),content=$('div'),toggle=$('button',role==='teacher'?'語彙課題の配信・進捗管理':'課題を更新',{type:'button',class:'btn btn-light'});
  section.append(header,toggle,status,content);
  if(role==='teacher'){toggle.textContent='↻ 課題管理を更新';}
- else anchor.closest('.student-roadmap,.section')?.insertAdjacentElement('afterend',section)||anchor.insertAdjacentElement('afterend',section);
+ else{section.id='vdStudentSection';content.id='vdStudentList';anchor.closest('.student-roadmap,.section')?.insertAdjacentElement('afterend',section)||anchor.insertAdjacentElement('afterend',section);}
  if(demoRole()){status.textContent='ログイン後に利用できます。';toggle.disabled=true;return;}
  const sb=getClient(role);if(!sb){status.textContent='接続設定がありません。';return;}
  let user=null,popup=null,launch=null,selection=null,loading=false,teacherClass='',classSelect=null,pickerHost=null,pickerTimer=null,wizard=null;
@@ -54,11 +54,11 @@ document.addEventListener('DOMContentLoaded',()=>{
    l.marks=result.data.marks;l.roundCompletedAt=result.data.round_completed_at;l.reviewAt=result.data.review_at||{};e.source.postMessage({...ack,ok:true,marks:l.marks,round_completed_at:l.roundCompletedAt,review_at:l.reviewAt},VOCADASH);status.textContent='VocaDashの進捗を保存しました。';renderStudentRow(l.assignment,counts(l.assignment,l.marks,result.data.completed_rounds,l.roundCompletedAt));
   }catch(err){e.source.postMessage({...ack,ok:false},VOCADASH);error(err);}
  });
- function renderStudentRow(a,c){const node=Array.from(content.querySelectorAll('[data-vd-id]')).find(n=>n.dataset.vdId===a.id);if(!node)return;node.querySelector('[data-vd-progress]').textContent='チャレンジ '+c.rounds+'/4回 · 累計 意味 '+c.meaning+'/'+c.total+' · 音読100% '+c.complete+'/'+c.total+' · 進捗 '+pct(c)+'% · '+nextLabel(c);node.querySelector('progress').value=c.complete;}
+ function renderStudentRow(a,c){const node=Array.from(content.querySelectorAll('[data-vd-id]')).find(n=>n.dataset.vdId===a.id);if(!node)return;const done=c.total>0&&c.complete===c.total,expired=Date.now()>Date.parse(a.due_at);node.dataset.status=done?'done':expired?'late':'todo';node.dataset.progress=String(pct(c));node.dataset.meaning=String(c.meaning);node.dataset.complete=String(c.complete);node.dataset.total=String(c.total);node.dataset.rounds=String(c.rounds);node.querySelector('[data-vd-progress]').textContent='語彙 '+c.meaning+'/'+c.total+' · 音読 '+c.complete+'/'+c.total+' · '+pct(c)+'%';node.querySelector('progress').value=c.complete;const start=node.querySelector('.vd-challenge');start.textContent=done?'成果を見る':expired?'締切済み':'VocaDashで学習する →';start.disabled=expired&&!done;}
  async function student(){
   const u=await getUser();const assignments=fail(await sb.from('vocadash_assignments').select(SUMMARY).order('due_at',{ascending:false}).limit(200));const rows=assignments.length?fail(await sb.from('vocadash_progress').select('assignment_id,challenge_meaning_count,challenge_complete_count,completed_rounds,round_completed_at').eq('student_id',u.id).in('assignment_id',assignments.map(a=>a.id))):[];
   const map=new Map(rows.map(r=>[r.assignment_id,r]));content.replaceChildren();if(!assignments.length)content.append($('p','現在の語彙課題はありません。'));
-  for(const a of assignments){const c=summaryCounts(a,map.get(a.id));const article=$('article',undefined,{'data-vd-id':a.id});article.style.cssText='padding:12px;border-top:1px solid #d5e5d9';const p=$('p','',{'data-vd-progress':''}),progress=$('progress',undefined,{max:c.total,value:c.complete});progress.style.width='100%';article.append($('h3',a.title),$('small','締切 '+fmt(a.due_at)),p,progress,button(c.complete===c.total?'結果を見る':'学習開始・続き',()=>open('study',a)));content.append(article);renderStudentRow(a,c);}
+  for(const a of assignments){const c=summaryCounts(a,map.get(a.id));const article=$('article',undefined,{'data-vd-id':a.id,class:'vd-student-card','data-due-ms':String(Date.parse(a.due_at)),'data-word-count':String(a.word_count)});article.style.cssText='padding:12px;border:1px solid #d5e5d9;border-radius:12px;margin:8px 0';const p=$('p','',{'data-vd-progress':''}),progress=$('progress',undefined,{max:c.total,value:c.complete});progress.style.width='100%';const start=button('VocaDashで学習する →',()=>open('study',a));start.classList.add('vd-challenge');article.append($('h3',a.title),$('small','締切 '+fmt(a.due_at)),p,progress,start);content.append(article);renderStudentRow(a,c);}
   status.textContent='';
  }
  async function teacher(){
@@ -110,5 +110,5 @@ document.addEventListener('DOMContentLoaded',()=>{
   classSelect.addEventListener('change',()=>{void renderRecipients();});await dashboard();status.textContent='';
  }
  async function refresh(){if(loading)return;loading=true;toggle.disabled=true;try{await (role==='teacher'?teacher():student());}catch(e){error(e)}finally{loading=false;toggle.disabled=false;}}
- toggle.addEventListener('click',refresh);if(role==='student')void refresh();else{let opened=false;section.addEventListener('vd:open',()=>{if(!opened){opened=true;void refresh();}});if(!section.classList.contains('psw-hidden')){opened=true;void refresh();}}
+ toggle.addEventListener('click',refresh);if(role==='student'){let last=0;const reload=()=>{if(Date.now()-last<5000)return;last=Date.now();void refresh();};window.addEventListener('focus',reload);document.addEventListener('visibilitychange',()=>{if(!document.hidden)reload();});window.addEventListener('pageshow',reload);reload();}else{let opened=false;section.addEventListener('vd:open',()=>{if(!opened){opened=true;void refresh();}});if(!section.classList.contains('psw-hidden')){opened=true;void refresh();}}
 });
