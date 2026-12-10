@@ -10,3 +10,6 @@ test('VocaDash has a static assignment tab target and does not insert a second b
 test('teacher picker embeds the real VocaDash site while student study retains popup bridge',()=>{const s=readFileSync(new URL('../js/vocadash-assignments.js',import.meta.url),'utf8');assert.match(s,/if\(kind==='pick'\)\{openPicker\(\);return;\}/);assert.match(s,/url.searchParams.set\('embed','1'\)/);assert.match(s,/source:frame.contentWindow/);assert.match(s,/e.origin!==VOCADASH\|\|!l\|\|e.source!==l.source\|\|d\?\.nonce!==l.nonce/);assert.match(s,/vocadash_teacher_unlocked/);});
 
 test('combined unit payload keeps one assignment insert and loads all selected unit IDs',()=>{const s=readFileSync(new URL('../js/vocadash-assignments.js',import.meta.url),'utf8');assert.match(s,/unit_id,unit_ids,version,word_ids/);assert.match(s,/unit_ids:units/);assert.match(s,/units\[0\]!==p\?\.unit_id/);assert.match(s,/\.insert\(\{\.\.\.selection,class_id:/);});
+
+import {targetMembers} from '../js/vocadash-grade-metrics.mjs';
+test('individual assignments only count selected class members; legacy null retains all',()=>{const members=[{student_id:'a'},{student_id:'b'}];assert.deepEqual(targetMembers(members,null),members);assert.deepEqual(targetMembers(members,['b','other']),[members[1]]);assert.deepEqual(targetMembers(members,[]),[]);});

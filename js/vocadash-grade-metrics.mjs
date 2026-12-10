@@ -15,3 +15,6 @@ export function rosterRows(members,roster,progress,wordCount){
  return [...new Map(members.map(m=>[m.student_id,m])).values()].map(m=>{const r=names.get(m.student_id);return {id:m.student_id,name:r?.display_name||m.profiles?.display_name||'登録済み生徒',number:r?.student_number||'',...gradeMetrics(wordCount,records.get(m.student_id))};}).sort((a,b)=>{const x=number(a.number),y=number(b.number);return (x===y?0:x<y?-1:1)||a.name.localeCompare(b.name,'ja',{numeric:true})||a.id.localeCompare(b.id)});
 }
 export const csvCell=value=>{let s=String(value??'');if(/^[\s]*[=+@\-]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';};
+
+// Null targets preserve the original whole-class assignment behavior.
+export function targetMembers(members,targets){if(targets==null)return members;const ids=new Set(Array.isArray(targets)?targets:[]);return members.filter(m=>ids.has(m.student_id));}
