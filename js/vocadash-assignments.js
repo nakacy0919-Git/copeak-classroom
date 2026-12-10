@@ -14,11 +14,11 @@ const role=/\/teacher(?:\.html)?\/?$/.test(location.pathname)?'teacher':'student
 document.addEventListener('DOMContentLoaded',()=>{
  const anchor=role==='teacher'?document.getElementById('newAssignment'):document.getElementById('assignmentList');
  if(!anchor)return;
- const section=$('section',undefined,{class:'paper section vd-classroom-section'});
- section.style.cssText='padding:18px;margin:16px 0;border:1px solid #b9d5c4;border-radius:16px;background:#fff;color:#24483a';
+ const section=$('section',undefined,role==='teacher'?{id:'vdAssignmentPanel',class:'vd-classroom-section psw-hidden'}:{class:'paper section vd-classroom-section'});
+ section.style.cssText=role==='teacher'?'padding:6px 0;color:#24483a':'padding:18px;margin:16px 0;border:1px solid #b9d5c4;border-radius:16px;background:#fff;color:#24483a';
  const header=$('h2','VocaDash · 語彙課題'),status=$('p','',{role:'status'}),content=$('div'),toggle=$('button',role==='teacher'?'語彙課題の配信・進捗管理':'課題を更新',{type:'button',class:'btn btn-light'});
  section.append(header,toggle,status,content);
- if(role==='teacher')anchor.closest('section')?.insertAdjacentElement('afterend',section)||anchor.parentNode.insertAdjacentElement('afterend',section);
+ if(role==='teacher'){const host=document.querySelector('[data-platform-page="assignments"] section.paper.section');if(!host)return;host.append(section);toggle.textContent='↻ 課題管理を更新';}
  else anchor.closest('.student-roadmap,.section')?.insertAdjacentElement('afterend',section)||anchor.insertAdjacentElement('afterend',section);
  if(demoRole()){status.textContent='ログイン後に利用できます。';toggle.disabled=true;return;}
  const sb=getClient(role);if(!sb){status.textContent='接続設定がありません。';return;}
@@ -54,13 +54,13 @@ document.addEventListener('DOMContentLoaded',()=>{
  async function teacher(){
   await getUser();
   const allowed=await sb.rpc('vocadash_teacher_unlocked');if(allowed.error)throw Error(allowed.error.message);
-  if(!allowed.data){content.replaceChildren();const form=$('form'),input=$('input',undefined,{type:'password',inputmode:'numeric',maxlength:'4',autocomplete:'off',required:'required',placeholder:'教員用パスワード'}),submit=$('button','解除',{type:'submit',class:'btn btn-light'});form.append($('p','語彙課題の設定・配信はパスワードを知っている承認済み教員のみ利用できます。'),input,submit);content.append(form);form.addEventListener('submit',async e=>{e.preventDefault();submit.disabled=true;try{const pin=input.value;input.value='';const result=await sb.rpc('vocadash_unlock_teacher',{p_pin:pin});if(result.error)throw Error(result.error.message);if(!result.data){status.textContent='認証できません。入力内容を確認してください。5回失敗すると15分間制限されます。';return;}status.textContent='';await teacher();}catch(e){error(e)}finally{submit.disabled=false;}});return;}
+  if(!allowed.data){content.replaceChildren();const form=$('form',undefined,{class:'vd-unlock-form'}),input=$('input',undefined,{class:'input',type:'password',inputmode:'numeric',maxlength:'4',autocomplete:'off',required:'required',placeholder:'教員用パスワード'}),submit=$('button','解除',{type:'submit',class:'btn btn-light'});form.append($('p','語彙課題の設定・配信はパスワードを知っている承認済み教員のみ利用できます。'),input,submit);content.append(form);form.addEventListener('submit',async e=>{e.preventDefault();submit.disabled=true;try{const pin=input.value;input.value='';const result=await sb.rpc('vocadash_unlock_teacher',{p_pin:pin});if(result.error)throw Error(result.error.message);if(!result.data){status.textContent='認証できません。入力内容を確認してください。5回失敗すると15分間制限されます。';return;}status.textContent='';await teacher();}catch(e){error(e)}finally{submit.disabled=false;}});return;}
   const classes=fail(await sb.from('classes').select('id,name').order('name').limit(200));content.replaceChildren();
   if(!classes.length){status.textContent='対象クラスがありません。';return;}
   classSelect=$('select');for(const c of classes)classSelect.append($('option',c.name,{value:c.id}));teacherClass=classes.some(c=>c.id===teacherClass)?teacherClass:classes.some(c=>c.id===localStorage.getItem('copeak_teacher_class_id'))?localStorage.getItem('copeak_teacher_class_id'):classes[0].id;classSelect.value=teacherClass;
   const selected=$('p',selection?selection.title+' · '+selection.word_ids.length+'語':'教材未選択',{'data-vd-selection':''}),due=$('input',undefined,{type:'datetime-local',required:'required'}),title=$('input',undefined,{type:'text',placeholder:'課題名（任意）',maxlength:240}),results=$('div');
   const publish=button('課題を配信',async()=>{if(!selection){status.textContent='教材を選択してください。';return;}const date=new Date(due.value);if(!Number.isFinite(+date)||date.getTime()<=Date.now()){status.textContent='未来の締切を指定してください。';return;}publish.disabled=true;try{const gate=await sb.rpc('vocadash_teacher_unlocked');if(gate.error||!gate.data){await teacher();throw Error('認証の有効期限が切れました。再度解除してください。');}fail(await sb.from('vocadash_assignments').insert({...selection,class_id:classSelect.value,title:title.value.trim()||selection.title,due_at:date.toISOString()}));selection=null;selected.textContent='教材未選択';status.textContent='課題を配信しました。';await dashboard();}catch(e){error(e)}finally{publish.disabled=false;}});
-  const form=$('div');form.style.cssText='display:flex;flex-wrap:wrap;align-items:center;gap:8px';form.append($('label','クラス'),classSelect,button('VocaDash教材を選ぶ',()=>open('pick')),selected,$('label','課題名'),title,$('label','締切'),due,publish);
+  const form=$('div',undefined,{class:'psw-control-row vd-publish-form'});classSelect.classList.add('input');due.classList.add('input');title.classList.add('input');const field=(name,control)=>{const label=$('label',name);label.append(control);return label;};publish.className='btn btn-primary';form.append(field('配信クラス',classSelect),field('教材',button('VocaDash教材を選ぶ',()=>open('pick'))),selected,field('課題名',title),field('締切',due),publish);
   content.append($('p','単語ごとに4回の学習・音読チャレンジ。復習間隔は2分・5分・15分。締切は自由に設定できます。'),form,button('進捗を更新',()=>dashboard().catch(error)),results);
   let generation=0;
   async function dashboard(){const run=++generation,cls=classSelect.value;teacherClass=cls;results.replaceChildren($('p','読み込み中…'));
@@ -76,5 +76,5 @@ document.addEventListener('DOMContentLoaded',()=>{
   classSelect.addEventListener('change',()=>dashboard().catch(error));await dashboard();status.textContent='';
  }
  async function refresh(){if(loading)return;loading=true;toggle.disabled=true;try{await (role==='teacher'?teacher():student());}catch(e){error(e)}finally{loading=false;toggle.disabled=false;}}
- toggle.addEventListener('click',refresh);if(role==='student')void refresh();
+ toggle.addEventListener('click',refresh);if(role==='student')void refresh();else{let opened=false;section.addEventListener('vd:open',()=>{if(!opened){opened=true;void refresh();}});}
 });

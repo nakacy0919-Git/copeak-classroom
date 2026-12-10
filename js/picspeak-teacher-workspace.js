@@ -4,6 +4,7 @@
  * No writes to the database are performed by this module.
  */
 import { getClient, demoRole } from './supabase.js';
+import {createVocaDashGradebook} from './vocadash-gradebook.js?v=20261210-tabs';
 import {bestAttempt,passByHistory,metric,headline,breakdown,condition,gradeLabel} from './picspeak-assessment.js';
 
 const css = `
@@ -71,18 +72,20 @@ function initAssignmentTabs(){
   if(!page||!beta||!launcher)return;
   const content=page.querySelector('section.paper.section');
   if(!content||!content.contains(beta))return;
+  const vdPanel=document.getElementById('vdAssignmentPanel');
   const original=new Map();
   for(const node of Array.from(content.children)){
-    if(node===beta || node.contains(beta))continue;
+    if(node===beta || node.contains(beta) || node===vdPanel)continue;
     original.set(node,node.classList.contains('psw-hidden'));
   }
   const modeTitle=document.createElement('div');
   modeTitle.className='psw-ps-heading';
   modeTitle.innerHTML='<h2 style="margin:4px 0 2px;font-size:22px">PicSpeak 画像描写の課題</h2><p style="margin:0 0 12px;color:#64748b;font-size:13px">画像・レベル・配布先を指定し、課題を作成します。音読課題と成績は別管理です。</p>';
   beta.insertAdjacentElement('beforebegin',modeTitle);
-  const tabs=makeTabs([['reading','📖 Copeak 音読'],['picspeak','🖼️ PicSpeak 画像描写']],mode=>{
-    const isPic=mode==='picspeak';
-    for(const [node,wasHidden] of original){node.classList.toggle('psw-hidden',isPic||wasHidden);}
+  const tabs=makeTabs([['reading','📖 Copeak 音読'],['picspeak','🖼️ PicSpeak 画像描写'],...(vdPanel?[['vocadash','📚 VocaDash 語彙']]:[])],mode=>{
+    const isPic=mode==='picspeak',isVoca=mode==='vocadash';
+    for(const [node,wasHidden] of original){node.classList.toggle('psw-hidden',mode!=='reading'||wasHidden);}
+    if(vdPanel){vdPanel.classList.toggle('psw-hidden',!isVoca);if(isVoca)vdPanel.dispatchEvent(new Event('vd:open'));}
     beta.classList.toggle('psw-hidden',!isPic);
     modeTitle.classList.toggle('psw-hidden',!isPic);
     if(isPic){
@@ -142,14 +145,18 @@ function initGradebookTabs(){
       <tbody id="pswGradeBody"><tr><td colspan="7">クラスと課題を選択してください。</td></tr></tbody></table>
     </div>
     <p class="psw-status" id="pswStatus" role="status"></p>`;
-  const tabs=makeTabs([['reading','📖 Copeak 音読'],['picspeak','🖼️ PicSpeak 画像描写']],mode=>{
-    const reading=mode==='reading';
+  const vdGrade=createVocaDashGradebook();
+  const tabs=makeTabs([['reading','📖 Copeak 音読'],['picspeak','🖼️ PicSpeak 画像描写'],['vocadash','📚 VocaDash 語彙']],mode=>{
+    const reading=mode==='reading',pic=mode==='picspeak',voca=mode==='vocadash';
     original.classList.toggle('psw-hidden',!reading);
-    panel.classList.toggle('psw-hidden',reading);
-    if(!reading && !opened){opened=true;void loadClasses();}
+    panel.classList.toggle('psw-hidden',!pic);
+    vdGrade.panel.classList.toggle('psw-hidden',!voca);
+    if(pic && !opened){opened=true;void loadClasses();}
+    if(voca)void vdGrade.open();
   });
   page.insertBefore(tabs.nav,original);
   original.insertAdjacentElement('afterend',panel);
+  panel.insertAdjacentElement('afterend',vdGrade.panel);
   tabs.select('reading');
 
   const $=id=>panel.querySelector('#'+id);
