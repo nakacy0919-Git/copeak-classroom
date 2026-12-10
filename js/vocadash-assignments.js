@@ -14,11 +14,12 @@ const role=/\/teacher(?:\.html)?\/?$/.test(location.pathname)?'teacher':'student
 document.addEventListener('DOMContentLoaded',()=>{
  const anchor=role==='teacher'?document.getElementById('newAssignment'):document.getElementById('assignmentList');
  if(!anchor)return;
- const section=$('section',undefined,role==='teacher'?{id:'vdAssignmentPanel',class:'vd-classroom-section psw-hidden'}:{class:'paper section vd-classroom-section'});
+ const section=role==='teacher'?document.getElementById('vdAssignmentPanel'):$('section',undefined,{class:'paper section vd-classroom-section'});
+ if(!section)return;
  section.style.cssText=role==='teacher'?'padding:6px 0;color:#24483a':'padding:18px;margin:16px 0;border:1px solid #b9d5c4;border-radius:16px;background:#fff;color:#24483a';
  const header=$('h2','VocaDash · 語彙課題'),status=$('p','',{role:'status'}),content=$('div'),toggle=$('button',role==='teacher'?'語彙課題の配信・進捗管理':'課題を更新',{type:'button',class:'btn btn-light'});
  section.append(header,toggle,status,content);
- if(role==='teacher'){const host=document.querySelector('[data-platform-page="assignments"] section.paper.section');if(!host)return;host.append(section);toggle.textContent='↻ 課題管理を更新';}
+ if(role==='teacher'){toggle.textContent='↻ 課題管理を更新';}
  else anchor.closest('.student-roadmap,.section')?.insertAdjacentElement('afterend',section)||anchor.insertAdjacentElement('afterend',section);
  if(demoRole()){status.textContent='ログイン後に利用できます。';toggle.disabled=true;return;}
  const sb=getClient(role);if(!sb){status.textContent='接続設定がありません。';return;}
@@ -76,5 +77,5 @@ document.addEventListener('DOMContentLoaded',()=>{
   classSelect.addEventListener('change',()=>dashboard().catch(error));await dashboard();status.textContent='';
  }
  async function refresh(){if(loading)return;loading=true;toggle.disabled=true;try{await (role==='teacher'?teacher():student());}catch(e){error(e)}finally{loading=false;toggle.disabled=false;}}
- toggle.addEventListener('click',refresh);if(role==='student')void refresh();else{let opened=false;section.addEventListener('vd:open',()=>{if(!opened){opened=true;void refresh();}});}
+ toggle.addEventListener('click',refresh);if(role==='student')void refresh();else{let opened=false;section.addEventListener('vd:open',()=>{if(!opened){opened=true;void refresh();}});if(!section.classList.contains('psw-hidden')){opened=true;void refresh();}}
 });
