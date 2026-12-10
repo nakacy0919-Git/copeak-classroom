@@ -20,7 +20,7 @@ test('success receipt and sound are after successful insert and not dashboard re
 
 test('VocaDash student cards are included in compact dashboard and launch bridge',()=>{const s=readFileSync(new URL('../js/copeak-student-compact.js',import.meta.url),'utf8');assert.match(s,/type:'vocadash'/);assert.match(s,/vdStudentList/);assert.match(s,/\.vd-challenge/);assert.match(s,/if\(voca\)\{quick.append/);});
 
-test('assignment threshold and quiz mode travel in stored assignment and launch fields',()=>{const s=readFileSync(new URL('../js/vocadash-assignments.js',import.meta.url),'utf8');assert.match(s,/reading_pass_percent:Number\(threshold.value\),quiz_mode:quizMode.value/);assert.match(s,/word_count,reading_pass_percent,quiz_mode/);assert.match(s,/\[\x27音読合格基準\x27,threshold.value/);});
+test('assignment threshold and quiz mode travel in stored assignment and launch fields',()=>{const s=readFileSync(new URL('../js/vocadash-assignments.js',import.meta.url),'utf8');assert.match(s,/reading_pass_percent:Number\(threshold.value\),quiz_mode:quizMode.value/);assert.match(s,/word_count,reading_pass_percent,quiz_mode/);assert.match(s,/\[\x27音読合格基準\x27,readingLabel/);});
 
 test('direct VocaDash bridge uses existing student auth and assignment-scoped RPC, without token handoff or polling',()=>{const s=readFileSync(new URL('../js/vocadash-connect.js',import.meta.url),'utf8');assert.match(s,/getClient\('student'\)/);assert.match(s,/e.origin!==ORIGIN\|\|e.source!==source\|\|d\?\.nonce!==nonce/);assert.match(s,/profile\?\.role!=='student'/);assert.match(s,/\.eq\('student_id',userId\)/);assert.match(s,/d.assignmentId!==active.id/);assert.match(s,/rpc\(d.activity\?'vocadash_save_progress_activities'/);assert.doesNotMatch(s,/access_token|refresh_token|setInterval/);});
 
@@ -30,3 +30,5 @@ import {roundLimit,readingLabel} from '../js/vocadash-learning-plan.mjs';
 import {activityMetrics,skillLabel,meanResponse} from '../js/vocadash-grade-metrics.mjs';
 test('legacy rounds and configured rounds are counted separately',()=>{assert.equal(roundLimit({}),4);assert.equal(roundLimit({learning_plan:{rounds:2}}),2);assert.equal(readingLabel({learning_plan:{activities:['meaning']}}),'音読なし');});
 test('activity metrics aggregate attempts, not averages of percentages',()=>{const a=activityMetrics({activity_sessions:{a:{meaning:{count:2,correct:1,ms:3000}},b:{meaning:{count:3,correct:3,ms:7000}}}});assert.equal(skillLabel(a.meaning),'80% (4/5)');assert.equal(meanResponse(a),'2.0秒');assert.equal(skillLabel(a.cloze),'—');});
+
+test('one-round course finishes at its configured target',()=>{const m=gradeMetrics(20,{challenge_meaning_count:20,challenge_complete_count:20,completed_rounds:1},1);assert.equal(m.passed,true);assert.equal(m.total,20);assert.equal(m.progressPct,100);});
