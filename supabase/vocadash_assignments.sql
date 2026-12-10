@@ -7,6 +7,7 @@ create table public.vocadash_assignments (
  unit_id text not null check(char_length(unit_id) between 1 and 160),
  version text not null check(version ~ '^[0-9a-f]{64}$'),
  word_ids text[] not null check(cardinality(word_ids) between 1 and 500 and array_position(word_ids,null) is null),
+ word_count int generated always as (cardinality(word_ids)) stored,
  release_at timestamptz not null default now(),
  due_at timestamptz not null check(due_at>release_at),
  created_at timestamptz not null default now()
@@ -16,6 +17,8 @@ create table public.vocadash_progress (
  assignment_id uuid not null references public.vocadash_assignments(id) on delete cascade,
  student_id uuid not null references public.profiles(id) on delete cascade default auth.uid(),
  marks jsonb not null default '{}'::jsonb check(jsonb_typeof(marks)='object' and octet_length(marks::text)<=100000),
+ meaning_count int generated always as (jsonb_array_length(jsonb_path_query_array(marks,'$.* ? (@ == 1 || @ == 3)'))) stored,
+ complete_count int generated always as (jsonb_array_length(jsonb_path_query_array(marks,'$.* ? (@ == 3)'))) stored,
  updated_at timestamptz not null default now(),
  primary key(assignment_id,student_id)
 );
@@ -24,7 +27,8 @@ alter table public.vocadash_assignments enable row level security;
 alter table public.vocadash_progress enable row level security;
 revoke all on public.vocadash_assignments,public.vocadash_progress from public,anon,authenticated;
 grant select,insert on public.vocadash_assignments to authenticated;
-grant select,insert,update on public.vocadash_progress to authenticated;
+grant select on public.vocadash_progress to authenticated;
+grant insert(assignment_id,student_id,marks),update(marks,updated_at) on public.vocadash_progress to authenticated;
 create policy vd_assignment_read on public.vocadash_assignments for select to authenticated using(
  public.is_teacher_of_class(class_id) or (release_at<=now() and public.is_student_in_class(class_id))
 );
