@@ -7,7 +7,7 @@ const fail=r=>{if(r.error)throw Error(r.error.message);return r.data||[];};
 const ROUNDS=4,MARKS=[1,3,5,7,9,11,13,15],DAY=86400000;
 function counts(a,marks={},rounds=0,completedAt=null){let meaning=0,complete=0;for(const id of a.word_ids||[]){const mark=marks[id]||0;meaning+=Math.floor((mark+3)/4);complete+=Math.floor((mark+1)/4);}return {meaning,complete,total:(a.word_count||a.word_ids?.length||0)*ROUNDS,rounds,completedAt};}
 const summaryCounts=(a,row)=>({meaning:row?.challenge_meaning_count||0,complete:row?.challenge_complete_count||0,total:(a.word_count||0)*ROUNDS,rounds:row?.completed_rounds||0,completedAt:row?.round_completed_at||null});
-const nextDate=c=>c.rounds>0&&c.rounds<ROUNDS&&c.completedAt?new Date(Date.parse(c.completedAt)+[0,1,3,7][c.rounds]*DAY):null;
+const nextDate=c=>c.rounds>0&&c.rounds<ROUNDS&&c.completedAt?new Date(Date.parse(c.completedAt)+[0,8,16,24][c.rounds]*3600000):null;
 const nextLabel=c=>{const d=nextDate(c);return c.rounds===ROUNDS?'4回合格':d&&d>new Date()?'次回 '+fmt(d):'第'+(c.rounds+1)+'回 学習可能';};
 const pct=c=>Math.floor(c.complete*100/(c.total||1));
 const fmt=d=>new Date(d).toLocaleString('ja-JP');
@@ -32,7 +32,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   const d=e.data,l=launch;if(e.origin!==VOCADASH||!l||e.source!==l.source||d?.nonce!==l.nonce)return;
   if(d.type==='vd-mission-ready'&&l.kind==='study'){if(l.error)e.source.postMessage({type:'vd-mission-error',nonce:l.nonce,message:l.error},VOCADASH);else if(l.assignment)e.source.postMessage({type:'vd-mission-launch',nonce:l.nonce,assignment:{...l.assignment,marks:l.marks,round_completed_at:l.roundCompletedAt}},VOCADASH);}
   if(d.type==='vd-mission-pick'&&l.kind==='pick'&&role==='teacher'){
-   const p=d.selection;if(!p||typeof p.title!=='string'||typeof p.course_id!=='string'||typeof p.unit_id!=='string'||!/^[0-9a-f]{64}$/.test(p.version)||!Array.isArray(p.word_ids)||!p.word_ids.length||p.word_ids.length>500||new Set(p.word_ids).size!==p.word_ids.length||p.word_ids.some(x=>typeof x!=='string'||x.length>200))return;
+   const gate=await sb.rpc('vocadash_teacher_unlocked');if(gate.error||!gate.data){status.textContent='教員認証を再度行ってください。';return;}const p=d.selection;if(!p||typeof p.title!=='string'||typeof p.course_id!=='string'||typeof p.unit_id!=='string'||!/^[0-9a-f]{64}$/.test(p.version)||!Array.isArray(p.word_ids)||!p.word_ids.length||p.word_ids.length>500||new Set(p.word_ids).size!==p.word_ids.length||p.word_ids.some(x=>typeof x!=='string'||x.length>200))return;
    selection=p;const label=section.querySelector('[data-vd-selection]');if(label)label.textContent=p.title+' · '+p.word_ids.length+'語';status.textContent='教材を選択しました。';return;
   }
   if(d.type!=='vd-mission-save'||l.kind!=='study'||role!=='student'||d.assignmentId!==l.assignment?.id||typeof d.request!=='string')return;
@@ -53,13 +53,16 @@ document.addEventListener('DOMContentLoaded',()=>{
   status.textContent='';
  }
  async function teacher(){
-  await getUser();const classes=fail(await sb.from('classes').select('id,name').order('name').limit(200));content.replaceChildren();
+  await getUser();
+  const allowed=await sb.rpc('vocadash_teacher_unlocked');if(allowed.error)throw Error(allowed.error.message);
+  if(!allowed.data){content.replaceChildren();const form=$('form'),input=$('input',undefined,{type:'password',inputmode:'numeric',maxlength:'4',autocomplete:'off',required:'required',placeholder:'教員用パスワード'}),submit=$('button','解除',{type:'submit',class:'btn btn-light'});form.append($('p','語彙課題の設定・配信はパスワードを知っている承認済み教員のみ利用できます。'),input,submit);content.append(form);form.addEventListener('submit',async e=>{e.preventDefault();submit.disabled=true;try{const pin=input.value;input.value='';const result=await sb.rpc('vocadash_unlock_teacher',{p_pin:pin});if(result.error)throw Error(result.error.message);if(!result.data){status.textContent='認証できません。入力内容を確認してください。5回失敗すると15分間制限されます。';return;}status.textContent='';await teacher();}catch(e){error(e)}finally{submit.disabled=false;}});return;}
+  const classes=fail(await sb.from('classes').select('id,name').order('name').limit(200));content.replaceChildren();
   if(!classes.length){status.textContent='対象クラスがありません。';return;}
   classSelect=$('select');for(const c of classes)classSelect.append($('option',c.name,{value:c.id}));teacherClass=classes.some(c=>c.id===teacherClass)?teacherClass:classes.some(c=>c.id===localStorage.getItem('copeak_teacher_class_id'))?localStorage.getItem('copeak_teacher_class_id'):classes[0].id;classSelect.value=teacherClass;
   const selected=$('p',selection?selection.title+' · '+selection.word_ids.length+'語':'教材未選択',{'data-vd-selection':''}),due=$('input',undefined,{type:'datetime-local',required:'required'}),title=$('input',undefined,{type:'text',placeholder:'課題名（任意）',maxlength:240}),results=$('div');
-  const publish=button('課題を配信',async()=>{if(!selection){status.textContent='教材を選択してください。';return;}const date=new Date(due.value);if(!Number.isFinite(+date)||date.getTime()<Date.now()+11*DAY){status.textContent='4回の間隔反復を行うため、締切は11日以上先にしてください（余裕を持って14日以上を推奨）。';return;}publish.disabled=true;try{fail(await sb.from('vocadash_assignments').insert({...selection,class_id:classSelect.value,title:title.value.trim()||selection.title,due_at:date.toISOString()}));selection=null;selected.textContent='教材未選択';status.textContent='課題を配信しました。';await dashboard();}catch(e){error(e)}finally{publish.disabled=false;}});
+  const publish=button('課題を配信',async()=>{if(!selection){status.textContent='教材を選択してください。';return;}const date=new Date(due.value);if(!Number.isFinite(+date)||date.getTime()<Date.now()+2*DAY){status.textContent='締切は現在から48時間以上先にしてください（学習時間を含め3日以上を推奨）。';return;}publish.disabled=true;try{const gate=await sb.rpc('vocadash_teacher_unlocked');if(gate.error||!gate.data){await teacher();throw Error('認証の有効期限が切れました。再度解除してください。');}fail(await sb.from('vocadash_assignments').insert({...selection,class_id:classSelect.value,title:title.value.trim()||selection.title,due_at:date.toISOString()}));selection=null;selected.textContent='教材未選択';status.textContent='課題を配信しました。';await dashboard();}catch(e){error(e)}finally{publish.disabled=false;}});
   const form=$('div');form.style.cssText='display:flex;flex-wrap:wrap;align-items:center;gap:8px';form.append($('label','クラス'),classSelect,button('VocaDash教材を選ぶ',()=>open('pick')),selected,$('label','課題名'),title,$('label','締切'),due,publish);
-  content.append($('p','4回の定着チャレンジ：初回 → 1日後 → 3日後 → 7日後。締切は14日以上を推奨します。'),form,button('進捗を更新',()=>dashboard().catch(error)),results);
+  content.append($('p','4回の定着チャレンジ：初回 → 8時間後 → 16時間後 → 24時間後。最短約48時間＋学習時間。締切は3日以上を推奨。'),form,button('進捗を更新',()=>dashboard().catch(error)),results);
   let generation=0;
   async function dashboard(){const run=++generation,cls=classSelect.value;teacherClass=cls;results.replaceChildren($('p','読み込み中…'));
    const [assignments,members]=await Promise.all([sb.from('vocadash_assignments').select(SUMMARY).eq('class_id',cls).order('due_at',{ascending:false}).limit(100),sb.from('class_members').select('student_id,profiles(display_name)').eq('class_id',cls).limit(1000)]).then(rs=>rs.map(fail));
