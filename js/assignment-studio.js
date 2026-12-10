@@ -94,7 +94,9 @@
     const schedule=side.querySelector('.assignment-schedule-grid')||main.querySelector('.assignment-schedule-grid');
     if(schedule){main.append(schedule);mark(schedule,0);}
     mark(template,2);mark(field('assignmentScoreExclusions'), $('assignmentLessonType').value==='student_input' ? 'unused' : 2);mark($('assignmentPracticeModeCard'),2);mark($('assignmentPassCriteriaCard'),2);
-    mark($('assignmentMediaTools'),3);mark(field('assignmentThumbnailInput'),3);
+    // The media cards and their sibling panels must share the same wizard step.
+    for (const id of ['assignmentMediaTools','assignmentYoutubePanel','assignmentAudioPanel','assignmentImagePanel']) mark($(id),3);
+    mark(field('assignmentThumbnailInput'),3);
     mark(card('assignmentPublished'),0);mark(card('assignmentLang'),1);mark($('assignmentDeliverySafety'),4);
     if(!libraryBox.isConnected)main.prepend(libraryBox);mark(libraryBox,0);if(!publicLibrary.isConnected)main.prepend(publicLibrary);mark(publicLibrary,editing?'unused':0);
     if($('assignmentLessonType').value==='student_input'){mark(main.querySelector('.wt-teacher-library'),'unused');mark(field('assignmentTranslation'),'unused');}
