@@ -4774,6 +4774,12 @@ function renderAssignmentClassTargets(
       textWrap.appendChild(
         name
       );
+      if (classItem.teacher_id && classItem.teacher_id !== ctx?.user?.id) {
+        const sharedLabel = document.createElement('small');
+        sharedLabel.textContent = '共同担当クラス';
+        sharedLabel.style.color = '#475569';
+        textWrap.appendChild(sharedLabel);
+      }
 
 
       if (primary) {
@@ -5114,9 +5120,24 @@ function ensureAssignmentDeliveryPanel() {
     '</section>'
   );
 }
+let assignmentEditorRefreshVersion = 0;
+
+async function refreshAssignmentClassTargets(version, primaryId) {
+  if (ctx?.demo) return;
+  const { data, error } = await getClient('teacher').from('classes').select('*').order('created_at');
+  if (error) throw error;
+  if (version !== assignmentEditorRefreshVersion || selectedClass?.id !== primaryId || $('#assignmentEditor')?.classList.contains('hidden')) return;
+  const selectedIds = getSelectedAssignmentClassIds();
+  classes = data || [];
+  if (!classes.some(item => item.id === primaryId)) throw new Error('現在のクラスへのアクセス権限がありません。');
+  renderAssignmentClassTargets(selectedIds);
+}
+
 function openAssignmentEditor(
   assignment = null
 ) {
+  const refreshVersion = ++assignmentEditorRefreshVersion;
+  const primaryId = selectedClass?.id;
 
   resetAssignmentOcr();
   initializeThumbnailEditor();
@@ -5531,6 +5552,14 @@ $('#assignmentPublished').checked =
 
   window.CopeakAssignmentStudio?.open({isEditing: Boolean(editingAssignmentId), assignments, draftKey: ctx?.user?.id && selectedClass?.id ? `copeak-studio:${ctx.user.id}:${selectedClass.id}` : null, duplicate: a => duplicateAssignment(a, {studio: true})});
   setTimeout(() => $('#assignmentTitle')?.focus(), 150);
+  if (!ctx?.demo) {
+    refreshAssignmentClassTargets(refreshVersion, primaryId).catch(error => {
+      if (refreshVersion !== assignmentEditorRefreshVersion || selectedClass?.id !== primaryId) return;
+      console.warn('[Copeak Classroom] class targets refresh failed:', error);
+      const summary = $('#assignmentClassSummary');
+      if (summary) summary.textContent = '最新のクラス一覧を取得できませんでした。画面を再読み込みしてください。';
+    });
+  }
 }
 
 // ==========================================
@@ -5539,6 +5568,7 @@ $('#assignmentPublished').checked =
 
 function closeAssignmentEditor() {
 
+  ++assignmentEditorRefreshVersion;
   resetAssignmentOcr();
 
   editingAssignmentId =
