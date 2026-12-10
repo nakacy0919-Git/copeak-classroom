@@ -1,0 +1,1 @@
+alter table public.vocadash_assignments add column if not exists reading_pass_percent smallint not null default 100 check (reading_pass_percent between 50 and 100), add column if not exists quiz_mode text not null default 'classic' check (quiz_mode in ('classic','mixed'));

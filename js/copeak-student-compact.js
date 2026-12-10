@@ -72,7 +72,7 @@
         done:/合格/.test(status),upcoming:/公開前/.test(status),overdue:/締切済み|締切終了/.test(status),source:card,
         headline:clean(card.querySelector('.psl-scores strong')?.textContent)});
     });
-    document.getElementById('vdStudentList')?.querySelectorAll('.vd-student-card').forEach(card=>{const total=Number(card.dataset.total)||0,complete=Number(card.dataset.complete)||0,meaning=Number(card.dataset.meaning)||0,dueMs=num(card.dataset.dueMs),done=card.dataset.status==='done',overdue=!done&&Number.isFinite(dueMs)&&dueMs<=Date.now();rows.push({key:'v:'+card.dataset.vdId,type:'vocadash',title:clean(card.querySelector('h3')?.textContent),status:done?'合格':overdue?'締切済み':meaning?'練習中':'未実施',done,overdue,upcoming:false,source:card,dueMs,deadline:clean(card.querySelector('small')?.textContent),deadlineDate:Number.isFinite(dueMs)?new Date(dueMs).toLocaleString('ja-JP',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}):'',headline:card.dataset.progress+'%',total,meaning,complete,rounds:Number(card.dataset.rounds)||0,wordCount:Number(card.dataset.wordCount)||0});});
+    document.getElementById('vdStudentList')?.querySelectorAll('.vd-student-card').forEach(card=>{const total=Number(card.dataset.total)||0,complete=Number(card.dataset.complete)||0,meaning=Number(card.dataset.meaning)||0,dueMs=num(card.dataset.dueMs),done=card.dataset.status==='done',overdue=!done&&Number.isFinite(dueMs)&&dueMs<=Date.now();rows.push({key:'v:'+card.dataset.vdId,type:'vocadash',title:clean(card.querySelector('h3')?.textContent),status:done?'合格':overdue?'締切済み':meaning?'練習中':'未実施',done,overdue,upcoming:false,source:card,dueMs,deadline:clean(card.querySelector('small')?.textContent),deadlineDate:Number.isFinite(dueMs)?new Date(dueMs).toLocaleString('ja-JP',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}):'',headline:card.dataset.progress+'%',total,meaning,complete,rounds:Number(card.dataset.rounds)||0,wordCount:Number(card.dataset.wordCount)||0,passPercent:Number(card.dataset.passPercent)||100,quizMode:card.dataset.quizMode||'classic'});});
     return rows;
   }
   function liftRank(){
@@ -346,12 +346,12 @@
     if(item.type==='copeak'){
       const rule=ruleNotice(item);if(rule)description.append(rule);
       const panel=item.source.querySelector('.student-pass-panel');if(panel){const note=make('div','cso-criteria');const ja=passRule(item)?.ja!==false;note.append(make('h4','',ja?'項目別最高記録（参考・合格判定とは別）':'Separate personal bests — reference only'));const copy=panel.cloneNode(true);const title=copy.querySelector('.student-pass-title');if(title)title.textContent=ja?'項目別の目標と最高記録':'Individual targets and bests';copy.querySelectorAll('.student-gauge-goal-text,.student-gauge-goal-line span').forEach(el=>{el.textContent=el.textContent.replace(/合格/g,'目標');});note.append(copy);description.append(note);}
-    }else if(voca){description.append(make('p','',item.wordCount+'語 × 4回の学習チャレンジ'),make('p','','語彙選択と例文音読100%を両方クリアします。未合格の単語は再出題されます。'));}else{
+    }else if(voca){description.append(make('p','',item.wordCount+'語 × 4回の学習チャレンジ'),make('p','',(item.quizMode==='mixed'?'穴埋め・意味・和訳・リスニングと':'語彙選択と')+'例文音読'+item.passPercent+'%以上をクリアします。未合格の単語は再出題されます。'));}else{
       const details=item.source.querySelector('.psl-detail');if(details){const breakdown=details.cloneNode(true);breakdown.hidden=false;description.append(breakdown);}
     }
     left.append(description);
     const perf=make('section','cso-perf');perf.append(make('h3','','あなたの学習成果'));const quick=make('div','cso-kpis');
-    if(voca){quick.append(kpi('語彙選択',item.meaning+'/'+item.total,'累計合格数','layers'),kpi('音読100%',item.complete+'/'+item.total,'累計合格数','microphone'),kpi('全語到達回数',item.rounds+'/4','回','check'),kpi('コース進捗',item.headline,'','target'));}else if(pink){const scores=[...item.source.querySelectorAll('.psl-scores>div')];for(let i=0;i<Math.min(3,scores.length);i++){
+    if(voca){quick.append(kpi('語彙選択',item.meaning+'/'+item.total,'累計合格数','layers'),kpi('音読 '+item.passPercent+'%',item.complete+'/'+item.total,'累計合格数','microphone'),kpi('全語到達回数',item.rounds+'/4','回','check'),kpi('コース進捗',item.headline,'','target'));}else if(pink){const scores=[...item.source.querySelectorAll('.psl-scores>div')];for(let i=0;i<Math.min(3,scores.length);i++){
       const value=clean(scores[i].querySelector('strong')?.textContent)||'—';const cap=clean(scores[i].querySelector('span')?.textContent)||['最高達成率','練習回数','累計単語'][i];quick.append(kpi(cap,value,'',i===0?'target':i===1?'layers':'microphone'));}
     }else{
       const acc=num(item.acc),wpm=num(item.wpm),performance=num(item.performance),reads=num(item.reads);
