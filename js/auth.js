@@ -350,8 +350,7 @@ $('#studentForm').onsubmit =
       }
 
 
-      location.href =
-        'student.html';
+      location.href = studentDestination();
 
 
     } catch (error) {
@@ -1231,8 +1230,7 @@ $('#rememberedStudentContinue')
         // 正常なStudentだけClassroomへ
         // ====================================
 
-        location.href =
-          'student.html';
+        location.href = studentDestination();
 
 
       } catch (error) {
@@ -1307,3 +1305,5 @@ $('#rememberedStudentSwitch')
   );
 
 initializeAuthPage();
+// Only the explicit VocaDash student connection may resume after login.
+function studentDestination(){try{const nonce=sessionStorage.getItem('vd-direct-login');if(window.opener&&/^[0-9a-f-]{36}$/i.test(nonce||'')){sessionStorage.removeItem('vd-direct-login');return 'vocadash-connect.html?nonce='+encodeURIComponent(nonce);}}catch{}return 'student.html';}
