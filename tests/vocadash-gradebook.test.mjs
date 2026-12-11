@@ -29,3 +29,37 @@ test('silent connection uses Classroom frame only and requires the existing auth
 import {assignmentReadiness,activeIncomplete} from '../js/vocadash-readiness.mjs';
 test('assignment readiness includes unseen words, pending reading and per-word spaced reviews',()=>{const now=1000000;assert.deepEqual(assignmentReadiness(2,null,now),{ready:2,nextReviewAt:0});assert.deepEqual(assignmentReadiness(3,{marks:{a:3,b:7,c:15},review_at:{a:now,b:now}},now),{ready:0,nextReviewAt:now+120000});assert.equal(assignmentReadiness(3,{marks:{a:3,b:5,c:15},review_at:{a:now}},now).ready,1);assert.equal(assignmentReadiness(1,{marks:{a:15}},now).nextReviewAt,null);assert.equal(activeIncomplete({word_count:1},{challenge_complete_count:4}),false);});
 test('home summary does not return student names, word marks or assignment titles',()=>{const s=readFileSync(new URL('../js/vocadash-connect.js',import.meta.url),'utf8');assert.match(s,/summary\?'id,word_count':LIST/);assert.match(s,/if\(summary\)return \{unfinished:/);assert.match(s,/if\(summary\)query=query.gte\('due_at',iso\)/);});
+
+
+import {assignmentPace,progressStatus,dashboardRows,summarizeRows,visibleRows,barPercent} from '../js/vocadash-progress-dashboard.mjs';
+test('progress statuses use deadline pace, not a forced class ranking',()=>{
+ const start=Date.parse('2026-12-11T00:00:00Z'),a={release_at:new Date(start).toISOString(),due_at:new Date(start+10*86400000).toISOString()};
+ const sample={total:100,reading:10,meaning:15,rounds:0,progress:10,started:true};
+ assert.equal(progressStatus(sample,assignmentPace(a,start+3600000)),'ontrack');
+ assert.equal(progressStatus(sample,assignmentPace(a,start+5*86400000)),'follow');
+ assert.equal(progressStatus({...sample,progress:60},assignmentPace(a,start+5*86400000)),'ahead');
+ assert.equal(progressStatus({...sample,started:false},assignmentPace(a,start+5*86400000)),'unstarted');
+ assert.equal(progressStatus({...sample,reading:100,meaning:100,rounds:4,progress:100},assignmentPace(a,start+10*86400000)),'passed');
+ assert.equal(progressStatus(sample,assignmentPace(a,start-1)),'scheduled');
+});
+test('progress dashboard preserves exact percentages, roster numbers, and filtered membership',()=>{
+ const a={release_at:'2026-12-11T00:00:00Z',due_at:'2027-01-07T00:00:00Z'};
+ const data=[{m:{student_id:'a',profiles:{display_name:'A'}},row:{updated_at:'2026-12-11'},c:{total:960,meaning:31,complete:7,rounds:0},accuracy:55.3},{m:{student_id:'b',profiles:{display_name:'B'}},c:{total:960,meaning:0,complete:0,rounds:0},accuracy:null}];
+ const rows=dashboardRows(data,[{linked_student_id:'a',student_number:'10',display_name:'山田 花'},{linked_student_id:'b',student_number:'2',display_name:'佐藤'}],a,Date.parse('2026-12-11T01:00:00Z'));
+ assert.equal(rows[0].progress,7*100/960);assert.equal(rows[0].accuracy,55.3);assert.equal(rows[1].state,'unstarted');
+ const summary=summarizeRows(rows);assert.equal(summary.active,1);assert.equal(summary.unstarted,1);
+ assert.deepEqual(visibleRows(rows,'all','number').map(r=>r.id),['b','a']);
+ assert.deepEqual(visibleRows(rows,'all','progress-desc').map(r=>r.id),['a','b']);
+ assert.deepEqual(visibleRows(rows,'unstarted').map(r=>r.id),['b']);
+ assert.deepEqual(visibleRows(rows,'all','number','山田花').map(r=>r.id),['a']);
+ assert.equal(barPercent(rows[0],summary.max,'relative'),100);
+ assert.equal(barPercent(rows[0],summary.max,'absolute'),rows[0].progress);
+ assert.equal(barPercent(rows[1],0,'relative'),0);
+});
+test('progress dashboard is client-only and uses the existing teacher report',()=>{
+ const s=readFileSync(new URL('../js/vocadash-progress-dashboard.mjs',import.meta.url),'utf8');
+ const teacher=readFileSync(new URL('../js/vocadash-assignments.js',import.meta.url),'utf8');
+ assert.match(teacher,/renderProgressDashboard\(\{rows:data/);
+ assert.doesNotMatch(s,/\.from\(|\.rpc\(|setInterval\(|fetch\(/);
+ assert.match(s,/textContent=text/);
+});

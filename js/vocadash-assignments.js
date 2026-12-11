@@ -2,6 +2,7 @@ import {getClient,demoRole} from './supabase.js';
 import {createVocaDashWizard,prepareCompletionSound} from './vocadash-wizard.js?v=20261210';
 import {validateDeliveryStep} from './vocadash-wizard-state.mjs?v=20261210';
 import {rosterRows,targetMembers,averageAccuracy,accuracyLabel} from './vocadash-grade-metrics.mjs?v=20261210-dashboard';
+import {dashboardRows,renderProgressDashboard} from './vocadash-progress-dashboard.mjs?v=20261211-progress';
 const VOCADASH='https://vocadash.pic-speak-story.com';
 const FIELDS='id,class_id,title,course_id,unit_id,unit_ids,version,word_ids,target_student_ids,release_at,due_at,word_count,reading_pass_percent,quiz_mode';
 const SUMMARY='id,class_id,title,course_id,unit_id,word_count,target_student_ids,release_at,due_at,reading_pass_percent,quiz_mode';
@@ -99,7 +100,7 @@ document.addEventListener('DOMContentLoaded',()=>{
    if(saved){try{await dashboard();}catch(e){status.textContent='課題は配信済みです。進捗の取得に失敗しました。更新してください。';}}
   }});
   reportClass.addEventListener('change',()=>dashboard().catch(error));
-  let generation=0,selectedReport='';
+  let generation=0,selectedReport='';const reportPreferences={};
   async function gate(){const r=await sb.rpc('vocadash_teacher_unlocked');if(r.error||!r.data)throw Error('教員認証を再度行ってください。');}
   function editAssignment(a,started){
    const dialog=$('dialog',undefined,{class:'vd-admin-edit'}),form=$('form'),heading=$('h3','課題を編集'),name=$('input',undefined,{type:'text',required:'',maxlength:'240',class:'input'}),deadline=$('input',undefined,{type:'datetime-local',required:'',class:'input'}),pass=$('select',undefined,{class:'input'}),mode=$('select',undefined,{class:'input'}),message=$('p','',{role:'status'});name.value=a.title;const d=new Date(a.due_at);deadline.value=new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,16);for(let n=100;n>=50;n-=5)pass.append($('option',n+'%',{value:String(n)}));pass.value=String(a.reading_pass_percent||100);mode.append($('option','多形式',{value:'mixed'}),$('option','従来型',{value:'classic'}));mode.value=a.quiz_mode||'classic';pass.disabled=mode.disabled=started;
@@ -108,7 +109,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   }
   async function removeAssignment(a){if(!confirm('「'+a.title+'」を削除しますか？\\n生徒の学習進捗も削除されます。この操作は取り消せません。'))return;try{await gate();const removed=fail(await sb.from('vocadash_assignments').delete().eq('id',a.id).select('id'));if(removed.length!==1)throw Error('削除権限がありません。');status.textContent='課題を削除しました。';await dashboard();}catch(e){error(e);}}
   async function dashboard(){const run=++generation,cls=reportClass.value;teacherClass=cls;results.replaceChildren($('p','読み込み中…'));
-   const [assignments,members]=await Promise.all([sb.from('vocadash_assignments').select(SUMMARY).eq('class_id',cls).order('due_at',{ascending:false}).limit(100),sb.from('class_members').select('student_id,profiles(display_name)').eq('class_id',cls).limit(1000)]).then(rs=>rs.map(fail));
+   const [assignments,members,roster]=await Promise.all([sb.from('vocadash_assignments').select(SUMMARY).eq('class_id',cls).order('due_at',{ascending:false}).limit(100),sb.from('class_members').select('student_id,profiles(display_name)').eq('class_id',cls).limit(1000),sb.from('class_roster').select('linked_student_id,student_number,display_name').eq('class_id',cls).limit(1000)]).then(rs=>rs.map(fail));
    if(run!==generation)return;const rows=[];if(assignments.length){for(let offset=0;;offset+=500){const page=fail(await sb.from('vocadash_progress').select('assignment_id,student_id,challenge_meaning_count,challenge_complete_count,completed_rounds,round_completed_at,updated_at,reading_sessions').in('assignment_id',assignments.map(a=>a.id)).order('assignment_id').order('student_id').range(offset,offset+499));if(run!==generation)return;rows.push(...page);if(page.length<500)break;}}
    const byAssignment=new Map();for(const row of rows){if(!byAssignment.has(row.assignment_id))byAssignment.set(row.assignment_id,[]);byAssignment.get(row.assignment_id).push(row);}
    const list=$('div',undefined,{class:'vd-admin-list'}),panel=$('div',undefined,{class:'vd-admin-report'}),picker=$('select',undefined,{class:'input','aria-label':'確認する課題'}),report=$('div');
@@ -119,9 +120,17 @@ document.addEventListener('DOMContentLoaded',()=>{
     left.append($('span',Date.now()>Date.parse(a.due_at)?'終了':'進行中',{class:'vd-admin-tag'}),$('h4',a.title));meta.append($('span','♧ '+reportClass.selectedOptions[0]?.textContent),$('span','締切 '+fmt(a.due_at)),$('span','音読基準 '+(a.reading_pass_percent||100)+'%'),$('span','対象 '+x.targets.length+'人'));left.append(meta);progress.append($('strong','進捗 '+x.avg+'%'),bar,$('small','完了 '+x.completed+' · 着手中 '+(x.started-x.completed)+' · 未着手 '+(x.targets.length-x.started)));const detail=button('進捗を見る',()=>{picker.value=a.id;drawReport();panel.scrollIntoView({block:'nearest',behavior:'smooth'});});const del=button('削除',()=>void removeAssignment(a));del.classList.add('vd-admin-danger');actions.append(detail,button('✎ 編集',()=>editAssignment(a,(byAssignment.get(a.id)||[]).length>0)),del);card.append(left,progress,actions);list.append(card);cards.set(a.id,card);picker.append($('option',a.title+' · '+a.word_count+'語 · 対象 '+x.targets.length+'人',{value:a.id}));}
    if(!assignments.length)list.append($('p','配信済み語彙課題はありません。'));
    const ph=$('div',undefined,{class:'vd-admin-heading'});ph.append($('h3','▥ 進捗を確認する'),$('span','クラスと課題を選択してください。'));reportControls.replaceChildren(field('進捗を確認するクラス',reportClass),field('確認する課題',picker),button('↻ 進捗を更新',()=>dashboard().catch(error)));panel.append(ph,reportControls,report);results.replaceChildren(list,panel);
-   function drawReport(){const a=assignments.find(x=>x.id===picker.value);for(const [id,card] of cards)card.classList.toggle('is-selected',id===picker.value);if(!a){report.replaceChildren($('p','課題を選択してください。'));return;}selectedReport=a.id;const x=info(a),top=$('div',undefined,{class:'vd-admin-report-summary'}),label=$('div');label.append($('h3',a.title),$('p','対象 '+x.targets.length+'人 / 着手 '+x.started+' / 完了 '+x.completed),$('small','締切 '+fmt(a.due_at)+' · 音読基準 '+(a.reading_pass_percent||100)+'%'));top.append(label);const sum=x.data.reduce((o,y)=>({meaning:o.meaning+y.c.meaning,total:o.total+y.c.total,rounds:o.rounds+y.c.rounds}),{meaning:0,total:0,rounds:0});for(const [name,value] of [['平均到達回数',x.data.length?(sum.rounds/x.data.length).toFixed(1)+'/4':'—'],['累計 語彙',sum.meaning+'/'+sum.total],['音読平均 Accuracy',accuracyLabel(averageAccuracy(x.records))],['進捗率',x.avg+'%']]){const k=$('div',undefined,{class:'vd-admin-kpi'});k.append($('small',name),$('strong',value));top.append(k);}
-    const wrap=$('div',undefined,{class:'vd-admin-table-wrap'}),table=$('table',undefined,{class:'vd-admin-table'}),thead=$('thead'),head=$('tr'),tbody=$('tbody');for(const h of ['生徒','全語到達回数','累計 語彙','音読平均 Accuracy','進捗率','状態','最終更新'])head.append($('th',h,{scope:'col'}));thead.append(head);table.append(thead,tbody);
-    for(const {m,row,c} of x.data){const tr=$('tr');for(const value of [m.profiles?.display_name||'登録生徒',c.rounds+'/4',c.meaning+'/'+c.total,accuracyLabel(averageAccuracy([row])),pct(c)+'%',row?nextLabel(c):'未着手',row?fmt(row.updated_at):'—'])tr.append($('td',value));tbody.append(tr);}wrap.append(table);report.replaceChildren(top,wrap,$('small','Accuracyは採点された音読（不合格も含む）の平均です。未計測は — と表示します。'));if(members.length===1000||assignments.length===100)report.append($('p','表示上限に達しました。'));}
+   function drawReport(){
+    const a=assignments.find(x=>x.id===picker.value);
+    for(const [id,card] of cards)card.classList.toggle('is-selected',id===picker.value);
+    if(!a){report.replaceChildren($('p','課題を選択してください。'));return;}
+    if(selectedReport!==a.id){reportPreferences.filter='all';reportPreferences.search='';}
+    selectedReport=a.id;
+    const x=info(a),now=Date.now();
+    const data=dashboardRows(x.data.map(v=>({...v,accuracy:averageAccuracy([v.row])})),roster,a,now);
+    renderProgressDashboard({rows:data,assignment:a,now,root:report,preferences:reportPreferences,formatDate:fmt});
+    if(members.length===1000||roster.length===1000||assignments.length===100)report.append($('p','表示上限に達しました。'));
+   }
    if(assignments.some(a=>a.id===selectedReport))picker.value=selectedReport;picker.addEventListener('change',drawReport);drawReport();
   }
   classSelect.addEventListener('change',()=>{void renderRecipients();});await dashboard();status.textContent='';
