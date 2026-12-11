@@ -91,14 +91,20 @@ button.vd-progress-kpi{cursor:pointer;transition:box-shadow .15s,border-color .1
 .vd-gradebook-copy{flex:1 1 210px;min-width:0}
 #vdGradebookPanel .vd-gradebook-copy h2{font-size:22px;color:#263541;line-height:1.35;margin:0}
 #vdGradebookPanel .vd-gradebook-copy .psw-desc{font-size:11px;line-height:1.5;color:#657181;margin:4px 0 0}
-#vdGradebookPanel .psw-control-row{flex:1 1 420px;justify-content:flex-end;gap:8px;margin:0;align-items:end}
-#vdGradebookPanel .psw-control-row label{flex:0 1 220px;min-width:0;gap:3px;font-size:11px}
-#vdGradebookPanel .psw-control-row label:first-child{flex:0 1 120px}
-#vdGradebookPanel .psw-control-row select{width:100%;height:32px;box-sizing:border-box;padding:4px 8px;font-size:12px}
-#vdGradebookPanel .psw-control-row button{height:32px;padding:5px 9px;font-size:12px;white-space:nowrap}
+/* Larger selection area, scoped to the actual VocaDash Gradebook. */
+#vdGradebookPanel .vd-gradebook-heading{gap:12px 20px;align-items:center}
+#vdGradebookPanel .psw-control-row{display:grid;grid-template-columns:minmax(140px,180px) minmax(240px,1fr) auto auto;flex:2 1 760px;min-width:0;max-width:1100px;box-sizing:border-box;gap:10px;margin:0;align-items:end;padding:12px 14px;border:1px solid #d9e5e4;border-radius:14px;background:linear-gradient(120deg,#f4faf8,#f8fafc);box-shadow:0 2px 8px #173c3510}
+#vdGradebookPanel .psw-control-row label{display:flex;flex-direction:column;min-width:0;gap:6px;font-size:13px;line-height:1.3;font-weight:750;color:#344c4a}
+#vdGradebookPanel .psw-control-row select{width:100%;min-width:0;min-height:48px;height:48px;box-sizing:border-box;padding:0 12px;font-size:16px;font-weight:650;line-height:1.4;background:#fff;color:#203b38;border:1px solid #bfd0ce;border-radius:10px;text-overflow:ellipsis;cursor:pointer}
+#vdGradebookPanel .psw-control-row button{height:48px;min-height:48px;padding:0 16px;font-size:15px;font-weight:700;white-space:nowrap;border-radius:10px;border:1px solid #cbdad8;background:#fff;color:#26544f}
+#vdGradebookPanel .psw-control-row button:nth-of-type(1){background:#087c5b;border-color:#087c5b;color:#fff}
+#vdGradebookPanel .psw-control-row button:not(:disabled):hover{filter:brightness(.96)}
+#vdGradebookPanel .psw-control-row :is(select,button):focus-visible{outline:3px solid #53a98e;outline-offset:2px}
+@media(max-width:900px){#vdGradebookPanel .psw-control-row{flex-basis:100%;grid-template-columns:minmax(130px,1fr) minmax(0,2fr) auto auto}}
+@media(max-width:700px){#vdGradebookPanel .psw-control-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:10px;gap:9px}#vdGradebookPanel .psw-control-row label{grid-column:1/-1}#vdGradebookPanel .psw-control-row button{width:100%}}
 #vdGradebookPanel .vd-progress-table{margin:0}
 #vdGradebookPanel .vd-progress-table-wrap{max-width:100%}
 #vdGradebookPanel .psw-status{min-height:0;margin:5px 0 0;font-size:10px}
 .vd-gradebook-message{padding:20px;text-align:center;color:#64748b;font-size:13px}
-@media(max-width:950px){#vdGradebookPanel .psw-control-row{justify-content:flex-start}}
-@media(max-width:650px){#vdGradebookPanel.vd-gradebook-dashboard{padding:10px}#vdGradebookPanel .psw-control-row label{flex:1 1 120px}}
+
+@media(max-width:650px){#vdGradebookPanel.vd-gradebook-dashboard{padding:10px}}
