@@ -63,3 +63,16 @@ test('progress dashboard is client-only and uses the existing teacher report',()
  assert.doesNotMatch(s,/\.from\(|\.rpc\(|setInterval\(|fetch\(/);
  assert.match(s,/textContent=text/);
 });
+
+
+test('compact reference progress layout places the report first and retains assignment management',()=>{
+ const s=readFileSync(new URL('../js/vocadash-assignments.js',import.meta.url),'utf8');
+ const ui=readFileSync(new URL('../js/vocadash-progress-dashboard.mjs',import.meta.url),'utf8');
+ const css=readFileSync(new URL('../css/vocadash-dashboard.css',import.meta.url),'utf8');
+ assert.match(s,/results\.replaceChildren\(panel,management\)/);
+ assert.match(s,/\$\('details',undefined,\{class:'vd-assignment-management'\}\)/);
+ assert.match(ui,/vd-progress-kpi-copy/);
+ assert.match(ui,/vd-progress-vocab/);
+ assert.match(ui,/colspan:'7'/);
+ assert.match(css,/\.vd-progress-table\{table-layout:fixed;min-width:720px/);
+});
