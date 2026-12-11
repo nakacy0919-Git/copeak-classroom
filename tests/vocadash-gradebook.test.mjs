@@ -76,3 +76,18 @@ test('compact reference progress layout places the report first and retains assi
  assert.match(ui,/colspan:'7'/);
  assert.match(css,/\.vd-progress-table\{table-layout:fixed;min-width:720px/);
 });
+
+
+test('the actual Gradebook VocaDash tab uses the shared visual report and preserves CSV',()=>{
+ const grade=readFileSync(new URL('../js/vocadash-gradebook.js',import.meta.url),'utf8');
+ const workspace=readFileSync(new URL('../js/picspeak-teacher-workspace.js',import.meta.url),'utf8');
+ const html=readFileSync(new URL('../teacher.html',import.meta.url),'utf8');
+ assert.match(grade,/renderProgressDashboard\(\{rows:dashboardRows/);
+ assert.match(grade,/word_count,release_at,due_at/);
+ assert.match(grade,/rosterRows\(targetMembers\(members,a.target_student_ids\)/);
+ assert.match(grade,/\[columns,\.\.\.rows.map\(values\)\]/);
+ assert.doesNotMatch(grade,/class:'psw-table'/);
+ assert.match(workspace,/const vdGrade=createVocaDashGradebook\(\)/);
+ assert.match(workspace,/vocadash-gradebook.js\?v=20261211-visual-gradebook/);
+ assert.match(html,/picspeak-teacher-workspace.js\?v=20261211-visual-gradebook/);
+});
