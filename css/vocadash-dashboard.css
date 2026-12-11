@@ -25,3 +25,61 @@ button.vd-progress-kpi{cursor:pointer;transition:box-shadow .15s,border-color .1
 .vd-progress-table td.vd-progress-date{font-size:11px;color:#52685d}.vd-progress-note{font-size:11px;line-height:1.7;color:#5c7067;margin:8px 2px 0}.vd-progress-table td.vd-progress-empty{padding:24px;font-weight:400;text-align:center}
 @media(max-width:780px){.vd-progress-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.vd-progress-title{padding:10px 12px}.vd-progress-pace{text-align:left}.vd-progress-table-wrap{max-height:65vh}}
 @media(max-width:420px){.vd-progress-kpis{gap:6px}.vd-progress-kpi{padding:10px}.vd-progress-kpi-icon{right:7px;top:7px;width:20px;height:20px}.vd-progress-field{flex-basis:100%}}
+
+
+/* Compact reference layout: progress is the primary workspace, not a report below the assignment cards. */
+.vd-admin-dashboard .vd-admin-hero{padding:10px 14px;border-radius:12px;gap:8px;background:#f9fcfb}
+.vd-admin-dashboard .vd-admin-hero h2{font-size:20px;line-height:1.3}
+.vd-admin-dashboard .vd-admin-hero p{font-size:11px;margin:3px 0}
+.vd-admin-dashboard .vd-admin-hero .btn{min-height:34px;padding:6px 10px;font-size:12px}
+.vd-admin-dashboard .vd-admin-report{background:#fff;border:1px solid #e4e9ed;border-radius:12px;padding:14px;min-width:0}
+.vd-admin-dashboard .vd-progress-page-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px}
+.vd-progress-page-copy{flex:1 1 220px;min-width:0}
+.vd-admin-dashboard .vd-progress-page-heading h3{font-size:22px;color:#263541;margin:0;line-height:1.35}
+.vd-progress-page-copy p{font-size:11px;color:#657181;margin:3px 0 0}
+.vd-admin-dashboard .vd-progress-page-heading .vd-report-controls{display:flex;align-items:flex-end;justify-content:flex-end;flex-wrap:wrap;gap:8px;padding:0;margin:0;flex:1 1 420px;background:none;border:0}
+.vd-progress-page-heading .vd-report-controls .vd-wizard-field{display:flex;flex-direction:column;gap:3px;font-size:11px;min-width:0;flex:0 1 230px}
+.vd-progress-page-heading .vd-report-controls .vd-wizard-field:first-child{flex:0 1 120px}
+.vd-progress-page-heading .vd-report-controls .input{width:100%;min-width:0;height:32px;font-size:12px;padding:4px 8px}
+.vd-progress-page-heading .vd-report-controls .btn{min-height:32px;padding:5px 10px;font-size:12px}
+.vd-progress-dashboard{--vd-line:#e0e5e9;--vd-muted:#657181;color:#293640}
+.vd-progress-title{border:0;border-radius:0;padding:0 2px;margin:0 0 10px;background:transparent;gap:5px 12px;align-items:center}
+.vd-progress-title .vd-progress-assignment h4{font-size:13px;color:#40515c;font-weight:700;line-height:1.4;margin:0 0 2px;overflow-wrap:anywhere}
+.vd-progress-title p{font-size:10px}
+.vd-progress-pace{display:flex;align-items:center;gap:4px;flex-wrap:wrap;text-align:left}
+.vd-progress-pace small{font-size:10px}.vd-progress-pace strong{font-size:12px}
+.vd-progress-kpis{grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:0 0 12px}
+.vd-progress-kpi{display:flex;align-items:center;gap:10px;padding:12px 10px;min-height:74px;box-sizing:border-box;border-radius:11px;box-shadow:0 1px 3px #172b4010}
+.vd-progress-kpi-icon{position:static;flex:0 0 35px;width:35px;height:35px;font-size:20px;font-variant-emoji:text;background:#cdeee0;color:#249e72}
+.vd-progress-kpi.gray .vd-progress-kpi-icon{background:#e5e9ee;color:#667789}.vd-progress-kpi.amber .vd-progress-kpi-icon{background:#fff0d5;color:#c48a15}.vd-progress-kpi.purple .vd-progress-kpi-icon{background:#ece5fb;color:#8666bb}
+.vd-progress-kpi-copy{flex:1;min-width:0}.vd-progress-kpi-copy small{display:block;font-size:11px;padding:0;margin-bottom:3px}
+.vd-progress-kpi-value{display:flex;align-items:baseline;gap:5px;flex-wrap:wrap}.vd-progress-kpi-value strong{font-size:clamp(20px,2.4vw,29px);line-height:1.15;white-space:nowrap;color:#24313d}
+.vd-progress-kpi-sub{font-size:10px;white-space:normal}
+.vd-progress-toolbar{border:0;border-radius:0;background:transparent;padding:0;gap:8px;align-items:center;margin-bottom:5px}
+.vd-progress-field{display:flex;align-items:center;gap:5px;flex:0 1 auto;min-width:0}.vd-progress-field>span{white-space:nowrap;font-size:11px;color:#43515c}.vd-progress-field .input{min-height:30px;height:30px;width:auto;max-width:100%;padding:3px 6px;font-size:11px;border-radius:7px;background:#fff;border-color:#dfe5e9;box-shadow:0 1px 2px #14263807}
+.vd-progress-search{flex:1 1 155px;justify-content:flex-end}.vd-progress-search>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.vd-progress-search .input{width:100%;min-width:100px}
+.vd-progress-legend{font-size:10px;margin:4px 0;line-height:1.4}
+.vd-progress-table-wrap{margin:4px 0 6px;border:1px solid #e0e5e9;border-radius:9px;max-height:none;overflow:auto;scrollbar-gutter:auto}
+.vd-progress-table{table-layout:fixed;min-width:720px;width:100%;font-size:12px}
+.vd-progress-table .vd-col-number{width:8%}.vd-progress-table .vd-col-name{width:17%}.vd-progress-table .vd-col-progress{width:25%}.vd-progress-table .vd-col-accuracy{width:14%}.vd-progress-table .vd-col-round{width:9%}.vd-progress-table .vd-col-status{width:12%}.vd-progress-table .vd-col-date{width:15%}
+.vd-progress-table thead th{background:#f1f3f5;color:#35434e;font-size:11px;line-height:1.3;padding:9px 5px;border-bottom:1px solid #dce3e8;white-space:nowrap}
+.vd-progress-table thead th.vd-col-name,.vd-progress-table thead th.vd-col-progress{text-align:left}
+.vd-progress-table tbody td,.vd-progress-table tbody th{font-size:12px;line-height:1.25;padding:5px 6px;height:37px;box-sizing:border-box;border-bottom:1px solid #edf0f2;color:#2f3c46}
+.vd-progress-table tbody tr:nth-child(even){background:#f6f8f9}.vd-progress-table tbody tr[data-state=follow]{background:#fffaf2}.vd-progress-table tbody tr[data-state=unstarted]{background:#f7f8fa}
+.vd-progress-table tbody th.vd-progress-name{font-size:12px;min-width:0;font-weight:650;white-space:normal;padding-left:4px}
+.vd-progress-leader{color:#d4a019;font-size:12px;margin-right:4px}
+.vd-progress-table td.vd-progress-main-cell{min-width:0;padding-right:10px}
+.vd-progress-values{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:2px 4px;margin-bottom:3px;line-height:1.15}
+.vd-progress-count{display:inline-flex;align-items:baseline;flex-wrap:wrap;white-space:nowrap}
+.vd-progress-count strong{font-size:12px;font-weight:650;color:#34424b}.vd-progress-count>span{font-size:10px;color:#56636e}.vd-progress-vocab{font-size:9px;color:#647381;white-space:nowrap}
+.vd-progress-track{height:5px;background:#e0e5e9}.vd-progress-fill{background:#24a06b}
+.vd-progress-table tr[data-state=unstarted] .vd-progress-track{background:#e8e9ed}.vd-progress-table tr[data-state=follow] .vd-progress-track{background:#f0e6d4}
+.vd-progress-accuracy{gap:5px;font-size:12px;white-space:nowrap}.vd-progress-ring{width:19px;height:19px}.vd-progress-ring:after{inset:3px}
+.vd-progress-status{padding:3px 6px;font-size:10px;min-width:60px;box-sizing:border-box;line-height:1.2}
+.vd-progress-table td.vd-progress-date{font-size:10px;white-space:normal;overflow-wrap:anywhere;line-height:1.3}
+.vd-progress-note{font-size:10px;line-height:1.5;color:#71808a;margin:6px 0 0}
+.vd-assignment-management{margin-top:14px;border:1px solid #e1e7e5;border-radius:11px;background:#fff;padding:0 12px}
+.vd-assignment-management>summary{cursor:pointer;font-size:13px;font-weight:650;color:#285748;padding:12px 0}
+.vd-assignment-management .vd-admin-list{margin:0 0 12px}
+@media(max-width:950px){.vd-admin-dashboard .vd-progress-page-heading .vd-report-controls{justify-content:flex-start}.vd-progress-kpi{gap:6px;padding:10px 8px}.vd-progress-kpi-icon{flex-basis:29px;width:29px;height:29px;font-size:17px}.vd-progress-kpi-value{gap:3px}}
+@media(max-width:650px){.vd-admin-dashboard .vd-admin-report{padding:10px}.vd-progress-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.vd-progress-toolbar{gap:6px}.vd-progress-search{flex-basis:100%;justify-content:flex-start}.vd-progress-page-heading .vd-report-controls .vd-wizard-field{flex:1 1 150px}.vd-progress-table-wrap{max-height:70vh}}
