@@ -83,3 +83,22 @@ button.vd-progress-kpi{cursor:pointer;transition:box-shadow .15s,border-color .1
 .vd-assignment-management .vd-admin-list{margin:0 0 12px}
 @media(max-width:950px){.vd-admin-dashboard .vd-progress-page-heading .vd-report-controls{justify-content:flex-start}.vd-progress-kpi{gap:6px;padding:10px 8px}.vd-progress-kpi-icon{flex-basis:29px;width:29px;height:29px;font-size:17px}.vd-progress-kpi-value{gap:3px}}
 @media(max-width:650px){.vd-admin-dashboard .vd-admin-report{padding:10px}.vd-progress-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.vd-progress-toolbar{gap:6px}.vd-progress-search{flex-basis:100%;justify-content:flex-start}.vd-progress-page-heading .vd-report-controls .vd-wizard-field{flex:1 1 150px}.vd-progress-table-wrap{max-height:70vh}}
+
+
+/* Gradebook > VocaDash uses the same visual renderer as the assignment dashboard. */
+#vdGradebookPanel.vd-gradebook-dashboard{padding:14px 16px;background:#fff;border:1px solid #e4e9ed;border-radius:12px;min-width:0}
+.vd-gradebook-heading{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.vd-gradebook-copy{flex:1 1 210px;min-width:0}
+#vdGradebookPanel .vd-gradebook-copy h2{font-size:22px;color:#263541;line-height:1.35;margin:0}
+#vdGradebookPanel .vd-gradebook-copy .psw-desc{font-size:11px;line-height:1.5;color:#657181;margin:4px 0 0}
+#vdGradebookPanel .psw-control-row{flex:1 1 420px;justify-content:flex-end;gap:8px;margin:0;align-items:end}
+#vdGradebookPanel .psw-control-row label{flex:0 1 220px;min-width:0;gap:3px;font-size:11px}
+#vdGradebookPanel .psw-control-row label:first-child{flex:0 1 120px}
+#vdGradebookPanel .psw-control-row select{width:100%;height:32px;box-sizing:border-box;padding:4px 8px;font-size:12px}
+#vdGradebookPanel .psw-control-row button{height:32px;padding:5px 9px;font-size:12px;white-space:nowrap}
+#vdGradebookPanel .vd-progress-table{margin:0}
+#vdGradebookPanel .vd-progress-table-wrap{max-width:100%}
+#vdGradebookPanel .psw-status{min-height:0;margin:5px 0 0;font-size:10px}
+.vd-gradebook-message{padding:20px;text-align:center;color:#64748b;font-size:13px}
+@media(max-width:950px){#vdGradebookPanel .psw-control-row{justify-content:flex-start}}
+@media(max-width:650px){#vdGradebookPanel.vd-gradebook-dashboard{padding:10px}#vdGradebookPanel .psw-control-row label{flex:1 1 120px}}
