@@ -1,3 +1,4 @@
+import { createExclusiveLoginAction, prepareFreshStudentLogin } from './auth-efficiency.mjs';
 import { validateSavedStudent } from './student-session.mjs';
 import {
   getClient,
@@ -19,6 +20,7 @@ let teacherMode =
 
 let rememberedStudent =
   null;
+const studentLoginAction = createExclusiveLoginAction();
 
 // ==========================================
 // MESSAGE
@@ -174,7 +176,7 @@ $('#roleTeacher').onclick =
 // ==========================================
 
 $('#studentForm').onsubmit =
-  async event => {
+  studentLoginAction(async event => {
 
     event.preventDefault();
 
@@ -184,10 +186,6 @@ $('#studentForm').onsubmit =
       $('#studentRememberLogin')
         ?.checked ??
       true;
-
-    setStudentRememberLogin(
-      rememberLogin
-    );
 
     if (!isConfigured()) {
 
@@ -271,7 +269,11 @@ $('#studentForm').onsubmit =
       // 引き継がないよう必ず一度Sign out
       // ------------------------------------
 
-      await sb.auth.signOut();
+      await prepareFreshStudentLogin(sb, {
+        clearStorage: clearStudentAuthStorage,
+        setRemember: setStudentRememberLogin,
+        remember: rememberLogin
+      });
 
 
       // ------------------------------------
@@ -377,7 +379,7 @@ $('#studentForm').onsubmit =
       button.textContent =
         'Enter Classroom';
     }
-  };
+  });
 
 
 // ==========================================
@@ -998,7 +1000,7 @@ async function initializeAuthPage() {
 $('#rememberedStudentContinue')
   ?.addEventListener(
     'click',
-    async () => {
+    studentLoginAction(async () => {
 
       const button =
         $('#rememberedStudentContinue');
@@ -1101,14 +1103,14 @@ $('#rememberedStudentContinue')
         button.textContent =
           originalText;
       }
-    }
+    })
   );
 
 
 $('#rememberedStudentSwitch')
   ?.addEventListener(
     'click',
-    async () => {
+    studentLoginAction(async () => {
 
       const sb =
         getClient(
@@ -1139,7 +1141,7 @@ $('#rememberedStudentSwitch')
         null;
 
       showStudent();
-    }
+    })
   );
 
 initializeAuthPage();
