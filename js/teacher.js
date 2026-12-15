@@ -3,7 +3,7 @@ import { openWritingGallery } from './writing-gallery.mjs?v=20261209-marks';
 import { reviewDeliveryUrl } from './launch-safety.js';
 import { buildTeacherPracticeUrl } from './teacher-reading-practice.mjs?v=20261117-focus';
 import './scoring-exclusions.js';
-import { fetchGradebookSubmissions } from './gradebook-submissions.mjs';
+import { fetchGradebookRows } from './gradebook-rows.mjs';
 import { buildSubmissionStatus, sortSubmissionStatus, STATUS_LABELS, STATUS_ORDER } from './teacher-submission-status.mjs';
 import { bestMetricMap, effectiveMetric, countAttempts } from './shared-gradebook.mjs?v=20261117';
 import { assignmentNumber, assignmentLabel, nextClassNumber, targetsStudent } from './assignment-labels.mjs';
@@ -8548,87 +8548,16 @@ students =
         })
       );
 
-    submissions =
-      await fetchGradebookSubmissions(
-        sb,
-        ids,
-        [...currentClassStudentIds]
-      );
-
-  } else {
-
-    submissions =
-      [];
   }
 
-  if (
-    assignments.length
-  ) {
-
-    const {
-      data: manualRows,
-      error: manualError
-    } =
-      await sb
-        .from(
-          'manual_scores'
-        )
-        .select(
-          'assignment_id,student_id,score,wpm,comprehension,score_version,updated_at'
-        )
-        .in(
-          'assignment_id',
-          assignments.map(
-            assignment =>
-              assignment.id
-          )
-        );
-
-
-    if (
-      manualError
-    ) {
-      throw manualError;
-    }
-
-
-    manualScores =
-      (manualRows || [])
-        .filter(
-          row =>
-            currentClassStudentIds.has(
-              row.student_id
-            )
-        );
-
-  } else {
-
-    manualScores =
-      [];
-  }
-
-
-  // Preserve the frozen set of PASS records earned before the stricter rule.
-  // Fetch across pages to avoid the default PostgREST row limit.
-  preservedPasses = [];
-  if (assignments.length && currentClassStudentIds.size) {
-    const assignmentIds = assignments.map(item => item.id);
-    const studentIds = [...currentClassStudentIds];
-    const pageSize = 500;
-    for (let offset = 0; ; offset += pageSize) {
-      const { data: rows, error: preserveError } = await sb
-        .from('assignment_preserved_passes')
-        .select('assignment_id,student_id')
-        .in('assignment_id', assignmentIds)
-        .in('student_id', studentIds)
-        .order('assignment_id', { ascending: true })
-        .order('student_id', { ascending: true })
-        .range(offset, offset + pageSize - 1);
-      if (preserveError) throw preserveError;
-      preservedPasses.push(...(rows || []));
-      if (!rows || rows.length < pageSize) break;
-    }
-  }
+  // Read the three score datasets together; legacy path remains fully paginated.
+  const gradebookRows = await fetchGradebookRows(
+    sb, selectedClass.id, assignments.map(a => a.id), [...currentClassStudentIds],
+    {enabled: window.COPEAK_CONFIG?.enableTeacherGradebookRows === true}
+  );
+  submissions = gradebookRows.submissions;
+  manualScores = gradebookRows.manualScores;
+  preservedPasses = gradebookRows.preservedPasses;
 
   // ========================================
   // CLASS READING RANKINGS
