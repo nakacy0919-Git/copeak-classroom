@@ -124,6 +124,7 @@ module.exports =
     res
   ) {
 
+    res.setHeader('Cache-Control', 'private, no-store');
     if (
       req.method !==
       'POST'
@@ -155,6 +156,7 @@ module.exports =
         {};
 
 
+      const batch = mediaType === 'both';
       const requestedMedia =
         mediaType === 'image'
           ? 'image'
@@ -367,58 +369,23 @@ module.exports =
       }
 
 
-      const objectKey =
-        requestedMedia === 'image'
-          ? assignment.image_object_key
-          : assignment.audio_object_key;
+      const mediaSpec = type => {
+        const image = type === 'image';
+        const key = image ? assignment.image_object_key : assignment.audio_object_key;
+        if (!key) return { status: 404, error: image
+          ? 'No image is attached to this assignment.'
+          : 'No audio is attached to this assignment.' };
+        if (!image && assignment.audio_expires_at &&
+            new Date(assignment.audio_expires_at).getTime() <= Date.now()) {
+          return { status: 410, error: 'Cloud audio has expired.' };
+        }
+        return { key, fileName: image
+          ? (assignment.image_file_name || 'support-image')
+          : (assignment.audio_file_name || 'audio.mp3') };
+      };
 
-
-      const fileName =
-        requestedMedia === 'image'
-          ? (
-              assignment.image_file_name ||
-              'support-image'
-            )
-          : (
-              assignment.audio_file_name ||
-              'audio.mp3'
-            );
-
-
-      if (!objectKey) {
-
-        return sendJson(
-          res,
-          404,
-          {
-            error:
-              requestedMedia === 'image'
-                ? 'No image is attached to this assignment.'
-                : 'No audio is attached to this assignment.'
-          }
-        );
-      }
-
-
-      if (
-        requestedMedia === 'audio' &&
-        assignment.audio_expires_at &&
-        new Date(
-          assignment.audio_expires_at
-        ).getTime() <=
-        Date.now()
-      ) {
-
-        return sendJson(
-          res,
-          410,
-          {
-            error:
-              'Cloud audio has expired.'
-          }
-        );
-      }
-
+      const single = batch ? null : mediaSpec(requestedMedia);
+      if (single?.error) return sendJson(res, single.status, { error: single.error });
 
       const endpoint =
         process.env
@@ -469,43 +436,27 @@ module.exports =
         });
 
 
-      const command =
-        new GetObjectCommand({
+      const signMedia = async spec => {
+        if (spec.error) return null;
+        const downloadUrl = await getSignedUrl(client,
+          new GetObjectCommand({ Bucket: bucket, Key: spec.key }),
+          { expiresIn: DOWNLOAD_URL_SECONDS });
+        return { downloadUrl, fileName: spec.fileName, expiresIn: DOWNLOAD_URL_SECONDS };
+      };
 
-          Bucket:
-            bucket,
-
-          Key:
-            objectKey
-
+      // One request, one complete authorization check, independent media results.
+      // Legacy single-media callers keep their existing response/status contract.
+      if (batch) {
+        const [audio, image] = await Promise.allSettled([
+          signMedia(mediaSpec('audio')), signMedia(mediaSpec('image'))
+        ]);
+        return sendJson(res, 200, {
+          audioUrl: audio.status === 'fulfilled' ? audio.value?.downloadUrl || null : null,
+          imageUrl: image.status === 'fulfilled' ? image.value?.downloadUrl || null : null,
+          expiresIn: DOWNLOAD_URL_SECONDS
         });
-
-
-      const downloadUrl =
-        await getSignedUrl(
-          client,
-          command,
-          {
-            expiresIn:
-              DOWNLOAD_URL_SECONDS
-          }
-        );
-
-
-      return sendJson(
-        res,
-        200,
-        {
-
-          downloadUrl,
-
-          fileName,
-
-          expiresIn:
-            DOWNLOAD_URL_SECONDS
-
-        }
-      );
+      }
+      return sendJson(res, 200, await signMedia(single));
 
 
     } catch (
