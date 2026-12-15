@@ -2755,9 +2755,7 @@ function render() {
   }
 
 
-  // 次に開く可能性が高い教材を
-  // Dashboard表示中に裏で準備
-  warmAssignmentMediaCache();
+  // Protected media URLs are resolved only when a learner opens an assignment.
 }
 
 
@@ -3967,98 +3965,6 @@ function getAssignmentMediaUrls(
 // いま開始できる課題のうち
 // 上位2件だけ先に準備する。
 // ==========================================
-
-let assignmentMediaWarmTimer =
-  null;
-
-
-function warmAssignmentMediaCache() {
-
-  if (
-    assignmentMediaWarmTimer
-  ) {
-
-    clearTimeout(
-      assignmentMediaWarmTimer
-    );
-  }
-
-
-  assignmentMediaWarmTimer =
-    setTimeout(
-      () => {
-
-        assignmentMediaWarmTimer =
-          null;
-
-
-        const now =
-          Date.now();
-
-
-        const targets =
-          assignments
-            .filter(
-              assignment => {
-
-                if (
-                  !assignment ||
-                  (
-                    !assignment
-                      .audio_object_key &&
-                    !assignment
-                      .image_object_key
-                  )
-                ) {
-
-                  return false;
-                }
-
-
-                const release =
-                  validTime(
-                    assignment.release_at
-                  );
-
-
-                const due =
-                  validTime(
-                    assignment.due_at
-                  );
-
-
-                return (
-                  (
-                    release === null ||
-                    now >= release
-                  ) &&
-                  (
-                    due === null ||
-                    now < due
-                  )
-                );
-              }
-            )
-            .slice(
-              0,
-              2
-            );
-
-
-        targets.forEach(
-          assignment => {
-
-            void getAssignmentMediaUrls(
-              assignment
-            );
-          }
-        );
-
-      },
-      250
-    );
-}
-
 
 // ==========================================
 // 白画面対策
@@ -5983,10 +5889,12 @@ applyStaticLanguage();
   // 画面の残り時間だけを1秒ごとに更新します。
   // ========================================
 
-  setInterval(
-    render,
-    1000
-  );
+  setInterval(() => {
+    if (!document.hidden) render();
+  }, 1000);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) render();
+  });
 })()
 
 .catch(
