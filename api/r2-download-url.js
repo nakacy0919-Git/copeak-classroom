@@ -163,26 +163,30 @@ module.exports =
           : 'audio';
 
 
-      if (!assignmentId) {
+      // Reject malformed IDs and unsupported media before any Supabase call.
+      if (typeof assignmentId !== 'string' || !/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(assignmentId)) {
 
         return sendJson(
           res,
           400,
           {
             error:
-              'assignmentId is required.'
+              'A valid assignmentId is required.'
           }
         );
       }
 
 
+      if (mediaType != null && !['audio','image','both'].includes(mediaType)) {
+        return sendJson(res, 400, { error: 'Unsupported mediaType.' });
+      }
       const token =
         getAccessToken(
           req
         );
 
 
-      if (!token) {
+      if (!token || token.length > 8192) {
 
         return sendJson(
           res,
