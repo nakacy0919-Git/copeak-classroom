@@ -151,3 +151,31 @@ test('saved login rejects mismatched memberships, missing sessions and transient
   assert.equal((await validateSavedStudent({auth:{...base.auth,getUser:async()=>({error:{status:503}})}})).status,'unavailable');
   assert.equal((await validateSavedStudent({auth:{...base.auth,getUser:async()=>({error:{status:401}})}})).status,'invalid');
 });
+
+
+test('teacher module rewrite preserves script positions and classic scripts',()=>{
+  const original=fs.readFileSync(path.join(root,'teacher.html'),'utf8');
+  const mapping=Object.fromEntries(modules.teacherEntries.map((e,i)=>[e,'assets/classroom-bundles/teacher-entry-test-'+i+'.js']));
+  const updated=modules.rewriteEntries(original,mapping,modules.teacherEntries);
+  const restore=updated.replace(/src="assets\/classroom-bundles\/teacher-entry-test-(\d+)\.js"/g,(_,i)=>{
+    const src=modules.teacherEntries[Number(i)];
+    return original.match(new RegExp('src="'+src.replace('.','\\.')+'(?:\\?[^"]*)?"'))[0];
+  });
+  assert.equal(restore,original);
+  assert.equal(modules.teacherEntries.length,9);
+  assert.ok(!original.includes('src="https://cdn.jsdelivr.net/npm/tesseract.js'));
+});
+test('teacher OCR is single-flight, lazy and retryable',async()=>{
+  const {createTeacherOcrLoader}=await import('../js/teacher-lazy-ocr.mjs');
+  const win={}, scripts=[];
+  const doc={createElement:()=>({remove(){this.removed=true;}}),head:{appendChild:s=>scripts.push(s)}};
+  const load=createTeacherOcrLoader({win,doc});
+  assert.equal(scripts.length,0);
+  const first=load(), second=load();
+  assert.equal(first,second);assert.equal(scripts.length,1);
+  scripts[0].onerror();await assert.rejects(first,/OCR/);assert.equal(scripts[0].removed,true);
+  const third=load();assert.equal(scripts.length,2);
+  win.Tesseract={createWorker(){}};scripts[1].onload();
+  assert.equal(await third,win.Tesseract);assert.equal(await load(),win.Tesseract);
+  assert.equal(scripts.length,2);
+});
