@@ -9,6 +9,7 @@ import { assignmentProgressStatus } from './assignment-progress.mjs';
 import { summarizeLearningHealth } from './student-learning-health.mjs?v=20261119-modes';
 import { bestMetricMap, effectiveMetric, countAttempts, summarizeScores } from './shared-gradebook.mjs?v=20261117';
 import { sortClassAssignments } from './assignment-order.mjs';
+import { createStudentDeltaCache } from './picspeak-student-delta.mjs?v=20261215-v2';
 import { getAssignmentAudioState } from './assignment-audio-state.mjs';
 import { createSyncLaunchManager } from './direct-sync-launch.js';
 import {
@@ -5223,7 +5224,16 @@ async function joinClass() {
 // LOAD LIVE DATA
 // ==========================================
 
-async function loadLive() {
+const readingDeltaCache = createStudentDeltaCache({reading:true});
+let readingDeltaScope = '', readingLegacyMode = false;
+let liveLoadQueue = Promise.resolve();
+function loadLive() {
+  // Serialize result/restore refreshes so a newer response cannot be overwritten by an older one.
+  const run = liveLoadQueue.catch(()=>{}).then(loadLiveInternal);
+  liveLoadQueue = run;
+  return run;
+}
+async function loadLiveInternal() {
 
   const sb =
     getClient(
@@ -5285,7 +5295,11 @@ async function loadLive() {
     $('#joinBtn').onclick =
       joinClass;
 
-
+    readingDeltaCache.clear();
+    readingDeltaScope = '';
+    readingLegacyMode = false;
+    assignments = []; submissions = []; manualScores = []; preservedPasses = [];
+    assignmentReadingRankings = [];
     return;
   }
 
@@ -5304,7 +5318,37 @@ async function loadLive() {
   $('#className').textContent =
     currentClass.name;
 
+  const deltaScope = `${ctx.user.id}:${currentClass.id}`;
+  if (readingDeltaScope !== deltaScope) {
+    readingDeltaCache.clear(); readingDeltaScope = deltaScope; readingLegacyMode = false;
+    assignments = []; submissions = []; manualScores = []; preservedPasses = [];
+  }
+  if (!readingLegacyMode && readingDeltaCache.size() <= 4000) {
+    const {data,error} = await sb.rpc('reading_student_delta_v1', {
+      p_class_id:currentClass.id, p_known:readingDeltaCache.manifest()
+    });
+    if (!error) {
+      const snapshot=readingDeltaCache.apply(data);
+      assignments=sortClassAssignments(snapshot.assignments);
+      submissions=snapshot.submissions;
+      manualScores=snapshot.manualScores;
+      preservedPasses=snapshot.preservedPasses;
+      await loadReadingRank();
+      return;
+    }
+    if (error.code !== 'PGRST202' && error.code !== '42883') {
+      if (error.code === '42501') {
+        readingDeltaCache.clear(); readingDeltaScope='';
+        assignments=[]; submissions=[]; manualScores=[]; preservedPasses=[];
+        assignmentReadingRankings=[];
+        $('#mainApp').classList.add('hidden');
+      }
+      throw error;
+    }
+    readingLegacyMode=true;
+  } else readingLegacyMode=true;
 
+  // Compatibility path: old databases and very large histories keep full paginated loading.
   // ========================================
 // STUDENT CROSS-POSTING ASSIGNMENT LOAD
 // ========================================
