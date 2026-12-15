@@ -149,9 +149,9 @@ document.addEventListener('DOMContentLoaded',()=>{
  async function refresh(){if(role==='student')return studentGate.request(true);if(loading)return;loading=true;toggle.disabled=true;try{await teacher();}catch(e){error(e)}finally{loading=false;toggle.disabled=false;}}
  toggle.addEventListener('click',refresh);
  if(role==='student'){
-  studentGate=createVocabularyRefreshGate({visible:()=>!document.hidden,run:async isCurrent=>{
+  studentGate=createVocabularyRefreshGate({visible:()=>!document.hidden,online:()=>navigator.onLine!==false,onDeferred:(reason,ms)=>{status.textContent=reason==='offline'?'オフラインです。接続後に課題を更新します。':'通信が混み合っています。約'+Math.ceil(ms/1000)+'秒後に再試行できます。';},run:async isCurrent=>{
    toggle.disabled=true;
-   try{await student(isCurrent);}catch(e){if(isCurrent())error(e);}finally{toggle.disabled=false;}
+   try{await student(isCurrent);return true;}catch(e){if(isCurrent())error(e);return false;}finally{toggle.disabled=false;}
   }});
   sb.auth.onAuthStateChange((event,session)=>{
    const next=session?.user?.id||null,previous=observedStudentId;
@@ -169,6 +169,8 @@ document.addEventListener('DOMContentLoaded',()=>{
   window.addEventListener('focus',reload);
   document.addEventListener('visibilitychange',reload);
   window.addEventListener('pageshow',reload);
+  window.addEventListener('online',()=>studentGate.reconnect());
+  window.addEventListener('offline',()=>studentGate.disconnect());
   reload();
  }else{let opened=false;section.addEventListener('vd:open',()=>{if(!opened){opened=true;void refresh();}});if(!section.classList.contains('psw-hidden')){opened=true;void refresh();}}
 });
