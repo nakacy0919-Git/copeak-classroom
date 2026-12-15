@@ -23,32 +23,37 @@ export async function readStudentVocabulary(sb,uid,summary){
   return {assignments,rows:p.data||[]};
 }
 // Read-only refresh backoff. No write, scoring, credential or login path is throttled.
-// Passive reads back off after failures. Explicit refresh and successful saves retain
-// their existing behavior. No IP blocking, persistent identity, or added telemetry.
-export function createVocabularyRefreshGate({run,visible=()=>true,online=()=>true,now=()=>Date.now(),later=setTimeout,cancel=clearTimeout,random=Math.random,interval=30000}){
-  let active=null,timer=null,last=-Infinity,queued=false,epoch=0,failures=0,retryAt=-Infinity;
+export function createVocabularyRefreshGate({run,visible=()=>true,online=()=>true,now=()=>Date.now(),later=setTimeout,cancel=clearTimeout,random=Math.random,interval=30000,onDeferred=()=>{}}){
+  let active=null,timer=null,last=-Infinity,queued=false,epoch=0,failures=0,retryAfter=0;
   function clearTimer(){if(timer!==null){cancel(timer);timer=null;}}
+  function schedule(wait){if(timer===null&&visible()&&online())timer=later(()=>{timer=null;void request();},Math.max(0,wait));}
   function request(force=false){
+    if(!online()){clearTimer();onDeferred('offline',0);return Promise.resolve();}
     if(force)clearTimer();
     if(active){if(force)queued=true;return active;}
-    if(!online()||(!force&&!visible()))return Promise.resolve();
-    const wait=Math.max(interval-(now()-last),retryAt-now());
-    if(!force&&wait>0){if(timer===null)timer=later(()=>{timer=null;void request();},wait);return Promise.resolve();}
+    if(!force&&!visible())return Promise.resolve();
+    const backoff=retryAfter-now();
+    if(backoff>0){onDeferred('backoff',backoff);schedule(backoff);return Promise.resolve();}
+    const wait=interval-(now()-last);
+    if(!force&&wait>0){schedule(wait);return Promise.resolve();}
     clearTimer();
     const started=epoch;
     active=Promise.resolve().then(()=>run(()=>started===epoch)).then(result=>{
       if(started!==epoch)return;
       last=now();
       if(result===false){
-        failures=Math.min(failures+1,5);
-        retryAt=last+Math.min(300000,interval*2**(failures-1))+Math.floor(random()*5000);
-      }else{failures=0;retryAt=-Infinity;}
+        failures=Math.min(failures+1,6);
+        retryAfter=now()+Math.min(300000,10000*2**(failures-1))+Math.floor(random()*5000);
+        schedule(retryAfter-now());
+      }else{failures=0;retryAfter=0;}
     }).finally(()=>{
       active=null;
       if(queued){queued=false;void request(true);}
     });
     return active;
   }
-  function invalidate(){epoch++;last=-Infinity;failures=0;retryAt=-Infinity;clearTimer();}
-  return {request,invalidate};
+  function invalidate(){epoch++;last=-Infinity;failures=0;retryAfter=0;clearTimer();}
+  function reconnect(){clearTimer();if(visible()&&online())schedule(1000+Math.floor(random()*4000));}
+  function disconnect(){clearTimer();}
+  return {request,invalidate,reconnect,disconnect};
 }
