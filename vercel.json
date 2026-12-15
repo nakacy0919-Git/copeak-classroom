@@ -306,6 +306,6 @@
   "git": {
     "deploymentEnabled": false
   },
-  "buildCommand": "npm test && node scripts/build-classroom-assets.cjs && node scripts/build-classroom-modules.cjs",
+  "buildCommand": "npm test && node scripts/build-classroom-assets.cjs && node scripts/build-classroom-modules.cjs && node scripts/classroom-cdn.cjs",
   "outputDirectory": "."
 }
