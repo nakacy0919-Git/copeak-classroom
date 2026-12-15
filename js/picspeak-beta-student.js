@@ -45,6 +45,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const PICSPEAK_HOME=(dev&&localStorage.getItem('copeak_picspeak_beta_base_url'))||'https://www.pic-speak-story.com/';
   const LABELS={snapshot:'SNAPSHOT',mosaic:'MOSAIC',detective:'DETECTIVE',oralquest:'ORAL QUEST',story:'STORY',picflash:'PIC FLASH'};
   let fetching=false,lastRefresh=0;
+  const REFRESH_MS=60000;
   const outstanding=new Map();
   window.addEventListener('message',event=>{
     if(event.data?.type==='copeak-picspeak-saved'&&event.origin===outstanding.get(event.source)?.origin&&event.data.assignment_id===outstanding.get(event.source)?.assignmentId&&outstanding.get(event.source)?.acknowledged){void refresh(true);return;}
@@ -65,7 +66,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const rows=[];for(let offset=0;;offset+=500){const {data,error}=await makeQuery().range(offset,offset+499);if(error)throw error;rows.push(...(data||[]));if((data||[]).length<500)return rows;}
   }
   async function refresh(force=false){
-    if(fetching||(!force&&Date.now()-lastRefresh<5000))return;
+    if(fetching||(!force&&Date.now()-lastRefresh<REFRESH_MS))return;
     fetching=true;lastRefresh=Date.now();
     try{
       const client=sb();if(!client){$('pslStudentStatus').textContent='デモではPicSpeak課題は表示されません。';return;}
@@ -137,9 +138,9 @@ document.addEventListener('DOMContentLoaded', () => {
     finally{button.disabled=false;}
   }
   $('pslStudentRefresh').addEventListener('click',()=>void refresh(true));
-  window.addEventListener('focus',()=>void refresh(true));
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden)void refresh(true);});
-  window.setInterval(()=>{if(!document.hidden)void refresh();},15000);
+  window.addEventListener('focus',()=>void refresh());
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)void refresh();});
+  window.setInterval(()=>{if(!document.hidden)void refresh();},REFRESH_MS);
   window.addEventListener('pageshow',()=>void refresh());
   void refresh(true);
 });
