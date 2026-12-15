@@ -1,3 +1,4 @@
+import { loadTeacherOcr } from './teacher-lazy-ocr.mjs';
 import { insertWithFreshNumbers, nextStoredNumber, isNumberConflict } from './assignment-number-save.mjs?v=20261207';
 import { openWritingGallery } from './writing-gallery.mjs?v=20261209-marks';
 import { reviewDeliveryUrl } from './launch-safety.js';
@@ -9002,14 +9003,7 @@ async function getAssignmentOcrWorker() {
   }
 
 
-  if (
-    !window.Tesseract
-  ) {
-
-    throw new Error(
-      'OCRエンジンを読み込めませんでした。ページを再読み込みしてください。'
-    );
-  }
+  await loadTeacherOcr();
 
 
   assignmentOcrWorker =
