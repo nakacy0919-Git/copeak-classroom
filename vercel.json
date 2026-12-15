@@ -274,11 +274,20 @@
           "value": "public, max-age=300, must-revalidate"
         }
       ]
+    },
+    {
+      "source": "/assets/classroom-bundles/:file((?:student-entry-[a-z-]+|student-chunk)-[A-Z0-9]{8}\\.js)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
     }
   ],
   "git": {
     "deploymentEnabled": false
   },
-  "buildCommand": "npm test && node scripts/build-classroom-assets.cjs",
+  "buildCommand": "npm test && node scripts/build-classroom-assets.cjs && node scripts/build-classroom-modules.cjs",
   "outputDirectory": "."
 }
