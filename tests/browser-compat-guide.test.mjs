@@ -20,7 +20,7 @@ test('handoff never copies authentication secrets, nonces, preview origins, or r
 test('guide is available on every Classroom entry page and leaves intentional embedded VocaDash bridge alone',()=>{
  for(const page of ['index.html','student.html','teacher.html','vocadash-connect.html']){
   const html=readFileSync(new URL('../'+page,import.meta.url),'utf8');
-  assert.match(html,/src="js\/browser-compat-guide\.js\?v=20261215-compact3"/);
+  assert.match(html,/src="js\/browser-compat-guide\.js\?v=20261215-responsive4"/);
   assert.match(html,/data-browser-guide/);
  }
  const code=readFileSync(new URL('../js/browser-compat-guide.js',import.meta.url),'utf8');
@@ -35,4 +35,16 @@ test('LINE marker variants and unknown speech-disabled environments are recogniz
  assert.equal(classify({ua:'Mozilla/5.0 Safari/605.1',referrer:'https://liff.line.me/foo',speech:false}).embedded,true);
  assert.equal(classify({ua:'Mozilla/5.0 Safari/605.1',referrer:'https://liff.line.me/foo',speech:true}).embedded,false);
  assert.equal(classify({ua:'Mozilla/5.0',speech:false}).reason,'unsupported');
+});
+
+test('responsive guide uses existing official brand and identifies source apps',()=>{
+ const {appSource}=require('../js/browser-compat-guide.js');
+ assert.equal(appSource('Mozilla LINE/14'),'line');
+ assert.equal(appSource('Mozilla MSTeams/1'),'teams');
+ assert.equal(appSource('Mozilla GoogleClassroom/1'),'classroom');
+ assert.equal(appSource('Mozilla Loilo'),'loilo');
+ assert.equal(appSource('Safari/605'),'other');
+ const code=readFileSync(new URL('../js/browser-compat-guide.js',import.meta.url),'utf8');
+ assert.match(code,/\/assets\/login\/copeak-logo\.png/);
+ assert.match(code,/min-width:740px/);assert.match(code,/bcg-window-bar/);
 });
