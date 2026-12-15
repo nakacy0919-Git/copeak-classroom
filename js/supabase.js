@@ -1,3 +1,4 @@
+import { classroomPageRole } from './student-session.mjs';
 import {
   createClient
 } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
@@ -32,41 +33,8 @@ export function isConfigured() {
 // ==========================================
 
 function pageRole() {
-
-  const path =
-    location.pathname
-      .toLowerCase();
-
-
-  if (
-    path.endsWith(
-      '/teacher.html'
-    ) ||
-    path.endsWith(
-      'teacher.html'
-    )
-  ) {
-
-    return 'teacher';
-  }
-
-
-  if (
-    path.endsWith(
-      '/student.html'
-    ) ||
-    path.endsWith(
-      'student.html'
-    )
-  ) {
-
-    return 'student';
-  }
-
-
-  return null;
+  return classroomPageRole(location.pathname);
 }
-
 
 // ==========================================
 // SUPABASE CLIENTS
@@ -78,6 +46,18 @@ function pageRole() {
 
 const clients =
   new Map();
+
+// Share only an in-flight server validation; never cache a resolved identity.
+// A caller which changes auth still performs its own subsequent validation.
+const pendingUserChecks = new WeakMap();
+export function getVerifiedUser(client) {
+  if (pendingUserChecks.has(client)) return pendingUserChecks.get(client);
+  const request = Promise.resolve().then(() => client.auth.getUser()).finally(() => {
+    if (pendingUserChecks.get(client) === request) pendingUserChecks.delete(client);
+  });
+  pendingUserChecks.set(client, request);
+  return request;
+}
 
   // ==========================================
 // STUDENT LOGIN PERSISTENCE
@@ -384,8 +364,7 @@ export async function requireUser(
       user
     }
   } =
-    await sb.auth
-      .getUser();
+    await getVerifiedUser(sb);
 
 
   if (!user) {
