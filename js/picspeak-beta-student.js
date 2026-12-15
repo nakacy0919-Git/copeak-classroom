@@ -1,4 +1,6 @@
-import { getClient, demoRole, getVerifiedUser } from './supabase.js';
+import * as classroomAuth from './supabase.js';
+const { getClient, demoRole } = classroomAuth;
+const getVerifiedUser = classroomAuth.getVerifiedUser || (client => client.auth.getUser());
 import {bestAttempt,passByHistory,metric,headline,breakdown,condition} from './picspeak-assessment.js';
 
 // Completely separate UI + tables from Copeak reading assignments/results.
