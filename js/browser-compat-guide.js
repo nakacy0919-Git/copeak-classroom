@@ -22,7 +22,7 @@ function handoff(href){
 }
 
 // Source artwork: LINE icon guidelines, LoiLo product downloads,
-// Google Classroom branding, and the publishers' App Store listings.
+// Google Classroom branding, Apple's Safari page, and the publishers' App Store listings.
 const iconRoot='/assets/browser-guide/';
 function brandIcon(file){
  return '<img class="bcg-brand-icon" src="'+iconRoot+file+'" alt="" width="40" height="40" decoding="async">';
