@@ -121,3 +121,33 @@ test('staged snapshot SQL keeps invoker RLS, own-user filters and history overfl
   assert.match(sql,/\(select count\(\*\) from attempts\)>1000/);
   assert.match(sql,/from memberships\) <> 1/);
 });
+
+test('clean URLs and html URLs use the same isolated student/teacher role',async()=>{
+  const {classroomPageRole}=await import('../js/student-session.mjs');
+  for(const url of ['/student','/student.html','/student/'])assert.equal(classroomPageRole(url),'student');
+  for(const url of ['/teacher','/teacher.html','/teacher/'])assert.equal(classroomPageRole(url),'teacher');
+  for(const url of ['/','/index.html','/notstudent','/teacher-pending.html'])assert.equal(classroomPageRole(url),null);
+});
+test('saved login uses one server user check and one joined RLS query, never an anonymous signup',async()=>{
+  const {validateSavedStudent}=await import('../js/student-session.mjs');
+  let calls=[];
+  const client={
+    auth:{getSession:async()=>({data:{session:{}}}),getUser:async()=>{calls.push('user');return {data:{user:{id:'u'}}};}},
+    from:table=>{calls.push(table);return {select:fields=>{assert.match(fields,/profiles!class_members_student_id_fkey/);return {eq:(k,v)=>{assert.equal(k,'student_id');assert.equal(v,'u');return {limit:async()=>({data:[{student_id:'u',class_id:'c',profiles:{role:'student',display_name:'Student'}}]})};}};}};}
+  };
+  assert.equal((await validateSavedStudent(client)).status,'valid');
+  assert.deepEqual(calls,['user','class_members']);
+  assert.equal((await validateSavedStudent(client)).status,'valid');
+  assert.deepEqual(calls,['user','class_members','user','class_members']);
+});
+test('saved login rejects mismatched memberships, missing sessions and transient errors safely',async()=>{
+  const {validateSavedStudent}=await import('../js/student-session.mjs');
+  const base={auth:{getSession:async()=>({data:{session:{}}}),getUser:async()=>({data:{user:{id:'u'}}})}};
+  const make=rows=>({...base,from:()=>({select:()=>({eq:()=>({limit:async()=>({data:rows})})})})});
+  assert.equal((await validateSavedStudent(make([]))).status,'invalid');
+  assert.equal((await validateSavedStudent(make([{student_id:'other',profiles:{role:'student'}}]))).status,'invalid');
+  assert.equal((await validateSavedStudent(make([{student_id:'u',profiles:{role:'teacher'}}]))).status,'invalid');
+  assert.equal((await validateSavedStudent({auth:{...base.auth,getSession:async()=>({data:{session:null}})}})).status,'missing');
+  assert.equal((await validateSavedStudent({auth:{...base.auth,getUser:async()=>({error:{status:503}})}})).status,'unavailable');
+  assert.equal((await validateSavedStudent({auth:{...base.auth,getUser:async()=>({error:{status:401}})}})).status,'invalid');
+});
