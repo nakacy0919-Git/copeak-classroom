@@ -100,7 +100,7 @@ test('snapshot is opt-in and preserves the legacy fallback',async()=>{
   assert.equal(await fetchClassroomSnapshot(client,'u',true),null);
   assert.equal(calls,1);
   assert.equal(await fetchClassroomSnapshot({rpc:async()=>({error:{code:'PGRST202'}})},'u',true),null);
-  await assert.rejects(fetchClassroomSnapshot({rpc:async()=>({error:{code:'42501',message:'denied'}})},'u',true),/denied/);
+  await assert.rejects(fetchClassroomSnapshot({rpc:async()=>({error:{code:'42501',message:'denied'}})},'u',true),e=>e.code==='42501'&&e.message==='denied');
 });
 test('snapshot preserves full attempt history, score overrides and frozen passes; rejects cross-user rows',async()=>{
   const {fetchClassroomSnapshot}=await import('../js/classroom-snapshot.mjs');
