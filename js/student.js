@@ -1,3 +1,4 @@
+import { fetchClassroomSnapshot } from './classroom-snapshot.mjs';
 import { recognizePrintedEnglish } from './student-printed-ocr.mjs?v=20261209';
 import { renderParagraphs, wordCount } from './writing-paragraphs.mjs?v=20261209-marks';
 import { reportClassroomDiagnostic, flushClassroomDiagnostics } from './classroom-diagnostics.js';
@@ -5639,6 +5640,21 @@ async function loadLive() {
     getClient(
       'student'
     );
+
+  const snapshot = await fetchClassroomSnapshot(
+    sb, ctx.user.id, window.COPEAK_CONFIG?.enableStudentSnapshot === true
+  );
+  if (snapshot) {
+    currentClass = snapshot.class;
+    $('#className').textContent = currentClass.name;
+    assignments = sortClassAssignments(snapshot.assignments);
+    submissions = snapshot.submissions;
+    manualScores = snapshot.manualScores;
+    preservedPasses = snapshot.preservedPasses;
+    // Keep ranking failure independent of the rest of the dashboard.
+    await loadReadingRank();
+    return;
+  }
 
 
   // ========================================
