@@ -11,6 +11,7 @@ const originals = Object.fromEntries(
    'R2_SECRET_ACCESS_KEY','R2_BUCKET_NAME'].map(name => [name, process.env[name]])
 );
 const studentId = '0f11e4d7-a6bc-4721-9c86-cb18bb4018ae';
+const lessonId = 'a12be454-630b-4000-8000-000000000001';
 const home = '8d13adef-7dde-45c8-93e7-99ab77ae46ac';
 const shared = '68245a5b-5e4c-4e19-9373-f87ec5bf25a6';
 const outsider = '8b989d1f-39c2-414b-9e15-abc885758ae2';
@@ -29,7 +30,7 @@ function installMocks({ member = shared, linked = true, published = true,
     if (u.pathname.endsWith('/class_members'))
       return membershipOk ? json([{class_id:member}]) : json({},403);
     if (u.pathname.endsWith('/assignments')) return json(assignmentVisible
-      ? [{id:'lesson-one',class_id:home,is_published:published,
+      ? [{id:lessonId,class_id:home,is_published:published,
           audio_object_key:'model/lesson-one.mp3',audio_file_name:'model.mp3',
           audio_expires_at:expires,image_object_key:image ? 'model/lesson-one.webp' : null}]
       : []);
@@ -39,7 +40,7 @@ function installMocks({ member = shared, linked = true, published = true,
   };
   return calls;
 }
-async function request(method='POST', token='valid-test-token', mediaType) {
+async function request(method='POST', token='valid-test-token', mediaType, assignmentId=lessonId) {
   const res = {
     statusCode:null, payload:null,
     status(code) { this.statusCode=code; return this; },
@@ -47,7 +48,7 @@ async function request(method='POST', token='valid-test-token', mediaType) {
     setHeader() { return this; }
   };
   await handler({method,headers:{'x-supabase-access-token':token},
-    body:{assignmentId:'lesson-one',mediaType}},res);
+    body:{assignmentId,mediaType}},res);
   return res;
 }
 Object.assign(process.env, {
@@ -157,4 +158,20 @@ test('legacy image-only request still returns downloadUrl', async () => {
   const result=await request('POST','valid-test-token','image');
   assert.equal(result.statusCode,200);
   assert.ok(result.payload.downloadUrl.includes('lesson-one.webp'));
+});
+
+test('invalid assignment identifier is rejected before upstream requests',async()=>{
+  const calls=installMocks();
+  assert.equal((await request('POST','valid-test-token','audio','invalid')).statusCode,400);
+  assert.equal(calls.length,0);
+});
+test('unsupported media type is rejected before upstream requests',async()=>{
+  const calls=installMocks();
+  assert.equal((await request('POST','valid-test-token','unsupported')).statusCode,400);
+  assert.equal(calls.length,0);
+});
+test('oversized credential is rejected before upstream requests',async()=>{
+  const calls=installMocks();
+  assert.equal((await request('POST','x'.repeat(8193),'audio')).statusCode,401);
+  assert.equal(calls.length,0);
 });
