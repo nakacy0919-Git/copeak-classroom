@@ -1,3 +1,4 @@
+import { validateSavedStudent } from './student-session.mjs';
 import {
   getClient,
   isConfigured,
@@ -864,175 +865,12 @@ async function invalidateSavedStudentSession(
 // 本当にClassroomで使えるか確認
 // ==========================================
 
-async function getValidRememberedStudent(
-  sb
-) {
-
-  // ----------------------------------------
-  // SESSION
-  // ----------------------------------------
-
-  const {
-    data: {
-      session
-    },
-    error: sessionError
-  } =
-    await sb.auth
-      .getSession();
-
-
-  if (sessionError) {
-
-    console.warn(
-      '[Student Saved Session]',
-      sessionError
-    );
-
-    return null;
+async function getValidRememberedStudent(sb) {
+  const result = await validateSavedStudent(sb);
+  if (result.status === 'invalid') {
+    await invalidateSavedStudentSession(sb, 'Saved session is no longer valid.');
   }
-
-
-  if (!session) {
-
-    return null;
-  }
-
-
-  // ----------------------------------------
-  // USER
-  // ----------------------------------------
-
-  const {
-    data: {
-      user
-    },
-    error: userError
-  } =
-    await sb.auth
-      .getUser();
-
-
-  if (
-    userError ||
-    !user
-  ) {
-
-    await invalidateSavedStudentSession(
-      sb,
-      'Saved user is no longer valid.'
-    );
-
-    return null;
-  }
-
-
-  // ----------------------------------------
-  // PROFILE
-  // ----------------------------------------
-
-  const {
-    data: profile,
-    error: profileError
-  } =
-    await sb
-      .from(
-        'profiles'
-      )
-      .select(
-        'display_name, role'
-      )
-      .eq(
-        'id',
-        user.id
-      )
-      .maybeSingle();
-
-
-  if (profileError) {
-
-    console.warn(
-      '[Student Saved Profile]',
-      profileError
-    );
-
-    return null;
-  }
-
-
-  if (
-    !profile ||
-    profile.role !==
-      'student'
-  ) {
-
-    await invalidateSavedStudentSession(
-      sb,
-      'Saved session is not a valid student profile.'
-    );
-
-    return null;
-  }
-
-
-  // ----------------------------------------
-  // CLASS MEMBERSHIP
-  //
-  // ここが今回の重要な修正
-  // ----------------------------------------
-
-  const {
-    data: members,
-    error: memberError
-  } =
-    await sb
-      .from(
-        'class_members'
-      )
-      .select(
-        'class_id'
-      )
-      .eq(
-        'student_id',
-        user.id
-      )
-      .limit(
-        1
-      );
-
-
-  if (memberError) {
-
-    console.warn(
-      '[Student Saved Membership]',
-      memberError
-    );
-
-    return null;
-  }
-
-
-  // 古い匿名Sessionだけ残っていて
-  // Classにはもう所属していない
-  if (
-    !members ||
-    members.length ===
-      0
-  ) {
-
-    await invalidateSavedStudentSession(
-      sb,
-      'Saved student has no active class membership.'
-    );
-
-    return null;
-  }
-
-
-  return {
-    user,
-    profile
-  };
+  return result.status === 'valid' ? result : null;
 }
 
 // ==========================================
@@ -1207,7 +1045,7 @@ $('#rememberedStudentContinue')
         // 古いSessionならLogin画面へ戻す
         // ====================================
 
-        if (!validStudent) {
+        if (!validStudent || validStudent.user.id !== rememberedStudent?.user.id) {
 
           rememberedStudent =
             null;
