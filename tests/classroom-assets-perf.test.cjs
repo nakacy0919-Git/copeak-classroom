@@ -90,3 +90,34 @@ test('module graph rejects multiple copies of auth and non-HTTPS external module
   outputs[chunk].imports.push({external:true,path:'./missing.js'});
   assert.throws(()=>modules.verifyGraph({inputs,outputs}),/Unexpected external/);
 });
+
+test('snapshot is opt-in and preserves the legacy fallback',async()=>{
+  const {fetchClassroomSnapshot}=await import('../js/classroom-snapshot.mjs');
+  let calls=0;
+  const client={rpc:async name=>{calls++;assert.equal(name,'get_my_classroom_snapshot_v1');return {data:{status:'fallback'}};}};
+  assert.equal(await fetchClassroomSnapshot(client,'u',false),null);
+  assert.equal(calls,0);
+  assert.equal(await fetchClassroomSnapshot(client,'u',true),null);
+  assert.equal(calls,1);
+  assert.equal(await fetchClassroomSnapshot({rpc:async()=>({error:{code:'PGRST202'}})},'u',true),null);
+  await assert.rejects(fetchClassroomSnapshot({rpc:async()=>({error:{code:'42501',message:'denied'}})},'u',true),/denied/);
+});
+test('snapshot preserves full attempt history, score overrides and frozen passes; rejects cross-user rows',async()=>{
+  const {fetchClassroomSnapshot}=await import('../js/classroom-snapshot.mjs');
+  const data={status:'ok',class:{id:'c'},assignments:[{id:'a'}],submissions:[{student_id:'u',accuracy:100},{student_id:'u',accuracy:60}],manualScores:[{student_id:'u',score:95}],preservedPasses:[{student_id:'u',assignment_id:'a'}]};
+  const client={rpc:async()=>({data})};
+  assert.deepEqual(await fetchClassroomSnapshot(client,'u',true),data);
+  await assert.rejects(fetchClassroomSnapshot(client,'different',true),/identity mismatch/);
+  await assert.rejects(fetchClassroomSnapshot({rpc:async()=>({data:{status:'ok'}})},'u',true),/Invalid/);
+});
+test('staged snapshot SQL keeps invoker RLS, own-user filters and history overflow fallback',()=>{
+  const sql=fs.readFileSync(path.join(root,'sql/performance/get_my_classroom_snapshot_v1.sql'),'utf8');
+  assert.match(sql,/security invoker/i);
+  assert.doesNotMatch(sql,/security definer/i);
+  assert.match(sql,/revoke all on function .* from public, anon/i);
+  assert.match(sql,/grant execute on function .* to authenticated/i);
+  assert.match(sql,/s\.student_id = \(select auth\.uid\(\)\)/);
+  assert.match(sql,/order by s\.submitted_at, s\.id limit 1001/);
+  assert.match(sql,/\(select count\(\*\) from attempts\)>1000/);
+  assert.match(sql,/from memberships\) <> 1/);
+});
