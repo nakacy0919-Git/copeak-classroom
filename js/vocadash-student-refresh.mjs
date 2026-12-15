@@ -25,30 +25,40 @@ export async function readStudentVocabulary(sb,uid,summary){
 // Read-only refresh backoff. No write, scoring, credential or login path is throttled.
 // Passive reads back off after failures. Explicit refresh and successful saves retain
 // their existing behavior. No IP blocking, persistent identity, or added telemetry.
-export function createVocabularyRefreshGate({run,visible=()=>true,online=()=>true,now=()=>Date.now(),later=setTimeout,cancel=clearTimeout,random=Math.random,interval=30000}){
+export function createVocabularyRefreshGate({run,visible=()=>true,online=()=>true,now=()=>Date.now(),later=setTimeout,cancel=clearTimeout,random=Math.random,interval=30000,onDeferred=()=>{}}){
   let active=null,timer=null,last=-Infinity,queued=false,epoch=0,failures=0,retryAt=-Infinity;
   function clearTimer(){if(timer!==null){cancel(timer);timer=null;}}
+  function schedule(wait){if(timer===null)timer=later(()=>{timer=null;void request();},wait);}
   function request(force=false){
+    if(!online()){clearTimer();onDeferred('offline',0);return Promise.resolve();}
+    if(!force&&!visible())return Promise.resolve();
+    const remaining=retryAt-now();
+    // During a failure cooldown even manual read refreshes are coalesced.
+    // Writes and scoring use their existing separate path.
+    if(remaining>0){onDeferred('backoff',remaining);if(visible())schedule(remaining);return Promise.resolve();}
     if(force)clearTimer();
     if(active){if(force)queued=true;return active;}
-    if(!online()||(!force&&!visible()))return Promise.resolve();
-    const wait=Math.max(interval-(now()-last),retryAt-now());
-    if(!force&&wait>0){if(timer===null)timer=later(()=>{timer=null;void request();},wait);return Promise.resolve();}
+    const wait=interval-(now()-last);
+    if(!force&&wait>0){schedule(wait);return Promise.resolve();}
     clearTimer();
     const started=epoch;
-    active=Promise.resolve().then(()=>run(()=>started===epoch)).then(result=>{
+    function complete(ok){
       if(started!==epoch)return;
       last=now();
-      if(result===false){
+      if(!ok){
         failures=Math.min(failures+1,5);
-        retryAt=last+Math.min(300000,interval*2**(failures-1))+Math.floor(random()*5000);
+        retryAt=last+Math.min(300000,interval*2**(failures-1)+Math.floor(random()*5000));
+        if(online()&&visible())schedule(retryAt-now());
       }else{failures=0;retryAt=-Infinity;}
-    }).finally(()=>{
+    }
+    active=Promise.resolve().then(()=>run(()=>started===epoch)).then(result=>complete(result!==false),()=>complete(false)).finally(()=>{
       active=null;
       if(queued){queued=false;void request(true);}
     });
     return active;
   }
   function invalidate(){epoch++;last=-Infinity;failures=0;retryAt=-Infinity;clearTimer();}
-  return {request,invalidate};
+  function disconnect(){clearTimer();onDeferred('offline',0);}
+  function reconnect(){if(online()&&visible())void request(true);}
+  return {request,invalidate,disconnect,reconnect};
 }
