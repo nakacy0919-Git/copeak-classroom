@@ -1,4 +1,6 @@
-import {getClient,demoRole,getVerifiedUser} from './supabase.js';
+import * as classroomAuth from './supabase.js';
+const {getClient,demoRole}=classroomAuth;
+const getVerifiedUser=classroomAuth.getVerifiedUser||(client=>client.auth.getUser());
 import {createVocaDashWizard,prepareCompletionSound} from './vocadash-wizard.js?v=20261210';
 import {validateDeliveryStep} from './vocadash-wizard-state.mjs?v=20261210';
 import {rosterRows,targetMembers,averageAccuracy,accuracyLabel} from './vocadash-grade-metrics.mjs?v=20261210-dashboard';
