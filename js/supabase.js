@@ -1,3 +1,4 @@
+import { getSessionBoundVerifiedUser } from './auth-efficiency.mjs';
 import { classroomPageRole } from './student-session.mjs';
 import {
   createClient
@@ -47,17 +48,7 @@ function pageRole() {
 const clients =
   new Map();
 
-// Share only an in-flight server validation; never cache a resolved identity.
-// A caller which changes auth still performs its own subsequent validation.
-const pendingUserChecks = new WeakMap();
-export function getVerifiedUser(client) {
-  if (pendingUserChecks.has(client)) return pendingUserChecks.get(client);
-  const request = Promise.resolve().then(() => client.auth.getUser()).finally(() => {
-    if (pendingUserChecks.get(client) === request) pendingUserChecks.delete(client);
-  });
-  pendingUserChecks.set(client, request);
-  return request;
-}
+export const getVerifiedUser = getSessionBoundVerifiedUser;
 
   // ==========================================
 // STUDENT LOGIN PERSISTENCE
