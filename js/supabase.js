@@ -1,3 +1,4 @@
+import { classroomPageRole } from './student-session.mjs';
 import {
   createClient
 } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
@@ -32,41 +33,8 @@ export function isConfigured() {
 // ==========================================
 
 function pageRole() {
-
-  const path =
-    location.pathname
-      .toLowerCase();
-
-
-  if (
-    path.endsWith(
-      '/teacher.html'
-    ) ||
-    path.endsWith(
-      'teacher.html'
-    )
-  ) {
-
-    return 'teacher';
-  }
-
-
-  if (
-    path.endsWith(
-      '/student.html'
-    ) ||
-    path.endsWith(
-      'student.html'
-    )
-  ) {
-
-    return 'student';
-  }
-
-
-  return null;
+  return classroomPageRole(location.pathname);
 }
-
 
 // ==========================================
 // SUPABASE CLIENTS
