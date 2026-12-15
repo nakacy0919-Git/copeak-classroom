@@ -294,7 +294,7 @@
       ]
     },
     {
-      "source": "/assets/classroom-bundles/:file((?:student-entry-[a-z-]+|student-chunk)-[A-Z0-9]{8}\\.js)",
+      "source": "/assets/classroom-bundles/:file((?:(?:student|teacher)-entry-[a-z-]+|(?:student|teacher)-chunk)-[A-Z0-9]{8}\\.js)",
       "headers": [
         {
           "key": "Cache-Control",
