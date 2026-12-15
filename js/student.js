@@ -3597,374 +3597,59 @@ function escapeHtml(
 
 
 // ==========================================
-// SECURE ASSIGNMENT AUDIO URL
+// Secure assignment media: one request per assignment, resolved only on launch.
+// The cache is page-local and expires before the five-minute signed URLs.
 // ==========================================
+const assignmentMediaUrlCache = new Map();
+const ASSIGNMENT_MEDIA_CACHE_MS = 210000;
 
-async function getAssignmentAudioUrl(
-  assignment
-) {
+function getAssignmentMediaUrls(assignment) {
+  const empty = { audioUrl: null, imageUrl: null };
+  const needsAudio = Boolean(assignment?.audio_object_key);
+  const needsImage = Boolean(assignment?.image_object_key);
+  if (!needsAudio && !needsImage) return Promise.resolve(empty);
 
-  if (
-    !assignment
-      ?.audio_object_key
-  ) {
-
-    return null;
+  const key = String(assignment.id);
+  const fingerprint = JSON.stringify([assignment.audio_object_key, assignment.audio_expires_at, assignment.image_object_key]);
+  const now = Date.now();
+  for (const [id, entry] of assignmentMediaUrlCache) {
+    if (now - entry.createdAt >= ASSIGNMENT_MEDIA_CACHE_MS) assignmentMediaUrlCache.delete(id);
   }
+  const cached = assignmentMediaUrlCache.get(key);
+  if (cached?.fingerprint === fingerprint) return cached.promise;
 
-
-  try {
-
-    const sb =
-      getClient(
-        'student'
-      );
-
-
-    const {
-      data: {
-        session
-      }
-    } =
-      await sb
-        .auth
-        .getSession();
-
-
-    if (
-      !session
-        ?.access_token
-    ) {
-
-      return null;
+  const promise = (async () => {
+    try {
+      const { data: { session } } = await getClient('student').auth.getSession();
+      if (!session?.access_token) return empty;
+      const mediaType = needsAudio && needsImage ? 'both' : needsImage ? 'image' : 'audio';
+      const response = await fetch('/api/r2-download-url', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Supabase-Access-Token': session.access_token
+        },
+        body: JSON.stringify({ assignmentId: assignment.id, mediaType })
+      });
+      if (!response.ok) return empty;
+      const data = await response.json();
+      return mediaType === 'both'
+        ? { audioUrl: data.audioUrl || null, imageUrl: data.imageUrl || null }
+        : { audioUrl: needsAudio ? data.downloadUrl || null : null,
+            imageUrl: needsImage ? data.downloadUrl || null : null };
+    } catch (error) {
+      console.warn('[Copeak Classroom] media preparation failed:', error);
+      return empty;
     }
-
-
-    const response =
-      await fetch(
-        '/api/r2-download-url',
-        {
-          method:
-            'POST',
-
-          headers: {
-
-            'Content-Type':
-              'application/json',
-
-            'X-Supabase-Access-Token':
-              session
-                .access_token
-          },
-
-          body:
-            JSON.stringify(
-              {
-                assignmentId:
-                  assignment.id
-              }
-            )
-        }
-      );
-
-
-    if (
-      !response.ok
-    ) {
-
-      console.warn(
-        '[Copeak Classroom] audio URL unavailable:',
-        response.status
-      );
-
-
-      return null;
-    }
-
-
-    const data =
-      await response
-        .json();
-
-
-    return (
-      data.downloadUrl ||
-      null
-    );
-  }
-
-  catch (
-    error
-  ) {
-
-    console.warn(
-      '[Copeak Classroom] audio download URL failed:',
-      error
-    );
-
-
-    return null;
-  }
-}
-
-
-// ==========================================
-// SECURE ASSIGNMENT IMAGE URL
-// ==========================================
-
-async function getAssignmentImageUrl(
-  assignment
-) {
-
-  if (
-    !assignment
-      ?.image_object_key
-  ) {
-
-    return null;
-  }
-
-
-  try {
-
-    const sb =
-      getClient(
-        'student'
-      );
-
-
-    const {
-      data: {
-        session
-      }
-    } =
-      await sb
-        .auth
-        .getSession();
-
-
-    if (
-      !session
-        ?.access_token
-    ) {
-
-      return null;
-    }
-
-
-    const response =
-      await fetch(
-        '/api/r2-download-url',
-        {
-          method:
-            'POST',
-
-          headers: {
-
-            'Content-Type':
-              'application/json',
-
-            'X-Supabase-Access-Token':
-              session
-                .access_token
-          },
-
-          body:
-            JSON.stringify(
-              {
-                assignmentId:
-                  assignment.id,
-
-                mediaType:
-                  'image'
-              }
-            )
-        }
-      );
-
-
-    if (
-      !response.ok
-    ) {
-
-      console.warn(
-        '[Copeak Classroom] image URL unavailable:',
-        response.status
-      );
-
-      return null;
-    }
-
-
-    const data =
-      await response
-        .json();
-
-
-    return (
-      data.downloadUrl ||
-      null
-    );
-  }
-
-  catch (
-    error
-  ) {
-
-    console.warn(
-      '[Copeak Classroom] image download URL failed:',
-      error
-    );
-
-    return null;
-  }
-}
-
-
-// ==========================================
-// Copeak Launch Media Cache v1
-//
-// R2署名URLは5分有効なので
-// 約3分半だけClassroom内で再利用する。
-// ==========================================
-
-const assignmentMediaUrlCache =
-  new Map();
-
-
-const ASSIGNMENT_MEDIA_CACHE_MS =
-  210000;
-
-
-function getAssignmentMediaUrls(
-  assignment
-) {
-
-  if (
-    !assignment
-  ) {
-
-    return Promise.resolve({
-      audioUrl: null,
-      imageUrl: null
-    });
-  }
-
-
-  const key =
-    String(
-      assignment.id
-    );
-
-
-  const cached =
-    assignmentMediaUrlCache.get(
-      key
-    );
-
-
-  if (
-    cached &&
-    Date.now() -
-      cached.createdAt <
-      ASSIGNMENT_MEDIA_CACHE_MS
-  ) {
-
-    return cached.promise;
-  }
-
-
-  // ========================================
-  // 音声・画像を同時取得
-  // ========================================
-
-  const promise =
-    Promise.all([
-
-      assignment.audio_object_key
-
-        ? getAssignmentAudioUrl(
-            assignment
-          )
-
-        : Promise.resolve(
-            null
-          ),
-
-
-      assignment.image_object_key
-
-        ? getAssignmentImageUrl(
-            assignment
-          )
-
-        : Promise.resolve(
-            null
-          )
-
-    ])
-      .then(
-        ([
-          audioUrl,
-          imageUrl
-        ]) => ({
-
-          audioUrl:
-            audioUrl ||
-            null,
-
-          imageUrl:
-            imageUrl ||
-            null
-
-        })
-      )
-      .catch(
-        error => {
-
-          console.warn(
-            '[Copeak Classroom] media preparation failed:',
-            error
-          );
-
-
-          return {
-            audioUrl: null,
-            imageUrl: null
-          };
-        }
-      );
-
-
-  assignmentMediaUrlCache.set(
-    key,
-    {
-      createdAt:
-        Date.now(),
-
-      promise
-    }
-  );
-
-  // Only successful media resolutions are cacheable: an absent MP3 URL
-  // must be re-requested after a transient authentication/network error.
+  })();
+  assignmentMediaUrlCache.set(key, { createdAt: now, fingerprint, promise });
   void promise.then(media => {
-    if (assignment.audio_object_key && !media.audioUrl) {
-      assignmentMediaUrlCache.delete(key);
+    if ((needsAudio && !media.audioUrl) || (needsImage && !media.imageUrl)) {
+      if (assignmentMediaUrlCache.get(key)?.promise === promise) assignmentMediaUrlCache.delete(key);
     }
   });
-
-
   return promise;
 }
-
-
-// ==========================================
-// Dashboard表示中に先読み
-//
-// いま開始できる課題のうち
-// 上位2件だけ先に準備する。
-// ==========================================
 
 // ==========================================
 // 白画面対策
@@ -4675,9 +4360,7 @@ if (
   // ========================================
   // AUDIO + IMAGE
   //
-  // 直列ではなく同時取得。
-  // Dashboardで先読み済みなら
-  // Cacheから即取得。
+  // 画像・音声を1回の認可付き通信で取得。
   // ========================================
 
   let audioUrl, imageUrl;
