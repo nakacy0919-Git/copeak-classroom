@@ -45,7 +45,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const allowedHost='sxcbudhcxiblpdzpgfep.supabase.co';
   const PICSPEAK_HOME=(dev&&localStorage.getItem('copeak_picspeak_beta_base_url'))||'https://www.pic-speak-story.com/';
   const LABELS={snapshot:'SNAPSHOT',mosaic:'MOSAIC',detective:'DETECTIVE',oralquest:'ORAL QUEST',story:'STORY',picflash:'PIC FLASH'};
-  let fetching=false,lastRefresh=0,refreshPending=false;
+  let fetching=false,lastRefresh=0,refreshPending=false,failures=0,retryAfter=0;
+  let launching=false;
   const deltaCache=createStudentDeltaCache();
   let userId=null,authEpoch=0,authListening=false,legacyMode=false,hasRendered=false,nextExpiry=Infinity;
   function resetUser(id){
@@ -74,6 +75,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   async function refresh(force=false){
     if(fetching){if(force)refreshPending=true;return;}
+    if(navigator.onLine===false||Date.now()<retryAfter)return;
     if(!force&&Date.now()-lastRefresh<5000)return;
     fetching=true;lastRefresh=Date.now();
     try{
@@ -117,6 +119,7 @@ document.addEventListener('DOMContentLoaded', () => {
       ]);
       }
       if(epoch!==authEpoch)return;
+      failures=0;retryAfter=0;
       if(!changed&&hasRendered&&Date.now()<=nextExpiry){
         $('pslStudentStatus').textContent=assignments.length+'件のPicSpeak課題を表示しています。';
         return;
@@ -164,17 +167,20 @@ document.addEventListener('DOMContentLoaded', () => {
       if(!(assignments||[]).length)host.textContent='現在、公開中のPicSpeak課題はありません。';
       hasRendered=true;
     }catch(err){
+      failures=Math.min(failures+1,5);
+      retryAfter=Date.now()+Math.min(300000,10000*2**(failures-1))+Math.floor(Math.random()*5000);
       if(['42501','PGRST301','PGRST303'].includes(err.code)||err.status===401){resetUser(null);}
       $('pslStudentStatus').textContent='PicSpeak課題の読込に失敗しました: '+(err.message||String(err));
     }
     finally{fetching=false;if(refreshPending){refreshPending=false;void refresh(true);}}
   }
   async function launch(a,button){
+    if(launching)return;
     // Open a tab synchronously to avoid Safari/iPad popup blocking after awaiting RPC.
     const tab=window.open('about:blank','_blank');
     if(!tab){$('pslStudentStatus').textContent='ブラウザのポップアップ許可が必要です。';return;}
     tab.document.title='PicSpeak 準備中';tab.document.body.textContent='PicSpeak課題を準備しています…';
-    button.disabled=true;
+    button.disabled=true;launching=true;
     try{
       const {data,error}=await sb().rpc('picspeak_begin_attempt',{p_assignment_id:a.id});
       if(error)throw error;if(!data?.token)throw Error('起動認証を取得できません。');
@@ -189,9 +195,10 @@ document.addEventListener('DOMContentLoaded', () => {
       window.setTimeout(()=>outstanding.delete(tab),7200000);
       tab.location.href=url.href;
     }catch(err){outstanding.delete(tab);if(tab&&!tab.closed)tab.close();$('pslStudentStatus').textContent='起動できません: '+(err.message||String(err));}
-    finally{button.disabled=false;}
+    finally{button.disabled=false;launching=false;}
   }
   $('pslStudentRefresh').addEventListener('click',()=>void refresh(true));
+  window.addEventListener('online',()=>window.setTimeout(()=>{if(!document.hidden)void refresh();},1000+Math.floor(Math.random()*4000)));
   window.addEventListener('focus',()=>{if(!document.hidden)void refresh();});
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)void refresh();});
   // Spread fallback polling across classrooms. A confirmed result still refreshes immediately.
