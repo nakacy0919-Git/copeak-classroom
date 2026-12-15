@@ -61,3 +61,32 @@ test('cache rules never target authenticated APIs and only bundle paths are immu
     if(cache.value.includes('immutable')) assert.ok(rule.source.startsWith('/assets/classroom-bundles/'));
   }
 });
+
+const modules=require('../scripts/build-classroom-modules.cjs');
+test('student module entry rewrite preserves all script positions and classic scripts',()=>{
+  const original=fs.readFileSync(path.join(root,'student.html'),'utf8');
+  const mapping=Object.fromEntries(modules.entries.map((e,i)=>[e,'assets/classroom-bundles/student-entry-test-'+i+'.js']));
+  const updated=modules.rewriteEntries(original,mapping);
+  for(const [entry,bundle] of Object.entries(mapping)) {
+    assert.ok(updated.includes('src="'+bundle+'"'));
+    assert.ok(!updated.includes('src="'+entry));
+  }
+  const restore=updated.replace(/src="assets\/classroom-bundles\/student-entry-test-(\d+)\.js"/g,(_,i)=>{
+    const src=modules.entries[Number(i)];
+    return original.match(new RegExp('src="'+src.replace('.','\\.')+'(?:\\?[^"]*)?"'))[0];
+  });
+  assert.equal(restore,original);
+});
+test('module graph rejects multiple copies of auth and non-HTTPS external modules',()=>{
+  const outputs=Object.fromEntries(modules.entries.map((entry,i)=>['assets/classroom-bundles/student-entry-test-'+i+'.js',{entryPoint:entry,inputs:{[entry]:{}},imports:[]}]));
+  const chunk='assets/classroom-bundles/student-chunk-TEST.js';
+  outputs[chunk]={inputs:{'js/supabase.js':{}},imports:[{external:true,path:'https://cdn.example/sdk.js'}]};
+  const inputs=Object.fromEntries([...modules.entries,'js/supabase.js','js/dependency.js'].map(x=>[x,{}]));
+  assert.equal(modules.verifyGraph({inputs,outputs}).outputs,4);
+  const first=Object.keys(outputs)[0];
+  outputs[first].inputs['js/supabase.js']={};
+  assert.throws(()=>modules.verifyGraph({inputs,outputs}),/exactly one/);
+  delete outputs[first].inputs['js/supabase.js'];
+  outputs[chunk].imports.push({external:true,path:'./missing.js'});
+  assert.throws(()=>modules.verifyGraph({inputs,outputs}),/Unexpected external/);
+});
