@@ -2755,9 +2755,8 @@ function render() {
   }
 
 
-  // 次に開く可能性が高い教材を
-  // Dashboard表示中に裏で準備
-  warmAssignmentMediaCache();
+  // Media is fetched by openCopeak on demand. Avoid speculative signed-URL
+  // requests during dashboard rendering, including countdown updates.
 }
 
 
@@ -5983,10 +5982,22 @@ applyStaticLanguage();
   // 画面の残り時間だけを1秒ごとに更新します。
   // ========================================
 
-  setInterval(
-    render,
-    1000
-  );
+  let lastClockSignature = '';
+  const tick = () => {
+    if (document.hidden) return;
+    const signature = assignments.map(a => {
+      const d = deadlineInfo(a);
+      return [a.id, d.state, d.className, d.countdown, d.percent].join(':');
+    }).join('|');
+    if (signature !== lastClockSignature) {
+      lastClockSignature = signature;
+      render();
+    }
+  };
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) { lastClockSignature = ''; tick(); }
+  });
+  setInterval(tick, 1000);
 })()
 
 .catch(
