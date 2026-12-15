@@ -1,4 +1,5 @@
 import { getClient, demoRole } from './supabase.js';
+import { createStudentDeltaCache } from './picspeak-student-delta.mjs?v=20261215-v1';
 import {bestAttempt,passByHistory,metric,headline,breakdown,condition} from './picspeak-assessment.js';
 
 // Completely separate UI + tables from Copeak reading assignments/results.
@@ -45,6 +46,13 @@ document.addEventListener('DOMContentLoaded', () => {
   const PICSPEAK_HOME=(dev&&localStorage.getItem('copeak_picspeak_beta_base_url'))||'https://www.pic-speak-story.com/';
   const LABELS={snapshot:'SNAPSHOT',mosaic:'MOSAIC',detective:'DETECTIVE',oralquest:'ORAL QUEST',story:'STORY',picflash:'PIC FLASH'};
   let fetching=false,lastRefresh=0,refreshPending=false;
+  const deltaCache=createStudentDeltaCache();
+  let userId=null,authEpoch=0,authListening=false,legacyMode=false,hasRendered=false,nextExpiry=Infinity;
+  function resetUser(id){
+    if(userId===id)return;
+    userId=id;authEpoch++;deltaCache.clear();legacyMode=false;hasRendered=false;nextExpiry=Infinity;
+    $('pslStudentList').replaceChildren();
+  }
   const outstanding=new Map();
   window.addEventListener('message',event=>{
     if(event.data?.type==='copeak-picspeak-saved'&&event.origin===outstanding.get(event.source)?.origin&&event.data.assignment_id===outstanding.get(event.source)?.assignmentId&&outstanding.get(event.source)?.acknowledged){void refresh(true);return;}
@@ -70,11 +78,53 @@ document.addEventListener('DOMContentLoaded', () => {
     fetching=true;lastRefresh=Date.now();
     try{
       const client=sb();if(!client){$('pslStudentStatus').textContent='デモではPicSpeak課題は表示されません。';return;}
-      const {data:auth}=await client.auth.getUser();if(!auth?.user){$('pslStudentStatus').textContent='ログインすると課題が表示されます。';return;}
-      const [assignments,attempts]=await Promise.all([
+      if(!authListening){
+        authListening=true;
+        client.auth.onAuthStateChange((_event,session)=>{
+          const id=session?.user?.id||null;
+          if(id!==userId){
+            resetUser(id);
+            if(!id)$('pslStudentStatus').textContent='ログインすると課題が表示されます。';
+            else window.setTimeout(()=>void refresh(true),0);
+          }
+        });
+      }
+      const {data:sessionData,error:sessionError}=await client.auth.getSession();
+      if(sessionError)throw sessionError;
+      const id=sessionData?.session?.user?.id||null;
+      resetUser(id);
+      if(!id){$('pslStudentStatus').textContent='ログインすると課題が表示されます。';return;}
+      const epoch=authEpoch;
+      let assignments,attempts,changed=true;
+      if(!legacyMode && deltaCache.size()<=4000){
+        const {data,error}=await client.rpc('picspeak_student_delta_v1',{p_known:deltaCache.manifest(),p_pilot:pilot});
+        if(epoch!==authEpoch)return;
+        if(error){
+          if(error.code==='PGRST202'||error.code==='42883')legacyMode=true;
+          else throw error;
+        }else{
+          ({assignments,attempts,changed}=deltaCache.apply(data));
+        }
+      }else legacyMode=true;
+      if(legacyMode){
+        // Older preview databases and unusually long histories retain the complete paginated loader.
+        const {data:auth,error:authError}=await client.auth.getUser();
+        if(authError)throw authError;
+        if(epoch!==authEpoch||auth?.user?.id!==id)return;
+      [assignments,attempts]=await Promise.all([
         readPages(()=>{const q=client.from('picspeak_assignments').select('id,title,mode,theme_id,level,time_limit,due_at,pass_percent,pass_seconds,pass_correct,pass_reading_percent,pass_picture_percent,pass_qa_rating').eq('is_published',true);return (pilot?q:q.eq('mode','snapshot')).order('due_at',{ascending:true}).order('id');}),
-        readPages(()=>client.from('picspeak_attempts').select('assignment_id,score_raw,score_percent,completion_percent,word_count,wpm,duration_seconds,metrics,recorded_at').eq('student_id',auth.user.id).order('recorded_at',{ascending:false}).order('id'))
+        readPages(()=>client.from('picspeak_attempts').select('assignment_id,score_raw,score_percent,completion_percent,word_count,wpm,duration_seconds,metrics,recorded_at').eq('student_id',id).order('recorded_at',{ascending:false}).order('id'))
       ]);
+      }
+      if(epoch!==authEpoch)return;
+      if(!changed&&hasRendered&&Date.now()<=nextExpiry){
+        $('pslStudentStatus').textContent=assignments.length+'件のPicSpeak課題を表示しています。';
+        return;
+      }
+      nextExpiry=assignments.reduce((min,a)=>{
+        const due=Date.parse(a.due_at);
+        return Number.isFinite(due)&&due>=Date.now()?Math.min(min,due):min;
+      },Infinity);
       const byA=new Map();for(const record of attempts||[]){const rows=byA.get(record.assignment_id)||[];rows.push(record);byA.set(record.assignment_id,rows);}
       const host=$('pslStudentList');host.replaceChildren();
       for(const a of assignments||[]){
@@ -112,7 +162,11 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       $('pslStudentStatus').textContent=(assignments||[]).length+'件のPicSpeak課題を表示しています。';
       if(!(assignments||[]).length)host.textContent='現在、公開中のPicSpeak課題はありません。';
-    }catch(err){$('pslStudentStatus').textContent='PicSpeak課題の読込に失敗しました: '+(err.message||String(err));}
+      hasRendered=true;
+    }catch(err){
+      if(['42501','PGRST301','PGRST303'].includes(err.code)||err.status===401){resetUser(null);}
+      $('pslStudentStatus').textContent='PicSpeak課題の読込に失敗しました: '+(err.message||String(err));
+    }
     finally{fetching=false;if(refreshPending){refreshPending=false;void refresh(true);}}
   }
   async function launch(a,button){
