@@ -1,6 +1,7 @@
 import * as classroomAuth from './supabase.js';
 const {getClient,demoRole}=classroomAuth;
 const getVerifiedUser=classroomAuth.getVerifiedUser||(client=>client.auth.getUser());
+import {readStudentVocabulary,createVocabularyRefreshGate} from './vocadash-student-refresh.mjs';
 import {createVocaDashWizard,prepareCompletionSound} from './vocadash-wizard.js?v=20261210';
 import {validateDeliveryStep} from './vocadash-wizard-state.mjs?v=20261210';
 import {rosterRows,targetMembers,averageAccuracy,accuracyLabel} from './vocadash-grade-metrics.mjs?v=20261210-dashboard';
@@ -32,6 +33,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  if(demoRole()){status.textContent='ログイン後に利用できます。';toggle.disabled=true;return;}
  const sb=getClient(role);if(!sb){status.textContent='接続設定がありません。';return;}
  let user=null,popup=null,launch=null,selection=null,loading=false,teacherClass='',classSelect=null,pickerHost=null,pickerTimer=null,wizard=null;
+ let studentGate=null,observedStudentId=undefined;
  const error=e=>{const message='VocaDash: '+(e?.message||e);status.textContent=message;if(wizard?.isOpen())wizard.message(message,true);};
  const button=(text,fn)=>{const b=$('button',text,{type:'button',class:'btn btn-light'});b.addEventListener('click',fn);return b;};
  async function getUser(shared=false){const {data,error}=await (shared?getVerifiedUser(sb):sb.auth.getUser());if(error||!data.user)throw Error('ログインしてください。');user=data.user;return user;}
@@ -57,12 +59,19 @@ document.addEventListener('DOMContentLoaded',()=>{
    const allowed=new Set(l.assignment.word_ids),entries=Object.entries(d.marks);if(entries.length>allowed.size||entries.some(([k,v])=>!allowed.has(k)||!MARKS.includes(v)))throw Error('不正な進捗です。');
    const current=await getUser();if(current.id!==l.userId)throw Error('ログインが変更されました。');
    const a=d.accuracy;let result;if(a){if(typeof a.session!=='string'||!/^[0-9a-f-]{36}$/i.test(a.session)||!Number.isInteger(a.count)||!Number.isInteger(a.sum)||a.count<0||a.count>100000||a.sum<0||a.sum>a.count*100)throw Error('不正な音読結果です。');result=await sb.rpc('vocadash_save_progress_accuracy',{p_assignment_id:l.assignment.id,p_marks:d.marks,p_session:a.session,p_attempts:a.count,p_sum:a.sum});}else result=await sb.rpc('vocadash_save_progress',{p_assignment_id:l.assignment.id,p_marks:d.marks});if(result.error)throw Error(result.error.message);
-   l.marks=result.data.marks;l.roundCompletedAt=result.data.round_completed_at;l.reviewAt=result.data.review_at||{};e.source.postMessage({...ack,ok:true,marks:l.marks,round_completed_at:l.roundCompletedAt,review_at:l.reviewAt},VOCADASH);status.textContent='VocaDashの進捗を保存しました。';renderStudentRow(l.assignment,counts(l.assignment,l.marks,result.data.completed_rounds,l.roundCompletedAt));
+   l.marks=result.data.marks;l.roundCompletedAt=result.data.round_completed_at;l.reviewAt=result.data.review_at||{};e.source.postMessage({...ack,ok:true,marks:l.marks,round_completed_at:l.roundCompletedAt,review_at:l.reviewAt},VOCADASH);if(launch===l&&user?.id===l.userId&&(observedStudentId===undefined||observedStudentId===l.userId)){studentGate?.invalidate();status.textContent='VocaDashの進捗を保存しました。';renderStudentRow(l.assignment,counts(l.assignment,l.marks,result.data.completed_rounds,l.roundCompletedAt));}
   }catch(err){e.source.postMessage({...ack,ok:false,message:err.message},VOCADASH);error(err);}finally{l.saving=false;}
  });
  function renderStudentRow(a,c){const node=Array.from(content.querySelectorAll('[data-vd-id]')).find(n=>n.dataset.vdId===a.id);if(!node)return;const done=c.total>0&&c.complete===c.total,expired=Date.now()>Date.parse(a.due_at);node.dataset.status=done?'done':expired?'late':'todo';node.dataset.progress=String(pct(c));node.dataset.meaning=String(c.meaning);node.dataset.complete=String(c.complete);node.dataset.total=String(c.total);node.dataset.rounds=String(c.rounds);node.dataset.passPercent=String(a.reading_pass_percent||100);node.dataset.quizMode=a.quiz_mode||'classic';node.querySelector('[data-vd-progress]').textContent='語彙 '+c.meaning+'/'+c.total+' · 音読 '+c.complete+'/'+c.total+' · '+pct(c)+'%';node.querySelector('progress').value=c.complete;const start=node.querySelector('.vd-challenge');start.textContent=done?'成果を見る':expired?'締切済み':'VocaDashで学習する →';start.disabled=expired&&!done;}
- async function student(){
-  const u=await getUser(true);const assignments=fail(await sb.from('vocadash_assignments').select(SUMMARY).order('due_at',{ascending:false}).limit(200));const rows=assignments.length?fail(await sb.from('vocadash_progress').select('assignment_id,challenge_meaning_count,challenge_complete_count,completed_rounds,round_completed_at').eq('student_id',u.id).in('assignment_id',assignments.map(a=>a.id))):[];
+ async function student(isCurrent){
+  const {data,error:authError}=await getVerifiedUser(sb);
+  if(!isCurrent())return;
+  const u=data?.user;
+  if(authError||!u)throw Error('ログインしてください。');
+  if(observedStudentId!==undefined&&observedStudentId!==u.id)return;
+  const {assignments,rows}=await readStudentVocabulary(sb,u.id,SUMMARY);
+  if(!isCurrent()||(observedStudentId!==undefined&&observedStudentId!==u.id))return;
+  user=u;
   const map=new Map(rows.map(r=>[r.assignment_id,r]));content.replaceChildren();if(!assignments.length)content.append($('p','現在の語彙課題はありません。'));
   for(const a of assignments){const c=summaryCounts(a,map.get(a.id));const article=$('article',undefined,{'data-vd-id':a.id,class:'vd-student-card','data-due-ms':String(Date.parse(a.due_at)),'data-word-count':String(a.word_count)});article.style.cssText='padding:12px;border:1px solid #d5e5d9;border-radius:12px;margin:8px 0';const p=$('p','',{'data-vd-progress':''}),progress=$('progress',undefined,{max:c.total,value:c.complete});progress.style.width='100%';const start=button('VocaDashで学習する →',()=>open('study',a));start.classList.add('vd-challenge');article.append($('h3',a.title),$('small','締切 '+fmt(a.due_at)),p,progress,start);content.append(article);renderStudentRow(a,c);}
   status.textContent='';
@@ -137,6 +146,29 @@ document.addEventListener('DOMContentLoaded',()=>{
   }
   classSelect.addEventListener('change',()=>{void renderRecipients();});await dashboard();status.textContent='';
  }
- async function refresh(){if(loading)return;loading=true;toggle.disabled=true;try{await (role==='teacher'?teacher():student());}catch(e){error(e)}finally{loading=false;toggle.disabled=false;}}
- toggle.addEventListener('click',refresh);if(role==='student'){let last=0;const reload=()=>{if(Date.now()-last<5000)return;last=Date.now();void refresh();};window.addEventListener('focus',reload);document.addEventListener('visibilitychange',()=>{if(!document.hidden)reload();});window.addEventListener('pageshow',reload);reload();}else{let opened=false;section.addEventListener('vd:open',()=>{if(!opened){opened=true;void refresh();}});if(!section.classList.contains('psw-hidden')){opened=true;void refresh();}}
+ async function refresh(){if(role==='student')return studentGate.request(true);if(loading)return;loading=true;toggle.disabled=true;try{await teacher();}catch(e){error(e)}finally{loading=false;toggle.disabled=false;}}
+ toggle.addEventListener('click',refresh);
+ if(role==='student'){
+  studentGate=createVocabularyRefreshGate({visible:()=>!document.hidden,run:async isCurrent=>{
+   toggle.disabled=true;
+   try{await student(isCurrent);}catch(e){if(isCurrent())error(e);}finally{toggle.disabled=false;}
+  }});
+  sb.auth.onAuthStateChange((event,session)=>{
+   const next=session?.user?.id||null,previous=observedStudentId;
+   observedStudentId=next;
+   // Initial observation is not an account switch. On real switches, clear old cards
+   // synchronously and invalidate any outstanding read; never retain another student's data.
+   if(event==='INITIAL_SESSION'&&previous===undefined&&(!user||user.id===next))return;
+   if(next!==previous||event==='SIGNED_OUT'){
+    studentGate.invalidate();content.replaceChildren();user=null;
+    status.textContent=next?'課題を確認しています…':'ログインしてください。';
+    if(next)window.setTimeout(()=>{if(observedStudentId===next)void studentGate.request(true);},0);
+   }
+  });
+  const reload=()=>{if(!document.hidden)void studentGate.request();};
+  window.addEventListener('focus',reload);
+  document.addEventListener('visibilitychange',reload);
+  window.addEventListener('pageshow',reload);
+  reload();
+ }else{let opened=false;section.addEventListener('vd:open',()=>{if(!opened){opened=true;void refresh();}});if(!section.classList.contains('psw-hidden')){opened=true;void refresh();}}
 });
