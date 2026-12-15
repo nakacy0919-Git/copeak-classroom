@@ -44,7 +44,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const allowedHost='sxcbudhcxiblpdzpgfep.supabase.co';
   const PICSPEAK_HOME=(dev&&localStorage.getItem('copeak_picspeak_beta_base_url'))||'https://www.pic-speak-story.com/';
   const LABELS={snapshot:'SNAPSHOT',mosaic:'MOSAIC',detective:'DETECTIVE',oralquest:'ORAL QUEST',story:'STORY',picflash:'PIC FLASH'};
-  let fetching=false,lastRefresh=0;
+  let fetching=false,lastRefresh=0,refreshPending=false;
   const outstanding=new Map();
   window.addEventListener('message',event=>{
     if(event.data?.type==='copeak-picspeak-saved'&&event.origin===outstanding.get(event.source)?.origin&&event.data.assignment_id===outstanding.get(event.source)?.assignmentId&&outstanding.get(event.source)?.acknowledged){void refresh(true);return;}
@@ -65,7 +65,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const rows=[];for(let offset=0;;offset+=500){const {data,error}=await makeQuery().range(offset,offset+499);if(error)throw error;rows.push(...(data||[]));if((data||[]).length<500)return rows;}
   }
   async function refresh(force=false){
-    if(fetching||(!force&&Date.now()-lastRefresh<5000))return;
+    if(fetching){if(force)refreshPending=true;return;}
+    if(!force&&Date.now()-lastRefresh<5000)return;
     fetching=true;lastRefresh=Date.now();
     try{
       const client=sb();if(!client){$('pslStudentStatus').textContent='デモではPicSpeak課題は表示されません。';return;}
@@ -112,7 +113,7 @@ document.addEventListener('DOMContentLoaded', () => {
       $('pslStudentStatus').textContent=(assignments||[]).length+'件のPicSpeak課題を表示しています。';
       if(!(assignments||[]).length)host.textContent='現在、公開中のPicSpeak課題はありません。';
     }catch(err){$('pslStudentStatus').textContent='PicSpeak課題の読込に失敗しました: '+(err.message||String(err));}
-    finally{fetching=false;}
+    finally{fetching=false;if(refreshPending){refreshPending=false;void refresh(true);}}
   }
   async function launch(a,button){
     // Open a tab synchronously to avoid Safari/iPad popup blocking after awaiting RPC.
@@ -137,9 +138,14 @@ document.addEventListener('DOMContentLoaded', () => {
     finally{button.disabled=false;}
   }
   $('pslStudentRefresh').addEventListener('click',()=>void refresh(true));
-  window.addEventListener('focus',()=>void refresh(true));
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden)void refresh(true);});
-  window.setInterval(()=>{if(!document.hidden)void refresh();},15000);
+  window.addEventListener('focus',()=>{if(!document.hidden)void refresh();});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)void refresh();});
+  // Spread fallback polling across classrooms. A confirmed result still refreshes immediately.
+  const scheduleRefresh=()=>window.setTimeout(()=>{
+    if(!document.hidden)void refresh();
+    scheduleRefresh();
+  },60000+Math.floor(Math.random()*30000));
+  scheduleRefresh();
   window.addEventListener('pageshow',()=>void refresh());
   void refresh(true);
 });
