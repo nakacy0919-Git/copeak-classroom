@@ -99,8 +99,10 @@
     }
   }
 
+  let catalogLoading = false;
   async function loadCatalog() {
-    if (byId.size) return;
+    if (byId.size || catalogLoading) return;
+    catalogLoading = true;
 
     list.replaceChildren(new Option('Loading...', ''));
     list.disabled = true;
@@ -108,7 +110,7 @@
     try {
       const response = await fetch(
         'assets/picspeak/lesson-catalog.json',
-        {cache: 'no-store'}
+        {cache: 'default'}
       );
 
       if (!response.ok) throw Error('HTTP ' + response.status);
@@ -157,6 +159,8 @@
 
       title.textContent = 'Cannot load lesson catalog';
       status.textContent = error.message;
+    } finally {
+      catalogLoading = false;
     }
   }
 
