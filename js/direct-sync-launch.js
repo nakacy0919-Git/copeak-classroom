@@ -2,6 +2,8 @@
 // No access/refresh token or submission credential is put in a URL.
 export function createSyncLaunchManager({ client, studentId, copeakOrigin, onSynced }) {
   const launches = new Map();
+  // Duplicate result notifications must not repeatedly query the gradebook.
+  const synced = new Map();
   const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
   async function register(popup, assignmentId, nonce) {
     for (const [key, item] of launches) if (item.popup.closed) launches.delete(key);
@@ -29,7 +31,12 @@ export function createSyncLaunchManager({ client, studentId, copeakOrigin, onSyn
       return true;
     }
     if (message.type === 'copeak-classroom-direct-synced' && uuid.test(message.resultId || '')) {
-      await onSynced(message);
+      const key = message.assignmentId + ':' + message.resultId;
+      if (synced.has(key)) { await synced.get(key); return true; }
+      const job = Promise.resolve().then(() => onSynced(message));
+      synced.set(key, job);
+      try { await job; } catch (error) { if (synced.get(key) === job) synced.delete(key); throw error; }
+      while (synced.size > 256) synced.delete(synced.keys().next().value);
       return true;
     }
     return false;
