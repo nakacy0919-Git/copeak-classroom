@@ -1,5 +1,5 @@
 import { getClient, demoRole } from './supabase.js';
-import { createStudentDeltaCache } from './picspeak-student-delta.mjs?v=20261215-v1';
+import { createStudentDeltaCache } from './picspeak-student-delta.mjs?v=20261215-v2';
 import {bestAttempt,passByHistory,metric,headline,breakdown,condition} from './picspeak-assessment.js';
 
 // Completely separate UI + tables from Copeak reading assignments/results.
