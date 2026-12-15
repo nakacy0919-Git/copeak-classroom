@@ -20,13 +20,13 @@ test('handoff never copies authentication secrets, nonces, preview origins, or r
 test('guide is available on every Classroom entry page and leaves intentional embedded VocaDash bridge alone',()=>{
  for(const page of ['index.html','student.html','teacher.html','vocadash-connect.html']){
   const html=readFileSync(new URL('../'+page,import.meta.url),'utf8');
-  assert.match(html,/src="js\/browser-compat-guide\.js\?v=20261215-classroom-v2"/);
+  assert.match(html,/src="js\/browser-compat-guide\.js\?v=20261215-compact3"/);
   assert.match(html,/data-browser-guide/);
  }
  const code=readFileSync(new URL('../js/browser-compat-guide.js',import.meta.url),'utf8');
  assert.match(code,/w\.parent!==w&&target\.bridge/);
  assert.match(code,/const url=target\.url/);
- assert.match(code,/Classroomの課題カードから開始/);
+ assert.match(code,/Classroomにログインし、課題を開き直してください/);
  assert.doesNotMatch(code,/fetch\(|sendBeacon\(/);
 });
 
