@@ -51,7 +51,25 @@
       ]
     },
     {
-      "source": "/assets/(.*)",
+      "source": "/assets/classroom-bundles/:file(student-extras\\.[0-9a-f]{20}\\.css)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/student-input.css",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=300, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/writing-gallery.css",
       "headers": [
         {
           "key": "Cache-Control",
@@ -62,5 +80,6 @@
   ],
   "git": {
     "deploymentEnabled": false
-  }
+  },
+  "buildCommand": "node scripts/build-classroom-assets.cjs"
 }
