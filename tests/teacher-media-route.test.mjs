@@ -8,6 +8,7 @@ const previousFetch = global.fetch;
 const envNames = ['SUPABASE_URL', 'SUPABASE_PUBLISHABLE_KEY', 'R2_ENDPOINT',
   'R2_ACCESS_KEY_ID', 'R2_SECRET_ACCESS_KEY', 'R2_BUCKET_NAME'];
 const previousEnv = Object.fromEntries(envNames.map(key => [key, process.env[key]]));
+const lessonId = 'a12be454-630b-4000-8000-000000000001';
 const teacherId = '0f11e4d7-a6bc-4721-9c86-cb18bb4018ae';
 const home = '8d13adef-7dde-45c8-93e7-99ab77ae46ac';
 const shared = '68245a5b-5e4c-4e19-9373-f87ec5bf25a6';
@@ -32,7 +33,7 @@ function installMocks({ ownedClass=home, sharedLink=false, approved=true,
     }
     if (u.pathname === '/rest/v1/assignments') {
       return json(assignmentVisible ? [{
-        id:'lesson-one',class_id:home,is_published:published,
+        id:lessonId,class_id:home,is_published:published,
         audio_object_key:'model/lesson-one.mp3',audio_file_name:'model.mp3',
         audio_expires_at:expires
       }] : []);
@@ -49,7 +50,7 @@ async function request(mediaType='audio') {
   const res = {statusCode:0,payload:null,status(n){this.statusCode=n;return this},
     json(x){this.payload=x;return this},setHeader(){return this}};
   await handler({method:'POST',headers:{'x-supabase-access-token':'teacher-jwt'},
-    body:{assignmentId:'lesson-one', mediaType}},res);
+    body:{assignmentId:lessonId, mediaType}},res);
   return res;
 }
 
