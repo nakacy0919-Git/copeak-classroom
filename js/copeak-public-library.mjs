@@ -1,3 +1,13 @@
+const answerKeys={
+  "school-exam-1": "科学部。予算内で上履きも不要。",
+  "school-exam-2": "植樹が最初。撮影はその九日後。",
+  "school-exam-3": "標識の代わりに各木に青いリボンを結んだこと。",
+  "school-exam-4": "遅れて来た父に気づき、会いに行くため。",
+  "school-exam-5": "十一時の回。十一時五十五分着で五分の余裕。",
+  "school-exam-6": "二百人から二百四十人に増加。バスがなかった場合と比較できる情報が必要。",
+  "school-exam-7": "目的や段階に合う精度を選ぶ。初期には根本的な変更も提案しやすい。",
+  "school-exam-8": "鉄道利用者とそれ以外で導入前後の変化を比較。鉄道利用者だけ大幅改善なら予鈴単独説は弱まる。"
+};
 const levelOrder=['A1','A2','B1','B2','C1','C2'];
 export function normalizeCatalog(raw){
   const folders=new Map((raw.folders||[]).map(f=>[f.id,String(f.name||f.id)]));
@@ -9,7 +19,7 @@ export function normalizeCatalog(raw){
 export function queryCatalog(items,{search='',category='',level='',lang='',sort='title',direction=1}={}){
   const q=search.trim().toLowerCase();
   const rank=i=>{const n=levelOrder.indexOf(i.cefr.split('-')[0]);return n<0?99:n;};
-  return items.filter(i=>(!category||i.category===category)&&(!level||i.cefr.split('-').includes(level)||i.cefr===level)&&(!lang||i.lang===lang)&&(!q||[i.title,i.category,i.level,i.school,...i.tags].join(' ').toLowerCase().includes(q))).sort((a,b)=>{
+  return items.filter(i=>(!category||i.category===category)&&(!level||i.cefr.split('-').includes(level)||i.cefr===level)&&(!lang||i.lang===lang)&&(!q||q.split(/\s+/).every(word=>[i.title,i.category,i.level,i.school,i.cefr,...i.tags].join(' ').toLowerCase().includes(word)))).sort((a,b)=>{
     if(sort==='level'&&(rank(a)===99||rank(b)===99))return rank(a)-rank(b)||a.title.localeCompare(b.title);
     const delta=sort==='words'?a.words-b.words:sort==='level'?rank(a)-rank(b)||a.cefr.localeCompare(b.cefr):String(a[sort]||a.title).localeCompare(String(b[sort]||b.title));
     return direction*delta||a.title.localeCompare(b.title);
@@ -21,7 +31,7 @@ export function openPublicLibrary(onSelect){
   const button=(label,action,cls='cpl-button')=>{const b=el('button',cls,label);b.type='button';b.onclick=action;return b;};
   const shell=el('div','cpl-shell'),head=el('header','cpl-head'),title=el('h2','','Copeak Library');title.id='cpl-title';
   const intro=el('div');intro.append(title,el('p','','Copeak本体の公開教材から音読課題を選択'));head.append(intro,button('閉じる ×',()=>dialog.close()));
-  const filters=el('div','cpl-filters'), search=el('input');search.placeholder='タイトル・カテゴリ・キーワード';search.type='search';search.setAttribute('aria-label','教材検索');
+  const filters=el('div','cpl-filters'), search=el('input');search.placeholder='学年・文法・教材名';search.type='search';search.setAttribute('aria-label','教材検索');
   const select=(label)=>{const s=el('select');s.setAttribute('aria-label',label);return s;};
   const category=select('カテゴリー'),level=select('CEFRレベル'),lang=select('言語');
   const sort=select('並び順');for(const [v,t] of [['title:1','タイトル A–Z'],['title:-1','タイトル Z–A'],['category:1','カテゴリー順'],['level:1','レベル 易→難'],['level:-1','レベル 難→易'],['words:1','単語数 少→多'],['words:-1','単語数 多→少']])sort.add(new Option(t,v));
@@ -32,8 +42,12 @@ export function openPublicLibrary(onSelect){
   shell.append(head,filters,count,body,footer);dialog.append(shell);document.body.append(dialog);
   let items=[],chosen=null;
   function options(s,values,label){s.replaceChildren(new Option(label,''),...values.map(v=>new Option(v,v)));}
-  function drawPreview(){preview.replaceChildren();if(!chosen){preview.append(el('p','','教材を選ぶと本文をプレビューできます。'));return;}preview.append(el('small','',chosen.category+' · '+chosen.cefr+' · '+chosen.words+' words'),el('h3','',chosen.title),el('p','cpl-passage',chosen.text));if(chosen.translation){const tr=el('details');tr.append(el('summary','','日本語訳'),el('p','cpl-passage',chosen.translation));preview.append(tr);}}
-  function draw(){const [key,dir]=sort.value.split(':');const found=queryCatalog(items,{search:search.value,category:category.value,level:level.value,lang:lang.value,sort:key,direction:Number(dir)});if(chosen&&!found.some(x=>x.id===chosen.id))chosen=null;count.textContent=found.length+' / '+items.length+' 教材';const scroll=list.scrollTop;list.replaceChildren();const header=el('div','cpl-row cpl-columns');for(const [key,label] of [['title','教材タイトル'],['category','カテゴリー'],['level','レベル'],['words','単語数']])header.append(button(label,()=>{const value=sort.value===key+':1'&&[...sort.options].some(o=>o.value===key+':-1')?key+':-1':key+':1';sort.value=value;draw();},'cpl-sort'));list.append(header);for(const i of found){const row=button('',()=>{chosen=i;draw();},'cpl-row cpl-item');row.setAttribute('aria-pressed',String(chosen?.id===i.id));row.append(el('strong','',i.title),el('span','',i.category),el('span','',i.cefr+(i.level&&i.level!==i.cefr?' · '+i.level:'')),el('span','',i.words+' words'));list.append(row);}if(!found.length)list.append(el('p','cpl-empty','条件に一致する教材はありません。'));list.scrollTop=scroll;use.disabled=!chosen;selection.textContent=chosen?chosen.title:'教材を選択してください';drawPreview();}
+  function drawPreview(){preview.replaceChildren();if(!chosen){preview.append(el('p','','教材を選ぶと本文をプレビューできます。'));return;}preview.append(el('small','',chosen.category+' · '+chosen.cefr+' · '+chosen.words+' words'),el('h3','',chosen.title),el('p','cpl-passage',chosen.text));if(chosen.tags.length)preview.append(el('p','',chosen.tags.join(' · ')));
+    if(Object.hasOwn(answerKeys,chosen.id)){
+      const key=el('details');key.append(el('summary','','先生用の解答例（配信対象外）'),el('p','cpl-passage',answerKeys[chosen.id]));preview.append(key);
+    }
+    if(chosen.translation){const tr=el('details');tr.append(el('summary','','日本語訳'),el('p','cpl-passage',chosen.translation));preview.append(tr);}}
+  function draw(){const [key,dir]=sort.value.split(':');const found=queryCatalog(items,{search:search.value,category:category.value,level:level.value,lang:lang.value,sort:key,direction:Number(dir)});if(chosen&&!found.some(x=>x.id===chosen.id))chosen=null;count.textContent=found.length+' / '+items.length+' 教材';const scroll=list.scrollTop;list.replaceChildren();const header=el('div','cpl-row cpl-columns');for(const [key,label] of [['title','教材タイトル'],['category','カテゴリー'],['level','レベル'],['words','単語数']])header.append(button(label,()=>{const value=sort.value===key+':1'&&[...sort.options].some(o=>o.value===key+':-1')?key+':-1':key+':1';sort.value=value;draw();},'cpl-sort'));list.append(header);for(const i of found){const row=button('',()=>{chosen=i;draw();},'cpl-row cpl-item');row.setAttribute('aria-pressed',String(chosen?.id===i.id));row.append(el('strong','',i.title),el('span','',/^school-(grade|exam)-/.test(i.id)?i.school+' · '+i.tags[0]:i.category),el('span','',i.cefr+(i.level&&i.level!==i.cefr?' · '+i.level:'')),el('span','',i.words+' words'));list.append(row);}if(!found.length)list.append(el('p','cpl-empty','条件に一致する教材はありません。'));list.scrollTop=scroll;use.disabled=!chosen;selection.textContent=chosen?chosen.title:'教材を選択してください';drawPreview();}
   for(const control of [search,category,level,lang,sort])control.addEventListener(control===search?'input':'change',draw);
   async function load(){count.textContent='教材を読み込み中…';try{const response=await fetch('/api/copeak-library');if(!response.ok)throw Error();items=normalizeCatalog(await response.json());options(category,[...new Set(items.map(i=>i.category))].sort(),'全カテゴリー');options(level,levelOrder.filter(l=>items.some(i=>i.cefr.split('-').includes(l))),'全レベル');options(lang,[...new Set(items.map(i=>i.lang))].sort(),'全言語');draw();}catch{count.textContent='ライブラリの読み込みに失敗しました。';list.replaceChildren(button('再読み込み',load));}}
   dialog.addEventListener('close',()=>dialog.remove(),{once:true});dialog.showModal();load();

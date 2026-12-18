@@ -29,9 +29,9 @@
   editor.setAttribute('role','dialog');editor.setAttribute('aria-modal','true');editor.setAttribute('aria-labelledby','studioTitle');
   const preview=node('section','studio-preview');layout.append(preview);
   const publicLibrary=btn('📚 Copeak Library から選ぶ',async()=>{
-    try{const {openPublicLibrary}=await import('./copeak-public-library.mjs?v=20261207');
+    try{const {openPublicLibrary}=await import('./copeak-public-library.mjs?v=20261218-class80');
       openPublicLibrary(item=>{
-        if(($('assignmentText').value.trim()||$('assignmentTitle').value.trim())&&!confirm('入力済みのタイトルと本文を選択した教材に置き換えますか？'))return false;
+        if(($('assignmentTranslation').value.trim()||$('assignmentText').value.trim()||$('assignmentTitle').value.trim())&&!confirm('入力済みのタイトル・本文・和訳を選択した教材に置き換えますか？'))return false;
         if(![...$('assignmentLang').options].some(o=>o.value===item.lang))$('assignmentLang').add(new Option(item.lang,item.lang));
         apply({assignmentTitle:item.title,assignmentLessonType:'text',assignmentText:item.text,assignmentTranslation:item.translation,assignmentLang:item.lang,assignmentScoreExclusions:item.exclusions.join('\n')},['assignmentTitle','assignmentLessonType','assignmentText','assignmentTranslation','assignmentLang','assignmentScoreExclusions']);
         window.CopeakFocus?.restore('assignmentText',[]);
