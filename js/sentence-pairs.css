@@ -1,0 +1,55 @@
+.spBar,.spEditor footer,.spActions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.spBar{margin:7px 0;color:#365876}
+.spBtn{appearance:none;cursor:pointer;font:700 13px/1.4 system-ui;color:#125676;background:#e6f5fc;border:1px solid #9acade;border-radius:10px;padding:9px 13px}
+.spBtn:disabled{opacity:.42;cursor:default}
+.spBtn:hover:enabled{filter:brightness(.95)}
+dialog.spEditor{box-sizing:border-box;position:fixed;inset:0;margin:auto;border:0;border-radius:20px;box-shadow:0 12px 60px #001b3855;padding:0;background:white;color:#193857;width:min(720px,96vw);height:min(780px,90dvh);font:14px/1.55 system-ui}
+dialog.spEditor[open]{display:flex;flex-direction:column}
+.spEditor::backdrop{background:#00142acc}
+.spEditor header,.spEditor footer{padding:16px 20px;flex:none;background:#f1f8ff}
+.spEditor strong{font-size:19px}
+.spEditor footer{justify-content:flex-end}
+.spEditor footer small{color:#952537}
+.spEditor footer button:last-child,.spActions button:last-child{background:#006961;color:white;border-color:transparent}
+.spRows{overflow:auto;overscroll-behavior:contain;padding:15px 20px;flex:auto}
+.spRows label{display:block;margin:12px 0;font:600 17px/1.6 system-ui;color:#183956}
+.spRows textarea{box-sizing:border-box;display:block;width:100%;border:1px solid #94b9d2;border-radius:10px;margin-top:5px;resize:vertical;padding:10px;background:white;color:#153955;font:15px/1.5 system-ui}
+.spSource{background:#eef8fa;padding:10px;border-radius:9px}
+.spSource p{white-space:pre-wrap}
+.spSource summary{cursor:pointer}
+#jpnWrapper.spReplaced,#fsJpnContainer.spReplaced,.spLine,.spPaired .wt-zone[data-ja]::after,.spNoJa .spJapanese{display:none!important}
+#engContainer.spPaired .wt-zone[data-ja]::after,#fsEngContainer.spPaired .wt-zone[data-ja]::after{display:none!important}
+.spPaired.spShown .spLine{display:block!important;font:500 clamp(14px,.68em,24px)/1.65 system-ui,sans-serif;color:#415e73;letter-spacing:.01em;white-space:pre-wrap;margin:.25em 0 1em;text-align:left}
+.spLine::after{content:attr(data-jp)}
+.spPaired.spShown .spLine+br,.spPaired.spShown .spLine+br+br{display:none}
+.spPaired.spShown .wt-zone .spLine:last-child{margin-bottom:0}
+#cprLibrary .cpr-main.spViewing{grid-template-columns:minmax(136px,18%) minmax(0,1fr) minmax(350px,39%);overflow:hidden}
+#cprLibrary .spViewing .cpr-tools{display:none!important}
+.spPreview{display:flex;flex-direction:column;min-height:0;min-width:0;overflow:hidden;background:#f8fbff;color:#133550;border-radius:16px;box-shadow:0 9px 30px #001a3b55;animation:spEnter .25s ease-out;text-align:left}
+@keyframes spEnter{from{transform:translateX(100%);opacity:.2}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.spPreview{animation:none}}
+.spTop,.spActions{display:flex;align-items:center;gap:6px;justify-content:space-between;padding:10px 12px;flex-wrap:wrap}
+.spTop{background:#e3f2ff;color:#135477;font:bold 13px system-ui;letter-spacing:.04em}
+.spTop small{margin-right:auto}
+.spTop .spBtn{background:white}
+.spPreview .spBtn{padding:9px 10px;font-size:12px;min-height:38px}
+.spPreview .spHeading,.spPreview h4{font:bold 19px/1.3 system-ui;color:#123b61;margin:0;padding:13px 16px;overflow-wrap:anywhere}
+.spPreview .spHeading{max-height:22%;overflow:auto}
+.spPreview h4{padding:12px 0}
+.spText{overflow:auto;overscroll-behavior:contain;flex:1;padding:0 16px;overflow-wrap:anywhere}
+.spUnit{padding:11px 0;border-top:1px solid #dbe7f3}
+.spText .spEnglish{font:500 20px/1.45 Georgia,serif;color:#132f48;margin:0;white-space:pre-wrap}
+.spText .spJapanese{font:500 14px/1.65 system-ui;color:#486680;margin:5px 0 0;white-space:pre-wrap}
+.spActions{border-top:1px solid #dce8f1}
+.spActions .spBtn:last-child{margin-left:auto}
+.cpr-lesson{cursor:pointer}
+#cprLibrary .cpr-lesson.spSelected{outline:2px solid #62e6ff;outline-offset:-2px;background:#175884}
+@media(max-width:1100px) and (min-width:701px){
+ #cprLibrary .cpr-main.spViewing{grid-template-columns:minmax(0,1fr) 48%}
+ #cprLibrary .spViewing .cpr-folders{display:none}
+}
+@media(max-width:700px){
+ #cprLibrary .cpr-main.spViewing{overflow:visible}
+ .spPreview{position:fixed;inset:5dvh 3vw;z-index:99999;box-shadow:0 0 0 100vmax #031a36aa}
+}
+#cprFolderDialog .spPreview{position:absolute;inset:0;z-index:5}
