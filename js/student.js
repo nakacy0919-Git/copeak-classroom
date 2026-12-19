@@ -4440,6 +4440,8 @@ if (
   // ========================================
 
   // COPEAK_DELIVERY_SAFETY_V1
+  // Optional timing must never prevent assignment delivery or remove the translation.
+  if (!audioUrl || reviewDeliveryUrl(url).full > 7000) url.searchParams.delete('audio_sync');
   const deliveryCheck = reviewDeliveryUrl(url);
 
   if (deliveryCheck.omitJapanese) {

@@ -7202,6 +7202,10 @@ youtube_loop:
   };
 
 
+  // Keep timing with the existing lesson URL, avoiding new database columns.
+  if (row.copeak_url && (audioFile || existingAssignment?.lesson_text !== lessonText || lessonType !== 'text' || studentInput || !/^en(?:-|$)/i.test(language || 'en-US'))) {
+    const u = new URL(row.copeak_url, window.COPEAK_CONFIG.copeakBaseUrl); u.searchParams.delete('audio_sync'); row.copeak_url = u.href;
+  }
   let pendingCreatedId = null;
   try {
     if (thumbnailValue instanceof File) {
@@ -7232,10 +7236,15 @@ if (audioFile) {
     'Uploading audio...';
 
 
+  const syncJob = !studentInput && lessonType === 'text' && /^en(?:-|$)/i.test(language || 'en-US') && lessonText && window.CopeakAudioSync
+    ? window.CopeakAudioSync.prepare({text:lessonText,blob:audioFile,analyze:true,onStatus:m=>{if(audioStatus)audioStatus.textContent=m}}).catch(()=>null) : Promise.resolve(null);
   uploadedAudio =
     await uploadAssignmentAudio(
       audioFile
     );
+  button.textContent = 'Analyzing audio…';
+  const timing = await syncJob;
+  if (timing) { try { const u = new URL(row.copeak_url || window.COPEAK_CONFIG.copeakBaseUrl); u.searchParams.set('audio_sync',window.CopeakAudioSync.pack(timing)); row.copeak_url = u.href; } catch {} }
 
 
   Object.assign(
@@ -7267,7 +7276,7 @@ if (audioFile) {
       '#15803d';
 
     audioStatus.textContent =
-      `✓ ${uploadedAudio.fileName} uploaded`;
+      `✓ ${uploadedAudio.fileName} uploaded${timing && row.copeak_url?.includes('audio_sync=') ? ' · 音声同期完了' : ' · 通常再生'}`;
   }
 
 
