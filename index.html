@@ -3,6 +3,19 @@
 
 <head>
   <meta charset="utf-8">
+  <script>
+    // Route recovery links before either role's persistent auth client initializes.
+    (() => {
+      const hash = new URLSearchParams(location.hash.slice(1));
+      const query = new URLSearchParams(location.search);
+      if (hash.get('type') === 'recovery' || query.get('type') === 'recovery') {
+        const target = new URL('teacher-password.html', location.href);
+        target.search = location.search;
+        target.hash = location.hash;
+        location.replace(target.href);
+      }
+    })();
+  </script>
   <meta
     name="viewport"
     content="width=device-width,initial-scale=1">
@@ -597,6 +610,9 @@
         </button>
 
 
+        <a id="teacherForgotPassword" class="btn btn-light" style="text-align:center"
+           href="teacher-password.html">パスワードをお忘れですか？</a>
+
         <button
           type="button"
           id="teacherSwitchMode"
@@ -634,7 +650,7 @@
 
 <script
   type="module"
-  src="js/auth.js?v=20261215-login-perf">
+  src="js/auth.js?v=20261221-password">
 </script>
 
 

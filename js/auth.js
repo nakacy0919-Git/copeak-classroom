@@ -399,6 +399,7 @@ function syncTeacherMode() {
     );
 
 
+  $('#teacherForgotPassword')?.classList.toggle('hidden', signup);
   const password =
     $('#teacherPassword');
 
@@ -963,8 +964,11 @@ async function initializeAuthPage() {
     // それ以外は通常Login
     // ----------------------------------------
 
-    showStudent();
-
+    if (new URLSearchParams(location.search).get('role') === 'teacher') {
+      showTeacher();
+    } else {
+      showStudent();
+    }
 
   } catch (error) {
 
@@ -978,8 +982,11 @@ async function initializeAuthPage() {
       null;
 
 
-    showStudent();
-
+    if (new URLSearchParams(location.search).get('role') === 'teacher') {
+      showTeacher();
+    } else {
+      showStudent();
+    }
 
   } finally {
 
