@@ -41,24 +41,28 @@
     const found = [];
     const occupied = [];
     const patterns = [
-      /\b(?:Mr|Mrs|Ms|Dr|Prof)\.?\s+[A-Z][a-z]+(?:\s+[A-Z][a-z]+)*/gu,
-      /\b[A-Z][a-z]+(?:\s+[A-Z][a-z]+)+\b/gu,
+      /\b(?:Mr|Mrs|Ms|Dr|Prof)\.?[ \t]+[A-Z][a-z]+(?:[ \t]+[A-Z][a-z]+)*/gu,
+      /\b[A-Z][a-z]+(?:[ \t]+[A-Z][a-z]+)+\b/gu,
       /\b[A-Z]{2,}(?:[.-][A-Z]{2,})*\b/gu,
-      /\b[A-Z][a-z]{2,}\b/gu
+      /\b(?:[A-Z][a-z]+(?:[-’'][A-Z][a-z]+)*|[A-Z][a-z]+[A-Z][a-z]+)\b/gu
     ];
-    const common = new Set(['The','This','That','There','These','Those','When','Where','Why','Who','What','How','After','Before','During','Once','However','Today','Tomorrow','Yesterday','My','Our','Their','His','Her','He','She','They','We','It','And','But','Because','If','In','On','At','A','An','English','American']);
+    const common = new Set(['Hello','Hi','Thank','Thanks','Please','Can','Could','Will','Would','Do','Did','Does','Is','Are','Have','Has','Let','First','Second','Third','Finally','For','From','By','With','To','As','Yes','No','Good','Many','Some','All','One','You','Your','People','Students','Children','So','Then','Also','Last','Next','Every','Most','Now','Here','The','This','That','There','These','Those','When','Where','Why','Who','What','How','After','Before','During','Once','However','Today','Tomorrow','Yesterday','My','Our','Their','His','Her','He','She','They','We','It','And','But','Because','If','In','On','At','A','An','English','American']);
     for (const p of patterns) {
       for (const match of text.matchAll(p)) {
-        const candidate = normalize(match[0]);
+        let candidate = normalize(match[0]);
+        if(p===patterns[1]&&common.has(candidate.split(' ')[0]))candidate=candidate.slice(candidate.indexOf(' ')+1);
         const start = match.index;
         const end = start + match[0].length;
         if (occupied.some(([a, b]) => start < b && end > a)) continue;
         if (candidate.length < 2 || candidate.length > MAX_CHARS) continue;
         if (common.has(candidate)) continue;
-        // Avoid falsely suggesting the first word of a sentence as a name.
         if (p === patterns[3]) {
-          const before = text.slice(0, match.index).trimEnd();
-          if (!before || /[.!?。！？]\s*$/u.test(before)) continue;
+          const before = text.slice(0,start).trimEnd();
+          const after = text.slice(end);
+          // Keep likely subjects and direct address even at a sentence boundary.
+          if ((!before || /[.!?。！？]\s*$/u.test(before)) &&
+              !/^(?:[,’']|\s+(?:is|was|has|lives|likes|loves|plays|works|went|came|said|visited|can|will|and|goes|studies|wants|runs|met|told|walks|enjoys|speaks|saw)\b)/iu.test(after) &&
+              !text.slice(end).includes(candidate)) continue;
         }
         if (!found.some(item => item.toLocaleLowerCase('en') === candidate.toLocaleLowerCase('en'))) {
           found.push(candidate);

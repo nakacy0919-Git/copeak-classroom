@@ -2,7 +2,7 @@ import { insertWithFreshNumbers, nextStoredNumber, isNumberConflict } from './as
 import { openWritingGallery } from './writing-gallery.mjs?v=20261209-marks';
 import { reviewDeliveryUrl } from './launch-safety.js';
 import { buildTeacherPracticeUrl } from './teacher-reading-practice.mjs?v=20261117-focus';
-import './scoring-exclusions.js';
+import './scoring-exclusions.js?v=studio22';
 import { fetchGradebookSubmissions } from './gradebook-submissions.mjs';
 import { buildSubmissionStatus, sortSubmissionStatus, STATUS_LABELS, STATUS_ORDER } from './teacher-submission-status.mjs';
 import { bestMetricMap, effectiveMetric, countAttempts } from './shared-gradebook.mjs?v=20261117';
@@ -5071,6 +5071,7 @@ function updateAssignmentDeliveryStatus() {
 
   try {
     const d = previewAssignmentDelivery();
+    status.dataset.health=d.tooLong?"stop":d.omitJapanese||d.warning?"warn":"ok";
 
     stats.textContent =
       '英語 ' + d.englishCount.toLocaleString('ja-JP') +
@@ -5081,22 +5082,23 @@ function updateAssignmentDeliveryStatus() {
 
     if (d.tooLong) {
       status.textContent =
-        '⚠ 文章量が多すぎます。日本語訳を送らなくても開けないおそれがあります。英文を複数の課題に分けてください。';
+        '⛔ 配信サイズの上限を超えています。日本語訳を送らなくても開けないおそれがあります。英文を複数の課題に分けてください。';
       status.style.color = '#b91c1c';
     } else if (d.omitJapanese) {
       status.textContent =
-        '⚠ 文章量が多いため、生徒の音読画面には日本語訳を送らず、教材を開きやすくします。日本語訳は保存されます。';
+        '⚠ 配信データが重いため、生徒の音読画面には日本語訳を送らず、教材を開きやすくします。日本語訳は保存されます。';
       status.style.color = '#92400e';
     } else if (d.warning) {
       status.textContent =
-        '△ 文章量が多めです。一部の端末では開きにくくなる場合があります。';
+        '⚠ 配信データがやや重めです。一部の端末では開きにくくなる場合があります。';
       status.style.color = '#92400e';
     } else {
       status.textContent =
-        '✓ 配信データは短めです（すべての端末での動作を保証するものではありません）。';
+        '✓ 配信サイズ OK　軽量です。';
       status.style.color = '#166534';
     }
   } catch (error) {
+    status.dataset.health='stop';
     status.textContent =
       '配信状態を確認できませんでした。教材の入力内容をご確認ください。';
     status.style.color = '#b91c1c';
@@ -5139,6 +5141,7 @@ function openAssignmentEditor(
   const refreshVersion = ++assignmentEditorRefreshVersion;
   const primaryId = selectedClass?.id;
 
+  document.getElementById('nameReport')?.remove();
   resetAssignmentOcr();
   initializeThumbnailEditor();
   restoreThumbnailEditor(assignment, ctx?.demo ? null : getClient('teacher'));
@@ -5163,6 +5166,7 @@ function openAssignmentEditor(
       : new Date();
 
 
+  if(!assignment) release.setMinutes(Math.floor(release.getMinutes()/15)*15,0,0);
   const due =
     assignment
 
@@ -10618,9 +10622,17 @@ $('#suggestAssignmentScoreExclusions').onclick = () => {
     : ($('#assignmentText')?.value || '');
   const field = $('#assignmentScoreExclusions');
   const api = globalThis.CopeakScoreExclusions;
-  const items = api.parseList([...api.parseList(field.value), ...api.suggestNames(text)]);
-  field.value = items.join('\n');
-  $('#assignmentMsg').textContent = '候補を入力しました。内容を確認してください。';
+  const current=api.parseList(field.value);
+  const candidates=api.suggestNames(text);
+  const available=Math.max(0,api.MAX_PHRASES-current.length);
+  const added=api.parseList([...current,...candidates]).slice(current.length,current.length+available);
+  if(added.length){
+    field.value=current.concat(added).join('\n');
+    field.dispatchEvent(new Event('input',{bubbles:true}));
+  }
+  let report=document.getElementById('nameReport');
+  if(!report){report=document.createElement('div');report.id='nameReport';report.setAttribute('role','status');field.before(report)}
+  report.textContent=!text.trim()?'先に英文を入力してください。':!available?'上限の20件です。':added.length?added.length+'件を追加しました。採点に含める語は削除してください。':candidates.length?'候補は入力済みです。':'候補は見つかりませんでした。必要な語句を直接入力できます。';
 };
 
 $('#assignmentLessonType').onchange = () => {
