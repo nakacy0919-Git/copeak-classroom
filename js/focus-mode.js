@@ -95,7 +95,7 @@
     state.text = next;
   }
   function paintPreview(state) {
-    const inline=state.input.id==='assignmentText';
+    const inline=Boolean(state.shell);
     const raw=state.input.value;
     const lead=raw.length-raw.trimStart().length;
     state.preview.replaceChildren();
@@ -216,9 +216,9 @@
     button(formatRow,'全解除',null,()=>{state.ranges=[];state.selection=null;state.text=input.value.trim();paintPreview(state);if(id==='assignmentText')input.dispatchEvent(new Event('change',{bubbles:true}));if(id==='studentOwnText')input.dispatchEvent(new CustomEvent('student-palette-applied'));});
     const tip=document.createElement('p');tip.textContent='色だけではなく、太字・下線も組み合わせられます。太字・下線は同じ範囲を再選択して押すと解除できます。';tip.className='copeak-focus-tip';tip.style.cssText='margin:3px 0;color:#475569;font-size:12px';controls.append(tip);
     content.append(controls,status);
-    if(id==='assignmentText'){
+    if(id==='assignmentText' && typeof input.before==='function'){
       const shell=document.createElement('div');
-      shell.className='studio-inline';
+      shell.className='studio-inline';state.shell=shell;
       input.before(shell);shell.append(preview,input);
       preview.style.cssText='';preview.setAttribute('aria-hidden','true');
       input.setAttribute('aria-label','音読する英文');
@@ -235,7 +235,7 @@
     panel.append(heading,content);
     panel.open = restorePanelOpen(id);
     panel.addEventListener('toggle', () => savePanelOpen(id, panel.open));
-    input.insertAdjacentElement(id==='studentOwnText'?'beforebegin':'afterend',panel);
+    (state.shell||input).insertAdjacentElement(id==='studentOwnText'?'beforebegin':'afterend',panel);
     if(id==='studentOwnText'){panel.open=true;label.textContent='My Reading Palette｜英文を彩る';preview.tabIndex=0;}
     paintPreview(state); return state;
   }
