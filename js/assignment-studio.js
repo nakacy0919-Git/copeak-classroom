@@ -25,15 +25,103 @@
   modes.append(quick,advanced);
   const steps=node('nav','studio-steps');steps.setAttribute('aria-label','課題作成手順');
   const heading=node('div','studio-heading');
-  head.append(top,modes,steps,heading);editor.prepend(head);
+  top.insertBefore(modes,top.lastChild);head.append(top,steps,heading);editor.prepend(head);
   editor.setAttribute('role','dialog');editor.setAttribute('aria-modal','true');editor.setAttribute('aria-labelledby','studioTitle');
   const preview=node('section','studio-preview');layout.append(preview);
-  const publicLibrary=btn('📚 Copeak Library ｜ 通常教材・English Patterns・RealTalk',async()=>{
-    try{const {openPublicLibrary}=await import('./copeak-public-library.mjs?v=20261222-reading1');
-      openPublicLibrary(item=>{
-        if(([...editor.querySelectorAll('.assignment-dialogue-text')].some(el=>el.value.trim())||$('assignmentTranslation').value.trim()||$('assignmentText').value.trim()||$('assignmentTitle').value.trim())&&!confirm('入力済みのタイトル・本文・和訳を選択した教材に置き換えますか？'))return false;
+  function popup(label,wide=false){
+    const d=node('dialog','as-pop'+(wide?' as-calendar':''));
+    d.setAttribute('aria-label',label);
+    const bar=node('div','as-bar');
+    bar.append(node('h2','',label),btn('閉じる ×',()=>d.close()));
+    d.append(bar);document.body.append(d);
+    d.addEventListener('close',()=>d.remove(),{once:true});
+    return d;
+  }
+  function chooseMode(){
+    const d=popup('課題の作り方を選択');
+    for(const [easy,name,help] of [[true,'かんたん配信','基本情報と音読教材を選び、確認して配信'],[false,'詳細設定','練習方法・合格基準・音声や画像も設定']]){
+      const b=btn('',()=>{simple=easy;d.close('start');show(0);$('assignmentTitle').focus()},'as-choice');
+      b.append(node('span','',easy?'3 STEP':'5 STEP'),node('strong','',name),node('small','',help));d.append(b);
+    }
+    d.onclose=()=>{if(d.returnValue!=='start')cancel.click()};
+    d.showModal();
+  }
+  function chooseTitle(item){
+    const current=$('assignmentTitle').value.trim();
+    const filled=$('assignmentTranslation').value.trim()||$('assignmentText').value.trim()||
+      [...editor.querySelectorAll('.assignment-dialogue-text')].some(el=>el.value.trim());
+    if(!filled&&(!current||current===item.title))return Promise.resolve(item.title);
+    const d=popup('教材の取り込み');
+    d.append(node('p','',filled?'本文・和訳・採点除外を置き換えます。使うタイトルを選んでください。':'配信するタイトルを選んでください。'));
+    for(const [key,label,value] of [['keep','先生のタイトル',current],['use','教材のタイトル',item.title]]){
+      if(!value||(key==='keep'&&value===item.title))continue;
+      const b=btn('',()=>d.close(key),'as-choice');
+      b.append(node('small','',label),node('strong','',value));d.append(b);
+    }
+    d.showModal();
+    return new Promise(resolve=>{d.onclose=()=>resolve(d.returnValue==='keep'?current:d.returnValue==='use'?item.title:null)});
+  }
+  const pad=n=>String(n).padStart(2,'0');
+  const dateText=x=>x.getFullYear()+'-'+pad(x.getMonth()+1)+'-'+pad(x.getDate());
+  let keepDue=false;
+  const scheduleButtons=[];
+  function syncDates(){
+    for(const [input,b] of scheduleButtons)b.textContent=input.value?input.value.slice(0,16).replace('T','  ').replaceAll('-','/'):'日時を選択';
+  }
+  function calendar(input,label){
+    const d=popup(label,true),value=new Date(input.value||Date.now());
+    value.setMinutes(Math.ceil(value.getMinutes()/15)*15,0,0);
+    let view=new Date(value.getFullYear(),value.getMonth(),1);
+    const grid=node('div','as-date-grid'),left=node('section'),right=node('section');
+    const nav=node('div','as-bar'),days=node('div','as-days'),caption=node('strong');
+    function shift(n){view.setMonth(view.getMonth()+n);paint()}
+    nav.append(btn('‹ 前月',()=>shift(-1)),caption,btn('翌月 ›',()=>shift(1)));
+    left.append(nav,days);grid.append(left,right);
+    const out=node('strong'),foot=node('div','as-bar');
+    foot.append(out,btn('決定',()=>{
+      const previousDue=$('assignmentDue').value;
+      if(input.id==='assignmentDue')keepDue=true;
+      input.value=dateText(value)+'T'+pad(value.getHours())+':'+pad(value.getMinutes());
+      for(const name of ['input','change'])input.dispatchEvent(new Event(name,{bubbles:true}));
+      if(input.id==='assignmentRelease'&&keepDue&&previousDue){
+        $('assignmentDue').value=previousDue;
+        $('assignmentDue').dispatchEvent(new Event('input',{bubbles:true}));
+      }
+      syncDates();d.close();
+    },'btn btn-primary'));
+    function paint(){
+      caption.textContent=view.getFullYear()+'年 '+(view.getMonth()+1)+'月';
+      days.replaceChildren(...Array.from('日月火水木金土',x=>node('small','',x)));
+      for(let i=0;i<view.getDay();i++)days.append(node('span'));
+      const y=view.getFullYear(),m=view.getMonth();
+      for(let i=1;i<=new Date(y,m+1,0).getDate();i++){
+        const x=new Date(y,m,i),b=btn(i,()=>{value.setFullYear(y,m,i);paint()},'as-cell');
+        b.setAttribute('aria-pressed',String(dateText(value)===dateText(x)));
+        if(dateText(x)===dateText(new Date()))b.classList.add('as-today');
+        days.append(b);
+      }
+      right.replaceChildren();
+      for(const [unit,count,stepSize] of [['時',24,1],['分',4,15]]){
+        const group=node('div',unit==='時'?'as-hours':'as-minutes');
+        for(let i=0;i<count;i++){
+          const n=i*stepSize,b=btn(pad(n),()=>{if(unit==='時')value.setHours(n);else value.setMinutes(n);paint()},'as-cell');
+          b.setAttribute('aria-pressed',String(n===(unit==='時'?value.getHours():value.getMinutes())));group.append(b);
+        }
+        right.append(node('strong','',unit),group);
+      }
+      out.textContent=dateText(value).replaceAll('-','/')+'　'+pad(value.getHours())+':'+pad(value.getMinutes());
+    }
+    d.append(grid,foot);paint();d.showModal();
+  }
+  for(const [id,label] of [['assignmentRelease','公開日時'],['assignmentDue','締切日時']]){
+    const input=$(id),b=btn('',()=>calendar(input,label),'as-time');
+    input.hidden=true;input.after(b);b.setAttribute('aria-label',label+'を選択');scheduleButtons.push([input,b]);
+  }
+  async function importReading(item){
+    const selectedTitle=await chooseTitle(item);
+    if(!selectedTitle)return false;
         if(![...$('assignmentLang').options].some(o=>o.value===item.lang))$('assignmentLang').add(new Option(item.lang,item.lang));
-        apply({assignmentTitle:item.title,assignmentLessonType:item.dialogue?'dialogue':'text',assignmentText:item.dialogue?'':item.text,assignmentTranslation:item.translation,assignmentLang:item.lang,assignmentScoreExclusions:item.exclusions.join('\n')},['assignmentTitle','assignmentLessonType','assignmentText','assignmentTranslation','assignmentLang','assignmentScoreExclusions']);
+        apply({assignmentTitle:selectedTitle,assignmentLessonType:item.dialogue?'dialogue':'text',assignmentText:item.dialogue?'':item.text,assignmentTranslation:item.translation,assignmentLang:item.lang,assignmentScoreExclusions:item.exclusions.join('\n')},['assignmentTitle','assignmentLessonType','assignmentText','assignmentTranslation','assignmentLang','assignmentScoreExclusions']);
         if(item.dialogue){
           const rows=$('assignmentDialogueLines');
           for(const row of [...rows.children].slice(2))row.remove();
@@ -50,9 +138,13 @@
         }
         window.CopeakFocus?.restore('assignmentText',item.focus||[]);
         $('assignmentText').dispatchEvent(new Event('input',{bubbles:true}));
-        show(0);storeDraft();return true;
-      });
-    }catch(e){err.textContent='教材ライブラリを開けませんでした。再度お試しください。';}
+    $('nameReport')?.remove();libraryBox.open=false;show(1);storeDraft();return true;
+  }
+  const publicLibrary=btn('Copeak Library　＋ 教材を選ぶ',async()=>{
+    try{
+      const {openPublicLibrary}=await import('./copeak-public-library.mjs?v=studio22');
+      openPublicLibrary(importReading);
+    }catch(e){err.textContent='教材ライブラリを開けませんでした。再度お試しください。'}
   },'btn cpl-launch');
   const libraryBox=node('details','studio-library');libraryBox.append(node('summary','','過去の課題から教材を選択'));
   const search=node('input','input');search.placeholder='教材タイトルを検索';search.setAttribute('aria-label','教材タイトルを検索');
@@ -73,7 +165,15 @@
         copy.disabled=true;
         try{await duplicate(a);}catch(e){err.textContent=e.message||String(e);}finally{copy.disabled=false;}
       });
-      row.append(info,copy);results.append(row);
+      row.append(info);
+      if(!a.student_input_enabled&&!editing){
+        row.append(btn('本文を使用',()=>importReading({
+          title:a.title||'無題',text:a.lesson_text||'',translation:a.lesson_translation||'',
+          dialogue:a.lesson_type==='dialogue'?a.lesson_dialogue:null,lang:a.lesson_lang||'en-US',
+          exclusions:a.score_exclusions||[],focus:window.CopeakFocus?.fromUrl(a.copeak_url||'',a.lesson_text||'')
+        })));
+      }
+      row.append(copy);results.append(row);
     });
   };
   libraryFilter.addEventListener('change',renderLibrary);
@@ -91,7 +191,7 @@
   function refreshDraft(){const exists=!editing&&Boolean(read(draftKey));draftRestore.hidden=!exists;draftDiscard.hidden=!exists;draftStatus.textContent=exists?'端末に下書きあり':'';}
   function removeDraft(){clearTimeout(draftTimer);try{if(draftKey)localStorage.removeItem(draftKey);}catch{}}
   function storeDraft(){if(editing||!draftKey||editor.classList.contains('hidden'))return;const data=snapshot(draftFields);if(!['text','student_input'].includes(data.assignmentLessonType))return;if(!data.assignmentTitle&&!data.assignmentText)return;if(data.assignmentLessonType==='text')data.focus=window.CopeakFocus?.get('assignmentText',data.assignmentText.trim());if(write(draftKey,data)){draftStatus.textContent='端末に自動保存済み';draftRestore.hidden=false;draftDiscard.hidden=false;}}
-  function restoreDraft(){const data=read(draftKey);if(!data||editing)return;if(!confirm('端末に保存したテキスト課題を復元しますか？ 添付ファイル・配信先は再確認してください。'))return;apply(data,draftFields);window.CopeakFocus?.restore('assignmentText',data.focus||[]);simple=false;show(0);draftStatus.textContent='復元しました。添付ファイル・配信先を再確認してください。';}
+  function restoreDraft(){const data=read(draftKey);if(!data||editing)return;if(!confirm('端末に保存したテキスト課題を復元しますか？ 添付ファイル・配信先は再確認してください。'))return;apply(data,draftFields);keepDue=true;window.CopeakFocus?.restore('assignmentText',data.focus||[]);simple=false;show(0);draftStatus.textContent='復元しました。添付ファイル・配信先を再確認してください。';}
   const template=node('section','studio-template');template.append(node('strong','','練習設定テンプレート'),node('small','muted','この端末に現在の練習・評価設定を保存し、次の課題に再利用できます。'));
   const templateRow=node('div','studio-template-actions');
   const templateSave=btn('現在の設定を保存',()=>{if(write(draftKey&&draftKey+':template',snapshot(templateFields)))templateStatus.textContent='設定を保存しました。';else templateStatus.textContent='設定を保存できませんでした。';});
@@ -99,20 +199,26 @@
   const templateStatus=node('small','muted');templateRow.append(templateSave,templateApply);template.append(templateRow,templateStatus);main.append(template);
   editor.addEventListener('input',()=>{clearTimeout(draftTimer);draftTimer=setTimeout(storeDraft,400);});
   editor.addEventListener('change',()=>{clearTimeout(draftTimer);draftTimer=setTimeout(storeDraft,400);});
+  $('assignmentTitle').placeholder='次の画面で教材名を使う場合は空欄で進めます';
   const field=id=>$(id)?.closest('.field');
   const card=id=>$(id)?.closest('.assignment-editor-sidebar-card');
   const mark=(el,n)=>{if(el)el.dataset.studioStep=n;};
   function classify(){
     [...main.children,...side.children].forEach(el=>mark(el,1));
-    mark(field('assignmentTitle'),0);mark(field('assignmentLessonType'),0);mark(card('assignmentAudienceClass'),0);mark(card('assignmentClassList'),0);
+    mark(field('assignmentTitle'),step===1?1:0);mark(field('assignmentLessonType'),0);mark(card('assignmentAudienceClass'),0);mark(card('assignmentClassList'),0);
     const schedule=side.querySelector('.assignment-schedule-grid')||main.querySelector('.assignment-schedule-grid');
     if(schedule){main.append(schedule);mark(schedule,0);}
-    mark(template,2);mark(field('assignmentScoreExclusions'), $('assignmentLessonType').value==='student_input' ? 'unused' : 2);mark($('assignmentPracticeModeCard'),2);mark($('assignmentPassCriteriaCard'),2);
+    const translation=field('assignmentTranslation');
+    if(translation.parentElement!==side)side.append(translation);
+    const names=field('assignmentScoreExclusions');
+    if(names.parentElement!==side)side.append(names);
+    if($('assignmentPracticeModeCard').parentElement!==main)main.insertBefore($('assignmentPracticeModeCard'),template);
+    mark(template,2);mark(names, $('assignmentLessonType').value==='student_input' ? 'unused' : 1);mark($('assignmentPracticeModeCard'),2);mark($('assignmentPassCriteriaCard'),2);
     // The media cards and their sibling panels must share the same wizard step.
     for (const id of ['assignmentMediaTools','assignmentYoutubePanel','assignmentAudioPanel','assignmentImagePanel']) mark($(id),3);
     mark(field('assignmentThumbnailInput'),3);
     mark(card('assignmentPublished'),0);mark(card('assignmentLang'),1);mark($('assignmentDeliverySafety'),4);
-    if(!libraryBox.isConnected)main.prepend(libraryBox);mark(libraryBox,0);if(!publicLibrary.isConnected)main.prepend(publicLibrary);mark(publicLibrary,editing?'unused':0);
+    if(!libraryBox.isConnected)main.prepend(libraryBox);mark(libraryBox,1);if(!publicLibrary.isConnected)main.prepend(publicLibrary);mark(publicLibrary,editing?'unused':1);
     if($('assignmentLessonType').value==='student_input'){mark(main.querySelector('.wt-teacher-library'),'unused');mark(field('assignmentTranslation'),'unused');}
     mark(preview,4);
   }
@@ -122,12 +228,13 @@
   const err=node('div','studio-error');err.setAttribute('role','alert');heading.after(err);
   function validate(n){
     if(n===0){
-      if(!$('assignmentTitle').value.trim())return '教材タイトルを入力してください。';
+
       const r=$('assignmentRelease').value,d=$('assignmentDue').value;
       if(!r||!d||new Date(d)<=new Date(r))return '公開日時と締切日時を確認してください。';
       if($('assignmentAudienceTargeted').checked&&!editor.querySelector('.assignment-target-student:checked'))return '配布する生徒を選択してください。';
     }
     if(n===1){
+      if(!$('assignmentTitle').value.trim())return '教材タイトルを入力するか、教材を選んでください。';
       const type=$('assignmentLessonType').value;
       if(type==='dialogue'){
         const lines=[...editor.querySelectorAll('.assignment-dialogue-line')];
@@ -156,18 +263,18 @@
     preview.append(passage,summary);
   }
   function show(n){
-    step=n;err.textContent='';classify();
+    step=n;syncDates();err.textContent='';classify();
     editor.dataset.studioCurrent=String(n);
     const route=simple?[0,1,4]:[0,1,2,3,4];
     steps.replaceChildren();
     route.forEach((s,i)=>{const b=btn((i+1)+'  '+labels[s],()=>{if(s<n)show(s);else if(s===n) return;else go(1);},'studio-step');if(s===n)b.setAttribute('aria-current','step');b.disabled=s>n&&route[i-1]!==n;steps.append(b);});
     quick.setAttribute('aria-pressed',String(simple));advanced.setAttribute('aria-pressed',String(!simple));
     heading.textContent=hints[n];back.disabled=n===0;next.hidden=n===4;publish.hidden=n!==4;cancel.hidden=true; if(n===4&&!publish.disabled)publish.textContent=$('assignmentPublished').checked?(editing?'変更を保存':'課題を配信する'):'下書きとして保存';
-    if(n===4)drawPreview();
+    if(n===4){$('assignmentText').dispatchEvent(new Event('change',{bubbles:true}));drawPreview();}
     layout.scrollTop=0;
   }
   window.CopeakAssignmentStudio={
-    open({isEditing=false,assignments=[],draftKey: key=null,duplicate: copy=null}={}){clearTimeout(draftTimer);editing=isEditing;draftKey=key;duplicate=copy;library=assignments.filter(a=>a.lesson_text||a.student_input_enabled);search.value='';libraryFilter.value='all';renderLibrary();libraryBox.open=false;simple=!editing;previousFocus=document.activeElement;backdrop.hidden=false;document.body.classList.add('studio-open');refreshDraft();show(0);},
+    open({isEditing=false,assignments=[],draftKey: key=null,duplicate: copy=null}={}){clearTimeout(draftTimer);editing=isEditing;keepDue=editing;draftKey=key;duplicate=copy;library=assignments.filter(a=>a.lesson_text||a.student_input_enabled);search.value='';libraryFilter.value='all';renderLibrary();libraryBox.open=false;simple=!editing;previousFocus=document.activeElement;backdrop.hidden=false;document.body.classList.add('studio-open');refreshDraft();show(0);if(!editing)chooseMode();},
     saved(){if(!editing)removeDraft();},
     mountClassSettings(){const host=$('studioClassSettingsHost');const notice=document.querySelector('.studio-class-settings');if(host&&notice)host.append(notice);},
     close(){clearTimeout(draftTimer);backdrop.hidden=true;document.body.classList.remove('studio-open');previousFocus?.focus();previousFocus=null;},
