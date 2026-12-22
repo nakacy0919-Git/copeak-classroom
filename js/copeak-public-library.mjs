@@ -17,13 +17,23 @@ export function normalizeCatalog(raw){
   }));
 }
 export function queryCatalog(items,{search='',category='',level='',lang='',sort='title',direction=1}={}){
-  const q=search.trim().toLowerCase();
+  const norm=s=>s.normalize('NFKC').replace(/[’‘]/g, "'").toLowerCase();const q=norm(search.trim());
   const rank=i=>{const n=levelOrder.indexOf(i.cefr.split('-')[0]);return n<0?99:n;};
-  return items.filter(i=>(!category||i.category===category)&&(!level||i.cefr.split('-').includes(level)||i.cefr===level)&&(!lang||i.lang===lang)&&(!q||q.split(/\s+/).every(word=>[i.title,i.category,i.level,i.school,i.cefr,...i.tags].join(' ').toLowerCase().includes(word)))).sort((a,b)=>{
+  return items.filter(i=>(!category||i.category===category)&&(!level||i.cefr.split('-').includes(level)||i.cefr===level)&&(!lang||i.lang===lang)&&(!q||q.split(/\s+/).every(word=>norm([i.title,i.category,i.level,i.school,i.cefr,...i.tags,i.text,i.translation].join(' ')).includes(word)))).sort((a,b)=>{
     if(sort==='level'&&(rank(a)===99||rank(b)===99))return rank(a)-rank(b)||a.title.localeCompare(b.title);
     const delta=sort==='words'?a.words-b.words:sort==='level'?rank(a)-rank(b)||a.cefr.localeCompare(b.cefr):String(a[sort]||a.title).localeCompare(String(b[sort]||b.title));
     return direction*delta||a.title.localeCompare(b.title);
   });
+}
+export function readingItem(row,school){
+  const item={cefr:'',level:school,school,lang:'en-US',exclusions:[],...row};
+  if(row.turns){
+    item.dialogue=row.turns.map(([speaker,text])=>({speaker,text}));
+    item.text=item.dialogue.map(t=>t.text).join('\n');
+    item.translation=row.turns.map(t=>t[2]).join('\n');
+  }
+  item.words=item.text.trim().split(/\s+/).length;
+  return item;
 }
 export function openPublicLibrary(onSelect){
   const dialog=document.createElement('dialog');dialog.className='cpl-dialog';dialog.setAttribute('aria-labelledby','cpl-title');
@@ -39,16 +49,61 @@ export function openPublicLibrary(onSelect){
   const count=el('p','cpl-count','教材を読み込み中…');count.setAttribute('role','status');
   const list=el('div','cpl-list'),preview=el('article','cpl-preview'),body=el('div','cpl-body');body.append(list,preview);
   const footer=el('footer','cpl-footer'),selection=el('span','','教材を選択してください');const use=button('この教材を使用',()=>{if(chosen){if(onSelect(chosen)!==false)dialog.close();}},'cpl-button cpl-primary');use.disabled=true;footer.append(selection,button('キャンセル',()=>dialog.close()),use);
-  shell.append(head,filters,count,body,footer);dialog.append(shell);document.body.append(dialog);
+  const tabs=el('div','cpl-filters cpl-series');
+  const schools={e:'小学生',j:'中学生',h:'高校生'};
+  let series='library',request=0;
+  for(const [id,label] of [['library','通常教材'],['patterns','English Patterns'],['talks','RealTalk']]){
+    const tab=button(label,()=>{if(series!==id){series=id;search.value='';load()}});
+    tab.dataset.series=id;tabs.append(tab);
+  }
+  const grade=select('校種');
+  for(const [id,name] of Object.entries(schools))grade.add(new Option(name,id));
+  grade.value='j';grade.onchange=()=>load();tabs.append(grade);
+  shell.append(head,tabs,filters,count,body,footer);dialog.append(shell);document.body.append(dialog);
   let items=[],chosen=null;
   function options(s,values,label){s.replaceChildren(new Option(label,''),...values.map(v=>new Option(v,v)));}
-  function drawPreview(){preview.replaceChildren();if(!chosen){preview.append(el('p','','教材を選ぶと本文をプレビューできます。'));return;}preview.append(el('small','',chosen.category+' · '+chosen.cefr+' · '+chosen.words+' words'),el('h3','',chosen.title),el('p','cpl-passage',chosen.text));if(chosen.tags.length)preview.append(el('p','',chosen.tags.join(' · ')));
+  function drawPreview(){preview.replaceChildren();if(!chosen){preview.append(el('p','','教材を選ぶと本文をプレビューできます。'));return;}preview.append(el('small','',chosen.category+' · '+(chosen.cefr||chosen.school)+' · '+chosen.words+' words'),el('h3','',chosen.title),el('p','cpl-passage',chosen.text));
+    const passage=preview.lastElementChild;
+    if(chosen.turns){
+      passage.replaceChildren();
+      preview.insertBefore(el('small','','二役を通して音読 · 話者名は採点対象外'),passage);
+      for(const [speaker,en,ja] of chosen.turns){
+        const line=el('span','cpl-turn');
+        line.append(el('b','',speaker),document.createTextNode(en),el('small','',ja));passage.append(line);
+      }
+    }else if(chosen.focus){
+      passage.replaceChildren();let pos=0;
+      for(const [a,b] of chosen.focus){
+        passage.append(document.createTextNode(chosen.text.slice(pos,a)),el('mark','',chosen.text.slice(a,b)));pos=b;
+      }
+      passage.append(document.createTextNode(chosen.text.slice(pos)));
+    }if(chosen.tags.length)preview.append(el('p','',chosen.tags.join(' · ')));
     if(Object.hasOwn(answerKeys,chosen.id)){
       const key=el('details');key.append(el('summary','','先生用の解答例（配信対象外）'),el('p','cpl-passage',answerKeys[chosen.id]));preview.append(key);
     }
-    if(chosen.translation){const tr=el('details');tr.append(el('summary','','日本語訳'),el('p','cpl-passage',chosen.translation));preview.append(tr);}}
-  function draw(){const [key,dir]=sort.value.split(':');const found=queryCatalog(items,{search:search.value,category:category.value,level:level.value,lang:lang.value,sort:key,direction:Number(dir)});if(chosen&&!found.some(x=>x.id===chosen.id))chosen=null;count.textContent=found.length+' / '+items.length+' 教材';const scroll=list.scrollTop;list.replaceChildren();const header=el('div','cpl-row cpl-columns');for(const [key,label] of [['title','教材タイトル'],['category','カテゴリー'],['level','レベル'],['words','単語数']])header.append(button(label,()=>{const value=sort.value===key+':1'&&[...sort.options].some(o=>o.value===key+':-1')?key+':-1':key+':1';sort.value=value;draw();},'cpl-sort'));list.append(header);for(const i of found){const row=button('',()=>{chosen=i;draw();},'cpl-row cpl-item');row.setAttribute('aria-pressed',String(chosen?.id===i.id));row.append(el('strong','',i.title),el('span','',/^school-(grade|exam)-/.test(i.id)?i.school+' · '+i.tags[0]:i.category),el('span','',i.cefr+(i.level&&i.level!==i.cefr?' · '+i.level:'')),el('span','',i.words+' words'));list.append(row);}if(!found.length)list.append(el('p','cpl-empty','条件に一致する教材はありません。'));list.scrollTop=scroll;use.disabled=!chosen;selection.textContent=chosen?chosen.title:'教材を選択してください';drawPreview();}
+    if(chosen.translation&&!chosen.turns){const tr=el('details');tr.append(el('summary','','日本語訳'),el('p','cpl-passage',chosen.translation));preview.append(tr);}}
+  function draw(){const [key,dir]=sort.value.split(':');const found=queryCatalog(items,{search:search.value,category:category.value,level:level.value,lang:lang.value,sort:key,direction:Number(dir)});if(chosen&&!found.includes(chosen))chosen=null;if(!chosen&&series!=='library')chosen=found[0]||null;count.textContent=found.length+' / '+items.length+' 教材';const scroll=list.scrollTop;list.replaceChildren();const header=el('div','cpl-row cpl-columns');for(const [key,label] of [['title','教材タイトル'],['category','カテゴリー'],['level','レベル'],['words','単語数']])header.append(button(label,()=>{const value=sort.value===key+':1'&&[...sort.options].some(o=>o.value===key+':-1')?key+':-1':key+':1';sort.value=value;draw();},'cpl-sort'));list.append(header);for(const i of found){const row=button('',()=>{chosen=i;draw();},'cpl-row cpl-item');row.setAttribute('aria-pressed',String(chosen?.id===i.id));row.append(el('strong','',i.title),el('span','',/^school-(grade|exam)-/.test(i.id)?i.school+' · '+i.tags[0]:i.category),el('span','',[i.cefr,i.level].filter(Boolean).join(' · ')),el('span','',i.words+' words'));list.append(row);}if(!found.length)list.append(el('p','cpl-empty','条件に一致する教材はありません。'));list.scrollTop=scroll;use.disabled=!chosen;selection.textContent=chosen?chosen.title:'教材を選択してください';drawPreview();}
   for(const control of [search,category,level,lang,sort])control.addEventListener(control===search?'input':'change',draw);
-  async function load(){count.textContent='教材を読み込み中…';try{const response=await fetch('/api/copeak-library');if(!response.ok)throw Error();items=normalizeCatalog(await response.json());options(category,[...new Set(items.map(i=>i.category))].sort(),'全カテゴリー');options(level,levelOrder.filter(l=>items.some(i=>i.cefr.split('-').includes(l))),'全レベル');options(lang,[...new Set(items.map(i=>i.lang))].sort(),'全言語');draw();}catch{count.textContent='ライブラリの読み込みに失敗しました。';list.replaceChildren(button('再読み込み',load));}}
+  async function load(){
+    const ticket=++request,standard=series==='library';
+    for(const tab of tabs.querySelectorAll('button'))tab.setAttribute('aria-pressed',String(tab.dataset.series===series));
+    grade.hidden=standard;sort.value='title:1';lang.hidden=!standard;level.hidden=series==='talks';
+    search.placeholder=standard?'学年・文法・教材名':'場面・英語表現・日本語訳';
+    items=[];chosen=null;category.replaceChildren();level.replaceChildren();lang.replaceChildren();
+    draw();list.replaceChildren();count.textContent='教材を読み込み中…';
+    try{
+      const response=await fetch(standard?'/api/copeak-library':'/assets/reading/'+series+'-'+grade.value+'.json?v=1222');
+      if(!response.ok)throw Error();
+      const data=await response.json();
+      if(ticket!==request||!dialog.open)return;
+      items=standard?normalizeCatalog(data):data.map(row=>readingItem(row,schools[grade.value]));
+      options(category,[...new Set(items.map(i=>i.category))].sort(),'全カテゴリー');
+      options(level,standard?levelOrder.filter(l=>items.some(i=>i.cefr.split('-').includes(l))):[...new Set(items.map(i=>i.cefr).filter(Boolean))].sort(),'全レベル');
+      options(lang,[...new Set(items.map(i=>i.lang))].sort(),'全言語');draw();
+    }catch{
+      if(ticket!==request)return;
+      count.textContent='ライブラリの読み込みに失敗しました。';list.replaceChildren(button('再読み込み',load));
+    }
+  }
   dialog.addEventListener('close',()=>dialog.remove(),{once:true});dialog.showModal();load();
 }
