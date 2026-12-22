@@ -28,13 +28,27 @@
   head.append(top,modes,steps,heading);editor.prepend(head);
   editor.setAttribute('role','dialog');editor.setAttribute('aria-modal','true');editor.setAttribute('aria-labelledby','studioTitle');
   const preview=node('section','studio-preview');layout.append(preview);
-  const publicLibrary=btn('📚 Copeak Library から選ぶ',async()=>{
-    try{const {openPublicLibrary}=await import('./copeak-public-library.mjs?v=20261218-class80');
+  const publicLibrary=btn('📚 Copeak Library ｜ 通常教材・English Patterns・RealTalk',async()=>{
+    try{const {openPublicLibrary}=await import('./copeak-public-library.mjs?v=20261222-reading1');
       openPublicLibrary(item=>{
-        if(($('assignmentTranslation').value.trim()||$('assignmentText').value.trim()||$('assignmentTitle').value.trim())&&!confirm('入力済みのタイトル・本文・和訳を選択した教材に置き換えますか？'))return false;
+        if(([...editor.querySelectorAll('.assignment-dialogue-text')].some(el=>el.value.trim())||$('assignmentTranslation').value.trim()||$('assignmentText').value.trim()||$('assignmentTitle').value.trim())&&!confirm('入力済みのタイトル・本文・和訳を選択した教材に置き換えますか？'))return false;
         if(![...$('assignmentLang').options].some(o=>o.value===item.lang))$('assignmentLang').add(new Option(item.lang,item.lang));
-        apply({assignmentTitle:item.title,assignmentLessonType:'text',assignmentText:item.text,assignmentTranslation:item.translation,assignmentLang:item.lang,assignmentScoreExclusions:item.exclusions.join('\n')},['assignmentTitle','assignmentLessonType','assignmentText','assignmentTranslation','assignmentLang','assignmentScoreExclusions']);
-        window.CopeakFocus?.restore('assignmentText',[]);
+        apply({assignmentTitle:item.title,assignmentLessonType:item.dialogue?'dialogue':'text',assignmentText:item.dialogue?'':item.text,assignmentTranslation:item.translation,assignmentLang:item.lang,assignmentScoreExclusions:item.exclusions.join('\n')},['assignmentTitle','assignmentLessonType','assignmentText','assignmentTranslation','assignmentLang','assignmentScoreExclusions']);
+        if(item.dialogue){
+          const rows=$('assignmentDialogueLines');
+          for(const row of [...rows.children].slice(2))row.remove();
+          while(rows.children.length<item.dialogue.length){
+            const before=rows.children.length;
+            $('addAssignmentDialogueLine').click();
+            if(rows.children.length===before)throw Error('Dialogue editor unavailable');
+          }
+          item.dialogue.forEach(({speaker,text},i)=>{
+            const row=rows.children[i];
+            row.querySelector('.assignment-dialogue-speaker').value=speaker;
+            row.querySelector('.assignment-dialogue-text').value=text;
+          });
+        }
+        window.CopeakFocus?.restore('assignmentText',item.focus||[]);
         $('assignmentText').dispatchEvent(new Event('input',{bubbles:true}));
         show(0);storeDraft();return true;
       });
@@ -76,8 +90,8 @@
   function apply(values,ids){for(const id of ids){const el=$(id);if(!el||!Object.hasOwn(values,id))continue;if(el.type==='checkbox')el.checked=Boolean(values[id]);else el.value=values[id]??'';el.dispatchEvent(new Event('change',{bubbles:true}));}}
   function refreshDraft(){const exists=!editing&&Boolean(read(draftKey));draftRestore.hidden=!exists;draftDiscard.hidden=!exists;draftStatus.textContent=exists?'端末に下書きあり':'';}
   function removeDraft(){clearTimeout(draftTimer);try{if(draftKey)localStorage.removeItem(draftKey);}catch{}}
-  function storeDraft(){if(editing||!draftKey||editor.classList.contains('hidden'))return;const data=snapshot(draftFields);if(!['text','student_input'].includes(data.assignmentLessonType))return;if(!data.assignmentTitle&&!data.assignmentText)return;if(write(draftKey,data)){draftStatus.textContent='端末に自動保存済み';draftRestore.hidden=false;draftDiscard.hidden=false;}}
-  function restoreDraft(){const data=read(draftKey);if(!data||editing)return;if(!confirm('端末に保存したテキスト課題を復元しますか？ 添付ファイル・配信先は再確認してください。'))return;apply(data,draftFields);simple=false;show(0);draftStatus.textContent='復元しました。添付ファイル・配信先を再確認してください。';}
+  function storeDraft(){if(editing||!draftKey||editor.classList.contains('hidden'))return;const data=snapshot(draftFields);if(!['text','student_input'].includes(data.assignmentLessonType))return;if(!data.assignmentTitle&&!data.assignmentText)return;if(data.assignmentLessonType==='text')data.focus=window.CopeakFocus?.get('assignmentText',data.assignmentText.trim());if(write(draftKey,data)){draftStatus.textContent='端末に自動保存済み';draftRestore.hidden=false;draftDiscard.hidden=false;}}
+  function restoreDraft(){const data=read(draftKey);if(!data||editing)return;if(!confirm('端末に保存したテキスト課題を復元しますか？ 添付ファイル・配信先は再確認してください。'))return;apply(data,draftFields);window.CopeakFocus?.restore('assignmentText',data.focus||[]);simple=false;show(0);draftStatus.textContent='復元しました。添付ファイル・配信先を再確認してください。';}
   const template=node('section','studio-template');template.append(node('strong','','練習設定テンプレート'),node('small','muted','この端末に現在の練習・評価設定を保存し、次の課題に再利用できます。'));
   const templateRow=node('div','studio-template-actions');
   const templateSave=btn('現在の設定を保存',()=>{if(write(draftKey&&draftKey+':template',snapshot(templateFields)))templateStatus.textContent='設定を保存しました。';else templateStatus.textContent='設定を保存できませんでした。';});
