@@ -95,19 +95,33 @@
     state.text = next;
   }
   function paintPreview(state) {
+    const inline=state.input.id==='assignmentText';
+    const raw=state.input.value;
+    const lead=raw.length-raw.trimStart().length;
     state.preview.replaceChildren();
+    if(inline)state.preview.append(document.createTextNode(raw.slice(0,lead)));
     let pos = 0;
     for (const range of state.ranges) {
       const [a,b] = range;
       state.preview.append(document.createTextNode(state.text.slice(pos,a)));
       const span = document.createElement('span');
       decorate(span,range);
+      // Preserve the textarea's glyph widths, including when wrapping bold selections.
+      if(inline && span.style.fontWeight){
+        span.style.fontWeight='inherit';
+        span.style.webkitTextStroke='0.65px currentColor';
+        span.style.textShadow='0.35px 0 currentColor';
+      }
       span.textContent = state.text.slice(a,b);
       state.preview.append(span);
       pos=b;
     }
     state.preview.append(document.createTextNode(state.text.slice(pos)));
-    state.preview.hidden = state.input.id==='studentOwnText' ? !state.text : !state.ranges.length;
+    if(inline){
+      state.preview.append(document.createTextNode(raw.slice(lead+state.text.length)+'\u200b'));
+      state.preview.hidden=false;
+      state.align?.();
+    }else state.preview.hidden = state.input.id==='studentOwnText' ? !state.text : !state.ranges.length;
     state.status.textContent = state.ranges.length ? state.ranges.length + ' 箇所を強調中' : '英文の一部を選択して文字色・ハイライト・太字・下線を指定してください。';
   }
   function mount(id) {
@@ -172,6 +186,7 @@
       const next = replaceRange(state.ranges,a,b,kind,value);
       if (next.length>MAX) { status.textContent='強調は最大60箇所です。'; return; }
       state.ranges=next; paintPreview(state);
+      if(id==='assignmentText')input.dispatchEvent(new Event('change',{bubbles:true}));
       if(id==='studentOwnText')input.dispatchEvent(new CustomEvent('student-palette-applied'));
     }
     function group(label) {
@@ -198,9 +213,25 @@
     button(formatRow,'B 太字',null,()=>choose('bold'));
     button(formatRow,'U 下線',null,()=>choose('underline'));
     button(formatRow,'選択解除',null,()=>choose('clear'));
-    button(formatRow,'全解除',null,()=>{state.ranges=[];state.selection=null;state.text=input.value.trim();paintPreview(state);if(id==='studentOwnText')input.dispatchEvent(new CustomEvent('student-palette-applied'));});
+    button(formatRow,'全解除',null,()=>{state.ranges=[];state.selection=null;state.text=input.value.trim();paintPreview(state);if(id==='assignmentText')input.dispatchEvent(new Event('change',{bubbles:true}));if(id==='studentOwnText')input.dispatchEvent(new CustomEvent('student-palette-applied'));});
     const tip=document.createElement('p');tip.textContent='色だけではなく、太字・下線も組み合わせられます。太字・下線は同じ範囲を再選択して押すと解除できます。';tip.className='copeak-focus-tip';tip.style.cssText='margin:3px 0;color:#475569;font-size:12px';controls.append(tip);
-    content.append(controls,status,preview);
+    content.append(controls,status);
+    if(id==='assignmentText'){
+      const shell=document.createElement('div');
+      shell.className='studio-inline';
+      input.before(shell);shell.append(preview,input);
+      preview.style.cssText='';preview.setAttribute('aria-hidden','true');
+      input.setAttribute('aria-label','音読する英文');
+      state.align=()=>{
+        preview.style.width=input.clientWidth+'px';
+        preview.style.height=input.clientHeight+'px';
+        preview.scrollTop=input.scrollTop;preview.scrollLeft=input.scrollLeft;
+      };
+      input.addEventListener('scroll',state.align,{passive:true});
+      input.addEventListener('change',()=>{sync(state);paintPreview(state)});
+      if(window.ResizeObserver)new ResizeObserver(state.align).observe(input);
+      else window.addEventListener('resize',state.align);
+    }else content.append(preview);
     panel.append(heading,content);
     panel.open = restorePanelOpen(id);
     panel.addEventListener('toggle', () => savePanelOpen(id, panel.open));
