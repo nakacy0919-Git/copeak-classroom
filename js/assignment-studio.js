@@ -7,6 +7,8 @@
   const side = editor.querySelector('.assignment-editor-sidebar');
   const layout = editor.querySelector('.assignment-editor-layout');
   const footer = editor.querySelector('.assignment-editor-bottom');
+  let recipients=null;
+  const audience=document.createElement('section');audience.id='studioAudience';side.prepend(audience);
   const publish = $('publishAssignment');
   const cancel = $('cancelAssignment');
   const labels = ['基本情報','音読教材','練習・評価','教材の拡張','確認・配信'];
@@ -138,7 +140,7 @@
         }
         window.CopeakFocus?.restore('assignmentText',item.focus||[]);
         $('assignmentText').dispatchEvent(new Event('input',{bubbles:true}));
-    $('nameReport')?.remove();libraryBox.open=false;show(1);storeDraft();return true;
+    $('nameReport')?.remove();libraryBox.closest('dialog')?.close();show(1);storeDraft();return true;
   }
   const publicLibrary=btn('Copeak Library　＋ 教材を選ぶ',async()=>{
     try{
@@ -146,7 +148,16 @@
       openPublicLibrary(importReading);
     }catch(e){err.textContent='教材ライブラリを開けませんでした。再度お試しください。'}
   },'btn cpl-launch');
-  const libraryBox=node('details','studio-library');libraryBox.append(node('summary','','過去の課題から教材を選択'));
+  const libraryBox=node('section','studio-library');
+  const sources=node('div','studio-sources');
+  const previous=btn('過去の課題',()=>{
+    const d=popup('過去の課題から選ぶ');d.classList.add('as-history');
+    d.append(libraryBox);d.showModal();search.focus();
+  },'as-source');
+  publicLibrary.textContent='Copeak Library';publicLibrary.className='as-source';
+  publicLibrary.append(node('small','','公開教材・会話・ライティング'));
+  previous.append(node('small','','以前の教材を検索・再利用'));
+  sources.append(publicLibrary,previous);main.prepend(sources);
   const search=node('input','input');search.placeholder='教材タイトルを検索';search.setAttribute('aria-label','教材タイトルを検索');
   const results=node('div','studio-library-results');libraryBox.append(search,results);
   const libraryFilter=node('select','input');libraryFilter.setAttribute('aria-label','教材の種類');
@@ -163,7 +174,7 @@
       const copy=btn('複製して編集',async()=>{
         if(!duplicate||!confirm('元の教材・音声・画像・練習設定を現在のクラスの非公開下書きとして複製します。配信日時と対象は改めて確認してください。'))return;
         copy.disabled=true;
-        try{await duplicate(a);}catch(e){err.textContent=e.message||String(e);}finally{copy.disabled=false;}
+        try{libraryBox.closest('dialog')?.close();await duplicate(a);}catch(e){err.textContent=e.message||String(e);}finally{copy.disabled=false;}
       });
       row.append(info);
       if(!a.student_input_enabled&&!editing){
@@ -205,7 +216,7 @@
   const mark=(el,n)=>{if(el)el.dataset.studioStep=n;};
   function classify(){
     [...main.children,...side.children].forEach(el=>mark(el,1));
-    mark(field('assignmentTitle'),step===1?1:0);mark(field('assignmentLessonType'),0);mark(card('assignmentAudienceClass'),0);mark(card('assignmentClassList'),0);
+    mark(field('assignmentTitle'),step===1?1:0);mark(field('assignmentLessonType'),0);mark(card('assignmentAudienceClass'),recipients?'unused':0);mark(card('assignmentClassList'),recipients?'unused':0);mark(audience,recipients?0:'unused');
     const schedule=side.querySelector('.assignment-schedule-grid')||main.querySelector('.assignment-schedule-grid');
     if(schedule){main.append(schedule);mark(schedule,0);}
     const translation=field('assignmentTranslation');
@@ -218,7 +229,7 @@
     for (const id of ['assignmentMediaTools','assignmentYoutubePanel','assignmentAudioPanel','assignmentImagePanel']) mark($(id),3);
     mark(field('assignmentThumbnailInput'),3);
     mark(card('assignmentPublished'),0);mark(card('assignmentLang'),1);mark($('assignmentDeliverySafety'),4);
-    if(!libraryBox.isConnected)main.prepend(libraryBox);mark(libraryBox,1);if(!publicLibrary.isConnected)main.prepend(publicLibrary);mark(publicLibrary,editing?'unused':1);
+    mark(sources,1);publicLibrary.hidden=editing;
     if($('assignmentLessonType').value==='student_input'){mark(main.querySelector('.wt-teacher-library'),'unused');mark(field('assignmentTranslation'),'unused');}
     mark(preview,4);
   }
@@ -231,7 +242,8 @@
 
       const r=$('assignmentRelease').value,d=$('assignmentDue').value;
       if(!r||!d||new Date(d)<=new Date(r))return '公開日時と締切日時を確認してください。';
-      if($('assignmentAudienceTargeted').checked&&!editor.querySelector('.assignment-target-student:checked'))return '配布する生徒を選択してください。';
+      if(recipients){try{recipients.plan()}catch(e){return e.message}}
+      else if($('assignmentAudienceTargeted').checked&&!editor.querySelector('.assignment-target-student:checked'))return '配布する生徒を選択してください。';
     }
     if(n===1){
       if(!$('assignmentTitle').value.trim())return '教材タイトルを入力するか、教材を選んでください。';
@@ -259,6 +271,7 @@
     const thumb=$('assignmentThumbnailPreview');if(thumb?.src){const image=node('img','studio-thumb');image.src=thumb.src;image.alt='教材サムネイル';passage.prepend(image);}
     const summary=node('section','studio-summary');summary.append(node('h3','','配信設定'));
     const info=[['配信クラス',$('assignmentClassSummary').textContent],['対象',$('assignmentAudienceTargeted').checked?$('assignmentTargetSummary').textContent:'クラス全員'],['公開日時',$('assignmentRelease').value.replace('T',' ')],['締切',$('assignmentDue').value.replace('T',' ')],['公開',$('assignmentPublished').checked?'公開する':'非公開で保存'],['練習モード',$('assignmentPracticeMode').selectedOptions[0]?.textContent],['合格基準',$('assignmentPassEnabled').checked?'Accuracy '+($('assignmentPassAccuracy').value||'指定なし')+' / WPM '+($('assignmentPassWpm').value||'指定なし'):'なし'],['音声',$('assignmentAudio').files[0]?.name||$('assignmentAudioStatus').textContent],['画像',$('assignmentImage').files[0]?.name||$('assignmentImageStatus').textContent],['動画',$('assignmentYoutubeUrl').value||'なし']];
+    if(recipients)info.splice(0,2,['配布先',recipients.summary()]);
     for(const [k,v] of info){const row=node('div','studio-summary-row');row.append(node('strong','',k),node('span','',v));summary.append(row);}
     preview.append(passage,summary);
   }
@@ -274,7 +287,7 @@
     layout.scrollTop=0;
   }
   window.CopeakAssignmentStudio={
-    open({isEditing=false,assignments=[],draftKey: key=null,duplicate: copy=null}={}){clearTimeout(draftTimer);editing=isEditing;keepDue=editing;draftKey=key;duplicate=copy;library=assignments.filter(a=>a.lesson_text||a.student_input_enabled);search.value='';libraryFilter.value='all';renderLibrary();libraryBox.open=false;simple=!editing;previousFocus=document.activeElement;backdrop.hidden=false;document.body.classList.add('studio-open');refreshDraft();show(0);if(!editing)chooseMode();},
+    open({distribution=null,isEditing=false,assignments=[],draftKey: key=null,duplicate: copy=null}={}){clearTimeout(draftTimer);recipients=distribution;editing=isEditing;keepDue=editing;draftKey=key;duplicate=copy;library=assignments.filter(a=>a.lesson_text||a.student_input_enabled);search.value='';libraryFilter.value='all';renderLibrary();libraryBox.open=false;simple=!editing;previousFocus=document.activeElement;backdrop.hidden=false;document.body.classList.add('studio-open');refreshDraft();show(0);if(!editing)chooseMode();},
     saved(){if(!editing)removeDraft();},
     mountClassSettings(){const host=$('studioClassSettingsHost');const notice=document.querySelector('.studio-class-settings');if(host&&notice)host.append(notice);},
     close(){clearTimeout(draftTimer);backdrop.hidden=true;document.body.classList.remove('studio-open');previousFocus?.focus();previousFocus=null;},

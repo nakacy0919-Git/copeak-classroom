@@ -130,3 +130,42 @@ body.studio-open{overflow:hidden}
 #assignmentEditor .studio-step{font-size:11px}
 #assignmentEditor .assignment-editor-layout{padding:10px}
 }
+
+/* Class-specific delivery */
+#studioAudience{padding:15px;border:1px solid #cfe3dc;border-radius:16px;background:#f7fbfa;color:#17433b}
+#studioAudience>button{font-size:16px;min-height:44px}
+.audience-tags{display:grid;gap:8px;margin:12px 0;max-height:38dvh;overflow:auto}
+.audience-row{display:flex;align-items:center;gap:6px;padding:6px;background:white;border:1px solid #d6e7e2;border-radius:13px}
+.audience-row strong{font-size:16px;margin-right:auto;overflow-wrap:anywhere;background:#ebf4ff;padding:7px 12px;color:#214e7a;border-radius:20px}
+.audience-row button,.audience-modal button:not(.btn-primary){border:1px solid #c6dcd7;background:white;color:#274d47;min-height:42px;padding:7px 12px;font:600 15px system-ui;border-radius:11px;cursor:pointer}
+.audience-row button{white-space:nowrap}
+.audience-row button[aria-pressed=true],.audience-modal button[aria-pressed=true]{background:#006e58;color:white;border-color:#006e58}
+.audience-modal,.as-history{width:min(950px,95vw)}
+.audience-modal[open]{display:flex;flex-direction:column;gap:12px;max-height:92dvh}
+.audience-modal .as-bar{flex-wrap:wrap}
+.audience-modal .input{font-size:17px}
+.audience-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:8px;overflow:auto;max-height:59dvh;min-height:54px}
+.audience-modal .audience-list button{display:flex;align-items:center;gap:10px;text-align:left;min-height:54px;font-size:18px}
+.audience-list button:before{content:"";display:inline-grid;place-items:center;flex:none;width:21px;height:21px;border:1px solid #accac0;border-radius:6px}
+.audience-list button[aria-pressed=true]:before{content:"✓";background:white;color:#007557}
+.audience-modal .btn-primary{min-height:46px;font-size:17px}
+.studio-summary-row span{white-space:pre-line}
+#assignmentEditor #assignmentTargetList label,#assignmentEditor #assignmentTargetList label span{font-size:17px!important;text-transform:none}
+#assignmentEditor[data-studio-current="1"] .studio-sources[data-studio-step="1"]{display:grid!important;grid-template-columns:1fr 1fr;gap:12px}
+.as-source{display:grid;justify-items:start;align-content:center;gap:5px;text-align:left;min-height:90px;cursor:pointer;padding:14px 16px;font:750 18px system-ui;border-radius:17px;color:#075844;background:linear-gradient(120deg,#e3fbef,#f4fffb);border:1px solid #a8dbcb;box-shadow:0 3px 0 #bcded3,0 6px 14px #1544370b}
+.as-source:last-child{background:linear-gradient(115deg,#e8f1ff,#f6faff);color:#224f80;border-color:#b9d4f1;box-shadow:0 3px 0 #c6d9ec,0 6px 14px #1544370b}
+.as-source[hidden]{display:none}.as-source:hover{filter:brightness(.97);transform:translateY(-1px)}
+.as-source small{font-size:12px;font-weight:550}
+.as-history .studio-library-results{max-height:55dvh}
+.as-history .studio-library-row div{flex:1;min-width:0}
+.as-history .studio-library-row button{flex:none}
+.studio-inline{position:relative;background:white;border:1px solid #b7d3cb;border-radius:12px;overflow:hidden}
+.studio-inline:focus-within{border-color:#00816a;box-shadow:0 0 0 3px #00977819}
+#assignmentEditor .studio-inline #assignmentText,#assignmentEditor .studio-inline .copeak-focus-preview{
+ display:block;box-sizing:border-box;margin:0!important;border:0!important;padding:12px!important;border-radius:0;white-space:pre-wrap;overflow-wrap:break-word;word-break:normal;letter-spacing:normal;text-transform:none;tab-size:8;font:400 17px/1.65 system-ui,sans-serif!important;font-variant-ligatures:none!important;direction:ltr;text-align:left}
+#assignmentEditor .studio-inline .copeak-focus-preview{position:absolute;inset:0;pointer-events:none;overflow:hidden;max-height:none;color:#17352e}
+#assignmentEditor .studio-inline #assignmentText{position:relative;width:100%;background:transparent!important;color:transparent!important;-webkit-text-fill-color:transparent;caret-color:#00654f;box-shadow:none;outline:none}
+#assignmentText::placeholder{-webkit-text-fill-color:#687c78}
+#assignmentText::selection{background:#429afa44;color:transparent}
+@media(forced-colors:active){#assignmentEditor .studio-inline #assignmentText{color:CanvasText!important;-webkit-text-fill-color:CanvasText}#assignmentEditor .studio-inline .copeak-focus-preview{display:none}}
+@media(max-width:560px){.as-source{padding:9px;font-size:15px}.audience-row{flex-wrap:wrap}}

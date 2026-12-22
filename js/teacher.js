@@ -1,3 +1,15 @@
+import {mountAudience,saveGroups} from './studio-audience.mjs?v=class22';
+let distribution=null;
+async function assignmentRoster(id){
+  const sb=getClient('teacher');
+  const [members,numbers]=await Promise.all([
+    sb.from('class_members').select('student_id,profiles!class_members_student_id_fkey(id,display_name)').eq('class_id',id),
+    sb.from('class_roster').select('linked_student_id,student_number').eq('class_id',id)
+  ]);
+  if(members.error||numbers.error)throw members.error||numbers.error;
+  const no=new Map(numbers.data.map(r=>[r.linked_student_id,r.student_number]));
+  return members.data.filter(r=>r.profiles).map(r=>({id:r.student_id,label:[no.get(r.student_id),r.profiles.display_name||'名前未登録'].filter(Boolean).join('　')})).sort((a,b)=>a.label.localeCompare(b.label,'ja',{numeric:true}));
+}
 import { insertWithFreshNumbers, nextStoredNumber, isNumberConflict } from './assignment-number-save.mjs?v=20261207';
 import { openWritingGallery } from './writing-gallery.mjs?v=20261209-marks';
 import { reviewDeliveryUrl } from './launch-safety.js';
@@ -5132,7 +5144,7 @@ async function refreshAssignmentClassTargets(version, primaryId) {
   const selectedIds = getSelectedAssignmentClassIds();
   classes = data || [];
   if (!classes.some(item => item.id === primaryId)) throw new Error('現在のクラスへのアクセス権限がありません。');
-  renderAssignmentClassTargets(selectedIds);
+  renderAssignmentClassTargets(selectedIds);distribution?.draw();
 }
 
 function openAssignmentEditor(
@@ -5554,7 +5566,11 @@ $('#assignmentPublished').checked =
     );
 
 
-  window.CopeakAssignmentStudio?.open({isEditing: Boolean(editingAssignmentId), assignments, draftKey: ctx?.user?.id && selectedClass?.id ? `copeak-studio:${ctx.user.id}:${selectedClass.id}` : null, duplicate: a => duplicateAssignment(a, {studio: true})});
+  const audienceHost=$('#studioAudience');
+  distribution=editingAssignmentId||ctx?.demo?null:mountAudience({
+    host:audienceHost,primary:selectedClass.id,classes:()=>classes,roster:assignmentRoster
+  });
+  window.CopeakAssignmentStudio?.open({distribution,isEditing: Boolean(editingAssignmentId), assignments, draftKey: ctx?.user?.id && selectedClass?.id ? `copeak-studio:${ctx.user.id}:${selectedClass.id}` : null, duplicate: a => duplicateAssignment(a, {studio: true})});
   setTimeout(() => $('#assignmentTitle')?.focus(), 150);
   if (!ctx?.demo) {
     refreshAssignmentClassTargets(refreshVersion, primaryId).catch(error => {
@@ -6783,14 +6799,17 @@ const passEnabled =
     return;
   }
 
-const audienceType =
+let groups;
+  try{groups=distribution?.plan()}catch(e){msg.textContent=e.message;return}
+  const audienceType =
+    groups ? (groups[0].students.length?'targeted':'class') :
     $('#assignmentAudienceTargeted')
       ?.checked === true
       ? 'targeted'
       : 'class';
 
 
-  const targetStudentIds =
+  const targetStudentIds = groups ? groups[0].students :
     audienceType === 'targeted'
       ? [
           ...document.querySelectorAll(
@@ -7354,6 +7373,9 @@ if (imageFile) {
 );
 
 
+    if(groups&&!isEditing){
+      await saveGroups(sb,insertWithFreshNumbers,row,groups,published);
+    }else{
     let error;
 
     let savedAssignmentId =
@@ -7526,6 +7548,7 @@ if (imageFile) {
     if (!isEditing && published) {
       const {error:publishError}=await sb.from('assignments').update({is_published:true}).eq('id',savedAssignmentId);
       if(publishError)throw publishError;
+    }
     }
     pendingCreatedId = null;
     await loadClass(
